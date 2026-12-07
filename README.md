@@ -1,43 +1,35 @@
-# SENATI Independencia · Campus 3D v0.5
+# SENATI Independencia · Campus 3D v0.6
 
-Proyecto de visualización 3D del campus, construido con Three.js + Vite a partir del croquis v1.7.
-
-## Descargar el proyecto completo
-
-Descarga **[SENATI_Campus_3D_v0.5.zip](https://github.com/xwcamor/campus/raw/refs/heads/main/SENATI_Campus_3D_v0.5.zip)** y descomprímelo. El ZIP contiene el código fuente, los datos del campus y los recursos gráficos.
+Modelo 3D interactivo del campus construido con Three.js 0.180 y Vite 7, tomando el croquis v1.7 como autoridad de ubicación.
 
 ## Ejecutar en Windows
+Requisitos: Node.js 20.19+ o 22.12+ y npm. Descarga o clona el repositorio, abre la carpeta y ejecuta `INICIAR.bat`. Vite indicará la dirección local, normalmente http://localhost:5173.
 
-Requisitos: Node.js 20.19+ o 22.12+ y npm.
+## Cambios de esta versión
+- Torre C = TOR-01 (esquina); Torre B = TOR-02 (centro); Torre A = TOR-03 (junto al Patio Este), según confirmación del usuario.
+- Torres modeladas con diez niveles visuales, bandas, montantes, vidrio y pasarelas de conexión. Referencia institucional: tres edificios de 10 y 11 pisos interconectados mediante puentes.
+- DEP-01 es la cancha grande de fútbol con césped verde; DEP-02 sigue como pista de loza.
+- PAT-01 Patio Oeste y PAT-02 Patio Este son explanadas pavimentadas abiertas, no edificios.
+- Perímetro en capa propia: zócalo/muro bajo, malla metálica, postes y accesos. El frente oeste se basa en las fotos de Av. Alfredo Mendiola; otros lados son aproximaciones.
+- PIR-01: basamento, frente triangular de vidrio inclinado al sur, cubierta a dos aguas, ocho bandas de niveles, nervios, escalinata y coronación escalonada.
+- COM-02 permanece dentro de IND-01. COM-01 son tres puestos; no confundir ninguno con la cafetería de Torre C.
 
-1. Descomprime el ZIP.
-2. Abre la carpeta `SENATI_Campus_3D_v0.5`.
-3. Ejecuta `INICIAR.bat` o abre una terminal en esa carpeta.
-4. Ejecuta `npm install` y luego `npm run dev`.
-5. Abre la URL local que muestre Vite (normalmente http://localhost:5173).
+## Ejecutar
+```bash
+npm install
+npm run dev
+```
 
-## Controles y funciones
+## Estructura
+- `src/main.js`: escena, geometría, cámara y controles
+- `src/style.css`: interfaz
+- `public/data/campus.json`: 44 entidades y huellas del croquis
+- `public/data/satellite_v17_clean.webp`: referencia visual limpia
+- `index.html`, `package.json`, `INICIAR.bat`: entrada y ejecución
 
-- Arrastrar para orbitar; rueda para acercar y alejar.
-- Selección de edificios y consulta de sus fichas.
-- Vista superior y vista inicial.
-- Recorrido en primera persona con teclado y mouse.
-- Alternancia día/noche y visibilidad de nombres.
-- Búsqueda de elementos y capas del campus.
-- Superposición del croquis satelital de referencia.
+Las alturas, cerramientos y detalles arquitectónicos son aproximaciones visuales. El croquis conserva la posición y proporción de las huellas; las unidades de pantalla no son metros georreferenciados. No se mezclan coordenadas locales de los repositorios de referencia con las del croquis.
 
-## Criterios del modelo
-
-- Se utilizan las 44 entidades del inventario del croquis v1.7.
-- Las coordenadas son unidades gráficas del croquis, no metros ni coordenadas geográficas.
-- Las alturas y detalles arquitectónicos son provisionales y deben contrastarse con medidas o fotografías.
-- COM-02 es una subárea dentro de IND-01; no es un edificio independiente.
-- COM-01 representa tres puestos de comida.
-- No se asignan arbitrariamente las torres a TORRE A/B/C.
-- La ubicación de la cafetería de Torre C sigue pendiente de confirmación.
-
-## Versión 0.5
-
-Incluye fachadas aproximadas para huellas rectangulares, remates de cubierta, equipos técnicos simplificados, paneles solares en SOL-02, detalles de acceso en ING-01 y PIR-01, y módulos individuales para COM-01.
-
-Este proyecto es una base de trabajo visual; el renderizado y las proporciones deben validarse en el navegador contra el campus real.
+## Repositorios de referencia
+- https://github.com/xwcamor/aula-3d
+- https://github.com/xwcamor/proyecto_grupo1
+- https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE (consulta; no se modifica)
