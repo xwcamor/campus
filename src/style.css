@@ -39,3 +39,12 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
   #mobile-controls button span{font-size:8px}
   #mobile-controls button{font-size:18px}
 }
+
+#walk-pad{display:none}
+#walk-pad.active{display:flex}
+@media(max-width:900px){
+ #walk-pad{position:absolute;z-index:6;left:14px;bottom:calc(88px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;gap:5px;padding:9px;background:#0a1d31dc;border:1px solid #58728a;border-radius:16px;backdrop-filter:blur(10px);touch-action:none}
+ #walk-pad>div{display:flex;gap:5px}
+ #walk-pad button{width:48px;height:44px;padding:4px;font-size:17px;background:#1769b0;touch-action:none;user-select:none;-webkit-user-select:none}
+ #walk-pad #walk-exit{width:auto;height:34px;font-size:10px;background:#42586b}
+}
