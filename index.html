@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102a43">
-  <title>SENATI Independencia · Campus 3D v0.9</title>
+  <title>SENATI Independencia · Campus 3D v1.0</title>
 </head>
 <body>
 <div id="app">
   <aside id="panel">
-    <div class="panel-head"><div class="brand">SENATI <span>Campus Independencia · Modelo 3D · v0.9</span></div><button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content">Cerrar ✕</button></div>
+    <div class="panel-head"><div class="brand">SENATI <span>Campus Independencia · Modelo 3D · v1.0</span></div><button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content">Cerrar ✕</button></div>
     <div id="panel-content"><h1>Campus 3D</h1>
     <p class="sub">Modelo volumétrico construido desde el croquis v1.7</p>
     <div class="actions">
@@ -17,7 +17,12 @@
       <button id="walk">Recorrer</button><button id="light">Noche</button>
     </div>
     <label class="toggle"><input id="labels" type="checkbox" checked> Mostrar nombres</label>
-    <label class="toggle"><input id="sat" type="checkbox"> Mostrar croquis de referencia</label>
+    <label class="toggle"><input id="sat" type="checkbox"> Mostrar imagen de referencia</label>
+    <section id="map-compare" aria-label="Comparar imagen de referencia">
+      <div class="compare-head"><label for="sat-opacity">Transparencia de imagen</label><output id="sat-opacity-value">65%</output></div>
+      <input id="sat-opacity" type="range" min="0" max="100" value="65" step="1">
+      <a href="https://www.google.com/maps/search/?api=1&query=SENATI+Independencia+Lima+Peru" target="_blank" rel="noopener">Abrir SENATI en Google Maps ↗</a>
+    </section>
     <h2>Capas visibles</h2>
     <div class="layers">
       <label><input id="layer-buildings" type="checkbox" checked> Edificios</label>
