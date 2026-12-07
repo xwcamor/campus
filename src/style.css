@@ -48,3 +48,11 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
  #walk-pad button{width:48px;height:44px;padding:4px;font-size:17px;background:#1769b0;touch-action:none;user-select:none;-webkit-user-select:none}
  #walk-pad #walk-exit{width:auto;height:34px;font-size:10px;background:#42586b}
 }
+
+#map-compare{display:none;margin:10px 0 13px;padding:10px 11px;background:#142d45;border:1px solid #31516b;border-radius:10px}
+#map-compare.visible{display:block}
+.compare-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#dce7ef;font-size:12px;font-weight:700}
+#sat-opacity{width:100%;margin:10px 0 8px;accent-color:#38a0ed;cursor:pointer}
+#map-compare a{color:#8bc9ff;font-size:11px;text-decoration:none}
+#map-compare a:hover{text-decoration:underline}
+@media(max-width:900px){#map-compare{padding:9px}#sat-opacity{min-height:28px}}
