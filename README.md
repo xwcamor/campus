@@ -1,35 +1,50 @@
 # SENATI Independencia · Campus 3D v0.6
 
-Modelo 3D interactivo del campus construido con Three.js 0.180 y Vite 7, tomando el croquis v1.7 como autoridad de ubicación.
+Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene el proyecto **descomprimido y organizado**; no es necesario extraer un ZIP.
 
 ## Ejecutar en Windows
-Requisitos: Node.js 20.19+ o 22.12+ y npm. Descarga o clona el repositorio, abre la carpeta y ejecuta `INICIAR.bat`. Vite indicará la dirección local, normalmente http://localhost:5173.
 
-## Cambios de esta versión
-- Torre C = TOR-01 (esquina); Torre B = TOR-02 (centro); Torre A = TOR-03 (junto al Patio Este), según confirmación del usuario.
-- Torres modeladas con diez niveles visuales, bandas, montantes, vidrio y pasarelas de conexión. Referencia institucional: tres edificios de 10 y 11 pisos interconectados mediante puentes.
-- DEP-01 es la cancha grande de fútbol con césped verde; DEP-02 sigue como pista de loza.
-- PAT-01 Patio Oeste y PAT-02 Patio Este son explanadas pavimentadas abiertas, no edificios.
-- Perímetro en capa propia: zócalo/muro bajo, malla metálica, postes y accesos. El frente oeste se basa en las fotos de Av. Alfredo Mendiola; otros lados son aproximaciones.
-- PIR-01: basamento, frente triangular de vidrio inclinado al sur, cubierta a dos aguas, ocho bandas de niveles, nervios, escalinata y coronación escalonada.
-- COM-02 permanece dentro de IND-01. COM-01 son tres puestos; no confundir ninguno con la cafetería de Torre C.
+Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
-## Ejecutar
-```bash
-npm install
-npm run dev
-```
+1. Pulsa **Code → Download ZIP** o clona el repositorio:
+   ```bash
+   git clone https://github.com/xwcamor/campus.git
+   cd campus
+   ```
+2. Ejecuta `INICIAR.bat`, o desde una terminal:
+   ```bash
+   npm install
+   npm run dev
+   ```
+3. Abre la dirección local que muestre Vite, normalmente http://localhost:5173.
 
-## Estructura
-- `src/main.js`: escena, geometría, cámara y controles
-- `src/style.css`: interfaz
-- `public/data/campus.json`: 44 entidades y huellas del croquis
-- `public/data/satellite_v17_clean.webp`: referencia visual limpia
-- `index.html`, `package.json`, `INICIAR.bat`: entrada y ejecución
+## Estructura del proyecto
 
-Las alturas, cerramientos y detalles arquitectónicos son aproximaciones visuales. El croquis conserva la posición y proporción de las huellas; las unidades de pantalla no son metros georreferenciados. No se mezclan coordenadas locales de los repositorios de referencia con las del croquis.
+- `src/main.js`: escena, geometría de edificios, cámara y controles.
+- `src/style.css`: estilos de la interfaz.
+- `public/data/campus.json`: 44 entidades y huellas del croquis v1.7.
+- `index.html`: interfaz de entrada.
+- `package.json`: dependencias y comandos.
+- `INICIAR.bat`: inicio rápido para Windows.
+
+## Correcciones de v0.6
+
+- **Torre C = TOR-01**, en la esquina.
+- **Torre B = TOR-02**, la del medio.
+- **Torre A = TOR-03**, junto al patio.
+- Torres representadas con diez niveles visuales, bandas, montantes, vidrio y puentes de conexión.
+- **DEP-01** es la cancha grande de fútbol con césped verde; **DEP-02** conserva su superficie de loza.
+- **PAT-01 Patio Oeste** y **PAT-02 Patio Este** son explanadas abiertas, no edificios.
+- El perímetro distingue zócalos/muros bajos, malla metálica, postes y pasos de acceso. Los tramos no confirmados son aproximaciones.
+- **PIR-01** tiene basamento, frente triangular acristalado, cubierta a dos aguas, nervios, escalinata y coronación escalonada.
+- **COM-02** sigue dentro de **IND-01**; **COM-01** conserva sus tres puestos separados.
+
+## Criterios de modelado
+
+El croquis v1.7 es la autoridad para la ubicación y proporciones en planta. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
 
 ## Repositorios de referencia
+
 - https://github.com/xwcamor/aula-3d
 - https://github.com/xwcamor/proyecto_grupo1
 - https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE (consulta; no se modifica)
