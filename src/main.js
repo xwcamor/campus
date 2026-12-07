@@ -314,6 +314,38 @@ function addPyramidBuilding(el,group) {
   cap1.position.set(cx,ridgeY+.22,z0+depth*.45);cap1.castShadow=true;group.add(cap1);
   const cap2=new THREE.Mesh(new THREE.BoxGeometry(width*.34,.46,depth*.24),trim);
   cap2.position.set(cx,ridgeY+.67,z0+depth*.45);cap2.castShadow=true;group.add(cap2);
+  // Aletas verticales laterales y zócalo de piedra para dar profundidad al volumen.
+  for(let side=0;side<2;side++){
+    const xx=side?x1+.055:x0-.055;
+    for(let i=0;i<6;i++){
+      const zz=z0+.55+i*(depth-.9)/5;
+      const fin=new THREE.Mesh(new THREE.BoxGeometry(.16,eaveY-podiumH,.20),trim);
+      fin.position.set(xx,(eaveY+podiumH)/2,zz);fin.castShadow=true;group.add(fin);
+    }
+  }
+  // Travesaños visibles del gran paño triangular: lectura de módulos acristalados.
+  for(let row=1;row<=5;row++){
+    const t=row/6,yy=podiumH+(ridgeY-podiumH)*t;
+    const half=width*.5*(1-t)*.94;
+    const bar=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.3,half*2),.095,.13),whiteFrame);
+    bar.position.set(cx,yy,z1+1.55*t+.18);group.add(bar);
+  }
+  // Marquesina ligera sobre el acceso y barandas de la escalinata principal.
+  const canopy=new THREE.Mesh(new THREE.BoxGeometry(width*.42,.16,1.15),trim);
+  canopy.position.set(cx,3.05,z1+.62);canopy.castShadow=true;group.add(canopy);
+  for(const side of [-1,1]){
+    const railX=cx+side*width*.36;
+    addBeamBetween([railX,.42,z1+.48],[railX,1.42,z1+2.15],.055,whiteFrame,group);
+    for(let k=0;k<5;k++){
+      const zz=z1+.62+k*.34;
+      const post=new THREE.Mesh(new THREE.BoxGeometry(.055,.55,.055),whiteFrame);
+      post.position.set(railX,.72,zz);group.add(post);
+    }
+  }
+  // Remate lineal de la cumbrera y paneles de fachada lateral.
+  const sideBand=new THREE.Mesh(new THREE.BoxGeometry(.12,.32,depth*.92),whiteFrame);
+  sideBand.position.set(x0-.11,3.05,z0+depth/2);group.add(sideBand);
+  const sideBand2=sideBand.clone();sideBand2.position.x=x1+.11;group.add(sideBand2);
   const sign=makeLabel('SENATI');sign.scale.set(2.2,.7,1);sign.position.set(cx,eaveY+2.8,z1+.31);group.add(sign);
   el._modelHeight=ridgeY+1.2;
 }
@@ -551,8 +583,32 @@ search.addEventListener('input',()=>{
 });
 document.querySelector('#top').onclick=()=>{camera.position.set(0,145,.1);orbit.target.set(0,0,0);orbit.update();};
 document.querySelector('#reset').onclick=()=>{camera.position.set(88,105,105);orbit.target.set(0,0,0);orbit.update();};
-document.querySelector('#walk').onclick=()=>{orbit.enabled=false;walk.lock();};
-walk.addEventListener('unlock',()=>orbit.enabled=true);
+let walking=false;
+const walkPad=document.querySelector('#walk-pad');
+function setWalking(active){
+ walking=active;
+ if(innerWidth<900){
+   walkPad.classList.toggle('active',active);
+   document.querySelector('#walk').textContent=active?'Salir':'Recorrer';
+   setPanelOpen(false);
+   orbit.enabled=true; // en móvil el dedo sigue girando la cámara; el pad desplaza al visitante
+ }else{
+   if(active){orbit.enabled=false;walk.lock();}
+   else{walk.unlock();orbit.enabled=true;}
+ }
+}
+document.querySelector('#walk').onclick=()=>setWalking(!walking);
+document.querySelector('#walk-exit').onclick=()=>setWalking(false);
+walk.addEventListener('unlock',()=>{if(innerWidth>=900){walking=false;orbit.enabled=true;}});
+const moveButtons=[...document.querySelectorAll('#walk-pad [data-move]')];
+const mobileMove={forward:false,back:false,left:false,right:false};
+for(const btn of moveButtons){
+ const key=btn.dataset.move;
+ const start=e=>{e.preventDefault();mobileMove[key]=true;btn.setPointerCapture?.(e.pointerId);};
+ const stop=e=>{e.preventDefault();mobileMove[key]=false;};
+ btn.addEventListener('pointerdown',start);btn.addEventListener('pointerup',stop);
+ btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);
+}
 document.querySelector('#sat').onchange=e=>satPlane.visible=e.target.checked;
 for(const [id,key] of [['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],['layer-roads','roads'],['layer-courtyards','courtyards'],['layer-perimeter','perimeter']]){
   document.querySelector('#'+id).onchange=e=>layerGroups[key].visible=e.target.checked;
@@ -561,12 +617,12 @@ const keys={}; addEventListener('keydown',e=>keys[e.code]=true); addEventListene
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.05);
-  if(walk.isLocked){
-    const speed=12*dt;
-    if(keys.KeyW) walk.moveForward(speed);
-    if(keys.KeyS) walk.moveForward(-speed);
-    if(keys.KeyA) walk.moveRight(-speed);
-    if(keys.KeyD) walk.moveRight(speed);
+  if(walk.isLocked || (walking && innerWidth<900)){
+    const speed=(innerWidth<900?8:12)*dt;
+    if(keys.KeyW || mobileMove.forward) walk.moveForward(speed);
+    if(keys.KeyS || mobileMove.back) walk.moveForward(-speed);
+    if(keys.KeyA || mobileMove.left) walk.moveRight(-speed);
+    if(keys.KeyD || mobileMove.right) walk.moveRight(speed);
   }
   orbit.update(); renderer.render(scene,camera);
 }
