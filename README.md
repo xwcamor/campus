@@ -1,4 +1,4 @@
-# SENATI Independencia · Campus 3D v0.6
+# SENATI Independencia · Campus 3D v0.9
 
 Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene el proyecto **descomprimido y organizado**; no es necesario extraer un ZIP.
 
@@ -26,6 +26,13 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
+
+## Correcciones de v0.9
+
+- Interfaz móvil con panel plegable, barra inferior y controles táctiles de cámara.
+- Recorrido móvil mediante cruceta táctil; el recorrido de escritorio conserva Pointer Lock y teclado.
+- Modo visual oscuro para el visor y mayor adaptación a pantallas estrechas.
+- Pirámide con más lectura arquitectónica: aletas laterales, travesaños de vidrio, marquesina y barandas.
 
 ## Correcciones de v0.6
 
