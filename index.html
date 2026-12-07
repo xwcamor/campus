@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>SENATI Independencia · Campus 3D v0.6</title>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <div class="brand">SENATI <span>Campus Independencia · Modelo 3D · v0.6</span></div>
+    <h1>Campus 3D</h1>
+    <p class="sub">Modelo volumétrico construido desde el croquis v1.7</p>
+    <div class="actions">
+      <button id="top">Vista superior</button><button id="reset">Vista inicial</button>
+      <button id="walk">Recorrer</button><button id="light">Noche</button>
+    </div>
+    <label class="toggle"><input id="labels" type="checkbox" checked> Mostrar nombres</label>
+    <label class="toggle"><input id="sat" type="checkbox"> Mostrar croquis de referencia</label>
+    <h2>Capas visibles</h2>
+    <div class="layers">
+      <label><input id="layer-buildings" type="checkbox" checked> Edificios</label>
+      <label><input id="layer-green" type="checkbox" checked> Áreas verdes</label>
+      <label><input id="layer-sports" type="checkbox" checked> Deportes</label>
+      <label><input id="layer-roads" type="checkbox" checked> Circulación</label>
+      <label><input id="layer-courtyards" type="checkbox" checked> Patios</label>
+      <label><input id="layer-perimeter" type="checkbox" checked> Muros y rejas</label>
+    </div>
+    <div id="info"><b>Selecciona un edificio</b><p>Haz clic en un volumen o elige un elemento de la lista para consultar su ficha.</p></div>
+    <h2>Elementos del campus</h2>
+    <input id="search" type="search" placeholder="Buscar edificio o código…" autocomplete="off">
+    <div id="items"></div>
+    <small>Las huellas proceden del croquis v1.7. Las alturas, fachadas y cerramientos son aproximados; no representan un levantamiento métrico.</small>
+  </aside>
+  <main id="scene"></main>
+  <div id="hint">Arrastra para girar · rueda para acercar · selecciona un edificio</div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
