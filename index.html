@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102a43">
-  <title>SENATI Independencia · Campus 3D v0.8</title>
+  <title>SENATI Independencia · Campus 3D v0.9</title>
 </head>
 <body>
 <div id="app">
   <aside id="panel">
-    <div class="panel-head"><div class="brand">SENATI <span>Campus Independencia · Modelo 3D · v0.8</span></div><button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content">Cerrar ✕</button></div>
+    <div class="panel-head"><div class="brand">SENATI <span>Campus Independencia · Modelo 3D · v0.9</span></div><button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content">Cerrar ✕</button></div>
     <div id="panel-content"><h1>Campus 3D</h1>
     <p class="sub">Modelo volumétrico construido desde el croquis v1.7</p>
     <div class="actions">
@@ -38,6 +38,11 @@
   <nav id="mobile-controls" aria-label="Controles del campus">
     <button id="m-menu" aria-label="Abrir menú">☰<span>Menú</span></button><button id="m-top" aria-label="Vista superior">▦<span>Arriba</span></button><button id="m-reset" aria-label="Vista inicial">⌂<span>Inicio</span></button><button id="m-walk" aria-label="Recorrer campus">➤<span>Recorrer</span></button><button id="m-light" aria-label="Cambiar iluminación">☼<span>Día/Noche</span></button><button id="m-dark" aria-label="Alternar mapa oscuro">◐<span>Oscuro</span></button>
   </nav>
+  <div id="walk-pad" aria-label="Controles para caminar por el campus">
+    <button data-move="forward" aria-label="Avanzar">▲</button>
+    <div><button data-move="left" aria-label="Izquierda">◀</button><button data-move="back" aria-label="Retroceder">▼</button><button data-move="right" aria-label="Derecha">▶</button></div>
+    <button id="walk-exit">Salir de recorrido</button>
+  </div>
 </div>
 <script type="module" src="/src/main.js"></script>
 </body>
