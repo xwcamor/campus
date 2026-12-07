@@ -12,7 +12,7 @@ scene.fog = new THREE.Fog(0xdbe5ec, 150, 280);
 const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 500);
 camera.position.set(88, 105, 105);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -21,6 +21,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 document.querySelector('#scene').appendChild(renderer.domElement);
 
+if (innerWidth < 700) camera.fov = 62;
+camera.updateProjectionMatrix();
 const orbit = new OrbitControls(camera, renderer.domElement);
 orbit.enableDamping = true;
 orbit.target.set(0, 0, 0);
@@ -533,7 +535,7 @@ function showInfo(el) { document.querySelector('#info').innerHTML=`<b>${el.name}
 const items=document.querySelector('#items');
 for(const el of data.elements) {
   const btn=document.createElement('button'); btn.className='item'; btn.textContent=`${el.id} · ${el.name}`;
-  btn.onclick=()=>{ if(!el.svgBounds)return; const p=world(el.svgBounds.centerX,el.svgBounds.centerY); orbit.target.set(p.x,0,p.z); camera.position.set(p.x+17,19,p.z+17); orbit.update(); showInfo(el); }; items.appendChild(btn);
+  btn.onclick=()=>{ if(!el.svgBounds)return; const p=world(el.svgBounds.centerX,el.svgBounds.centerY); orbit.target.set(p.x,0,p.z); const d=innerWidth<700?24:17; camera.position.set(p.x+d,innerWidth<700?d*.9:19,p.z+d); orbit.update(); showInfo(el); if(innerWidth<700) setPanelOpen(false); }; items.appendChild(btn);
 }
 document.querySelector('#labels').onchange=e=>labels.forEach(l=>l.visible=e.target.checked);
 let night=false;
@@ -569,4 +571,15 @@ function animate(){
   orbit.update(); renderer.render(scene,camera);
 }
 animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+function setPanelOpen(open){
+ const panel=document.querySelector('#panel');panel.classList.toggle('is-collapsed',!open);
+ const toggle=document.querySelector('#panel-toggle');toggle.textContent=open?'Cerrar ✕':'Edificios ☰';toggle.setAttribute('aria-expanded',String(open));
+}
+if(innerWidth<700)setPanelOpen(false);
+document.querySelector('#panel-toggle').onclick=()=>setPanelOpen(document.querySelector('#panel').classList.contains('is-collapsed'));
+document.querySelector('#m-menu').onclick=()=>setPanelOpen(document.querySelector('#panel').classList.contains('is-collapsed'));
+document.querySelector('#m-top').onclick=()=>document.querySelector('#top').click();
+document.querySelector('#m-reset').onclick=()=>document.querySelector('#reset').click();
+document.querySelector('#m-walk').onclick=()=>{setPanelOpen(false);document.querySelector('#walk').click();};
+document.querySelector('#m-light').onclick=()=>document.querySelector('#light').click();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<700?62:48;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));renderer.setSize(innerWidth,innerHeight);});
