@@ -10,7 +10,7 @@ const dayColor = new THREE.Color(0xdbe5ec), nightColor = new THREE.Color(0x101c2
 scene.background = dayColor.clone();
 scene.fog = new THREE.Fog(0xdbe5ec, 150, 280);
 const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 500);
-camera.position.set(88, 105, 105);
+camera.position.set(132, 150, 150);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -582,7 +582,7 @@ search.addEventListener('input',()=>{
   [...items.children].forEach((btn)=>{btn.hidden=!btn.textContent.toLocaleLowerCase('es').includes(q);});
 });
 document.querySelector('#top').onclick=()=>{camera.position.set(0,145,.1);orbit.target.set(0,0,0);orbit.update();};
-document.querySelector('#reset').onclick=()=>{camera.position.set(88,105,105);orbit.target.set(0,0,0);orbit.update();};
+document.querySelector('#reset').onclick=()=>{camera.position.set(132,150,150);orbit.target.set(0,0,0);orbit.update();};
 let walking=false;
 const walkPad=document.querySelector('#walk-pad');
 function setWalking(active){
@@ -609,7 +609,10 @@ for(const btn of moveButtons){
  btn.addEventListener('pointerdown',start);btn.addEventListener('pointerup',stop);
  btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);
 }
-document.querySelector('#sat').onchange=e=>satPlane.visible=e.target.checked;
+const satToggle=document.querySelector('#sat'),comparePanel=document.querySelector('#map-compare'),opacitySlider=document.querySelector('#sat-opacity'),opacityValue=document.querySelector('#sat-opacity-value');
+function updateReferenceOpacity(){const value=Number(opacitySlider.value);satPlane.material.opacity=value/100;opacityValue.value=value+'%';opacityValue.textContent=value+'%';}
+opacitySlider.addEventListener('input',updateReferenceOpacity);updateReferenceOpacity();
+satToggle.onchange=e=>{satPlane.visible=e.target.checked;comparePanel.classList.toggle('visible',e.target.checked);};
 for(const [id,key] of [['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],['layer-roads','roads'],['layer-courtyards','courtyards'],['layer-perimeter','perimeter']]){
   document.querySelector('#'+id).onchange=e=>layerGroups[key].visible=e.target.checked;
 }
