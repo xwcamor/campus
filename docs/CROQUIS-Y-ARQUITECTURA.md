@@ -72,15 +72,17 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - Las entidades sin geometría tienen estado `Por verificar`.
 - La escena sigue cargando el JSON desde `/data/campus.json`.
 - La compilación Vite termina sin errores.
-- El commit publicado corresponde a `main` y Vercel informa `READY`.
+- Los cambios quedan registrados en `main`.
+- Vercel no se publica ni se comprueba como paso de rutina; requiere solicitud expresa del usuario.
 
 ## Frente norte: Av. Pablo de Olavide
 
-La corrección del 8 de diciembre de 2026 representa el frente norte de forma separada del croquis de edificios:
+Corrección a partir de las imágenes de referencia del usuario:
 
-- **Muro:** tramo continuo entre las coordenadas gráficas `(43,52)` y `(810,52)`, como muro sólido de concreto; reemplaza el zócalo bajo con malla del modelo anterior.
-- **Calzada:** avenida longitudinal exterior, desde `(12,22)` hasta `(823,22)`, más ancha que la vía esquemática anterior y con marcas centrales discontinuas.
-- **Vereda exterior:** tramo preliminar paralelo al muro entre `(43,47)` y `(245,47)`. Sus extremos son aproximados a partir de las referencias aportadas y deben afinarse si el usuario indica otro inicio o final.
+- La avenida Pablo de Olavide está **fuera del campus**. No se debe dibujar una calzada dentro del terreno ni añadir líneas de carril al lado interior del muro.
+- El muro sólido del frente norte se desplaza hacia arriba para seguir la línea amarilla marcada: de `(43,52)–(810,52)` a `(43,18)–(810,20)`.
+- Los tramos superiores de los muros laterales se prolongan hasta la nueva posición para conectar con el muro norte. Se conservan los accesos existentes y los cerramientos sur y este/oeste inferiores.
+- Se retiran la calzada artificial y la vereda provisional que se habían agregado en posiciones incorrectas.
+- La vereda exterior existe según la referencia del usuario, pero su tramo exacto queda pendiente de ubicar; no se inventan sus extremos.
 
-Estos valores pertenecen al lienzo gráfico de 835 × 645; no son metros. La corrección está en la capa de entorno de `src/main.js`, no modifica `public/data/campus.json` ni la versión histórica v1.7. El muro, la avenida y la vereda pueden reajustarse sin desplazar los edificios.
-
+Estas coordenadas son aproximaciones en el lienzo gráfico 835 × 645, no metros. Esta corrección no modifica el inventario de edificios ni la copia histórica del croquis v1.7.

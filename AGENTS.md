@@ -35,14 +35,14 @@ Después de modificar código o datos:
 
 No modificar el croquis para hacer pasar una validación: corregir la regla o el dato solamente con evidencia.
 
-## 4. Publicación obligatoria en Vercel
+## 4. Publicación en Vercel: solo con autorización expresa
 
-- El proyecto Vercel oficial es `campus`, conectado al repositorio `xwcamor/campus`.
-- La rama de producción es `main`; las publicaciones deben corresponder al commit revisado de esa rama.
-- Después de cada cambio aprobado y validado en `main`, verificar la publicación automática de Vercel.
-- Comprobar que el despliegue quede en estado `READY` y probar https://campus-lyart-kappa.vercel.app.
-- Si la integración Git no inicia el despliegue, usar la conexión autenticada de Vercel para publicar el proyecto `campus`; no inventar URLs ni afirmar que se publicó si no se verificó.
-- Existe otro proyecto Vercel llamado `campus-fx4t` conectado al mismo repositorio. No usarlo como destino oficial ni borrarlo o modificarlo sin autorización del propietario.
+- **No publicar, desplegar, promover ni activar despliegues de Vercel por iniciativa propia.**
+- La publicación solo se realiza cuando el usuario lo pide expresamente en la conversación actual.
+- Mientras el usuario desarrolla y prueba en su PC, trabajar únicamente en GitHub `main`; no publicar en Vercel.
+- La configuración del repositorio debe mantener desactivados los despliegues automáticos de Git mediante `git.deploymentEnabled: false` en `vercel.json`.
+- Cuando el usuario solicite publicar, validar primero el commit de `main`, y solo entonces ejecutar el despliegue manual del proyecto oficial `campus`.
+- El proyecto Vercel oficial es `campus`, conectado a `xwcamor/campus`. Existe otro proyecto llamado `campus-fx4t` conectado al mismo repositorio; no usarlo ni modificarlo.
 - No pedir ni escribir tokens o secretos en el repositorio. Las credenciales deben permanecer en los ajustes seguros de Vercel.
 
 ## 5. Criterios de calidad

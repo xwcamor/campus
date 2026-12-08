@@ -59,8 +59,6 @@ const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: tru
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
 const matTowerFin = new THREE.MeshStandardMaterial({ color: 0x264b67, roughness: 0.42, metalness: 0.18 });
 const matRoad = new THREE.MeshStandardMaterial({ color: 0x66727b, roughness: 1 });
-const matAvenue = new THREE.MeshStandardMaterial({ color: 0x3f464b, roughness: 0.98 });
-const matLaneMarking = new THREE.MeshBasicMaterial({ color: 0xe8e5dc });
 const matRoof = new THREE.MeshStandardMaterial({ color: 0xe1ded5, roughness: 0.82 });
 const matGlass = new THREE.MeshStandardMaterial({ color: 0x68aec8, roughness: 0.22, metalness: 0.22, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
 const matWindow = new THREE.MeshStandardMaterial({ color: 0x315d78, roughness: 0.28, metalness: 0.22 });
@@ -445,16 +443,6 @@ function addRoad(x1,y1,x2,y2,width=2.4,material=matRoad) {
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,0.035,len),material);
   mesh.position.set((a.x+b.x)/2,0.01,(a.z+b.z)/2); mesh.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); layerGroups.roads.add(mesh);
 }
-function addPavedSegment(x1,y1,x2,y2,width=1,material=matPaving) {
-  const a=world(x1,y1), b=world(x2,y2), dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
-  if(len<0.1)return;
-  const pavement=new THREE.Mesh(new THREE.BoxGeometry(width,0.085,len),material);
-  pavement.name='Vereda exterior · Av. Pablo de Olavide';
-  pavement.position.set((a.x+b.x)/2,0.035,(a.z+b.z)/2);
-  pavement.rotation.y=Math.atan2(dx,dz);
-  pavement.receiveShadow=true;
-  layerGroups.roads.add(pavement);
-}
 const data = await (await fetch('/data/campus.json')).json();
 data.elements.forEach(addElement);
 addTowerConnections();
@@ -500,11 +488,7 @@ function addSoccerGoal(x,y,depth=1.1){
   for(const [a,b] of bars)addBeamBetween(a,b,.035,m,layerGroups.details);
 }
 addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
-// Vías esquemáticas: perímetro y ejes de circulación visibles en el croquis.
-// Avenida Pablo de Olavide: calzada ampliada fuera del lindero norte.
-addRoad(12,22,823,22,5.2,matAvenue);
-for(let x=75;x<790;x+=42) addRoad(x,22,x+18,22,0.075,matLaneMarking);
-addPavedSegment(43,47,245,47,0.95,matPaving); // tramo de vereda exterior visible en la referencia; extremos aproximados.
+// Vías esquemáticas interiores y del perímetro.
 addRoad(12,628,823,628,2.5);
 addRoad(28,42,28,620,2.4); addRoad(817,42,817,620,2.4);
 addRoad(45,244,790,244,1.35); addRoad(45,475,790,475,1.45);
@@ -552,14 +536,14 @@ function addPerimeterGate(x1,y1,x2,y2){
 }
 function buildCampusPerimeter(){
   // Oeste: la referencia Street View confirma cerco metálico sobre zócalo/muro bajo y portón peatonal.
-  addBoundarySegment(43,52,43,226,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
+  addBoundarySegment(43,18,43,226,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
   addBoundarySegment(43,262,43,618,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
   addPerimeterGate(43,226,43,262);
   // Norte y sur: tramos de cierre con zócalo y malla; geometría aproximada del lindero.
-  addBoundarySegment(43,52,810,52,{baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34});
+  addBoundarySegment(43,18,810,20,{baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34});
   addBoundarySegment(43,618,810,618,{baseHeight:1.0,totalHeight:2.65,mesh:true,stone:true});
   // Este: malla metálica junto a Av. Industrial. Se deja despejada la boca de salida del Patio Este.
-  addBoundarySegment(810,52,810,224,{baseHeight:.72,totalHeight:2.65,mesh:true,stone:false});
+  addBoundarySegment(810,20,810,224,{baseHeight:.72,totalHeight:2.65,mesh:true,stone:false});
   addBoundarySegment(810,270,810,618,{baseHeight:.72,totalHeight:2.65,mesh:true,stone:false});
   addGatePillar(810,224);addGatePillar(810,270);
   const west=world(49,244),east=world(805,247);
