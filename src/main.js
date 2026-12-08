@@ -10,7 +10,7 @@ const dayColor = new THREE.Color(0xdbe5ec), nightColor = new THREE.Color(0x101c2
 scene.background = dayColor.clone();
 scene.fog = new THREE.Fog(0xdbe5ec, 150, 280);
 const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 500);
-camera.position.set(132, 150, 150);
+camera.position.set(innerWidth < 900 ? 76 : 88, innerWidth < 900 ? 88 : 105, innerWidth < 900 ? 88 : 105);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -72,7 +72,7 @@ const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness:
 
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(112, 88), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShadow = true; scene.add(ground);
-const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(100.2, 77.4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72, depthWrite: false }));
+const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
 new THREE.TextureLoader().load('/data/satellite_v17_clean.webp', tex => { tex.colorSpace = THREE.SRGBColorSpace; satPlane.material.map = tex; satPlane.material.needsUpdate = true; });
 
@@ -582,7 +582,7 @@ search.addEventListener('input',()=>{
   [...items.children].forEach((btn)=>{btn.hidden=!btn.textContent.toLocaleLowerCase('es').includes(q);});
 });
 document.querySelector('#top').onclick=()=>{camera.position.set(0,145,.1);orbit.target.set(0,0,0);orbit.update();};
-document.querySelector('#reset').onclick=()=>{camera.position.set(132,150,150);orbit.target.set(0,0,0);orbit.update();};
+document.querySelector('#reset').onclick=()=>{camera.position.set(innerWidth<900?76:88,innerWidth<900?88:105,innerWidth<900?88:105);orbit.target.set(0,0,0);orbit.update();};
 let walking=false;
 const walkPad=document.querySelector('#walk-pad');
 function setWalking(active){
@@ -612,6 +612,7 @@ for(const btn of moveButtons){
 const satToggle=document.querySelector('#sat'),comparePanel=document.querySelector('#map-compare'),opacitySlider=document.querySelector('#sat-opacity'),opacityValue=document.querySelector('#sat-opacity-value');
 function updateReferenceOpacity(){const value=Number(opacitySlider.value);satPlane.material.opacity=value/100;opacityValue.value=value+'%';opacityValue.textContent=value+'%';}
 opacitySlider.addEventListener('input',updateReferenceOpacity);updateReferenceOpacity();
+satPlane.visible=satToggle.checked;comparePanel.classList.toggle('visible',satToggle.checked);
 satToggle.onchange=e=>{satPlane.visible=e.target.checked;comparePanel.classList.toggle('visible',e.target.checked);};
 for(const [id,key] of [['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],['layer-roads','roads'],['layer-courtyards','courtyards'],['layer-perimeter','perimeter']]){
   document.querySelector('#'+id).onchange=e=>layerGroups[key].visible=e.target.checked;
