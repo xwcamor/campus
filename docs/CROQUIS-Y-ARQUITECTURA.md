@@ -85,3 +85,16 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - Estos cambios solo afectan la escena y el entorno. No mueven ni alteran las 44 entidades del croquis v1.7.
 
 No publicar en Vercel salvo petición expresa del usuario.
+
+## Corrección del lindero este según marca amarilla del usuario
+
+La línea amarilla de la referencia del usuario representa el límite de la propiedad de SENATI, no una avenida ni una línea para colocar una segunda pared.
+
+- El muro azul del costado este se desplaza desde la ubicación interior anterior (`x=810`) hasta el lindero indicado (`x=835`).
+- Los muros norte y sur se extienden hasta `x=835` para encontrarse con el límite este y cerrar el recinto.
+- El muro este es continuo, sólido y azul SENATI; no se dejan rejas ni un retranqueo en el tramo marcado.
+- Se conserva el ingreso peatonal occidental. No se crea ni se supone una salida oriental en este límite.
+- El espacio entre la antigua pared azul y la línea amarilla pasa a quedar dentro del recinto SENATI.
+
+Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no metros ni levantamiento topográfico. No se modifica la posición de edificios ni se publica en Vercel sin petición expresa.
+

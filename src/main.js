@@ -562,20 +562,20 @@ function addGatePillar(x,y,height=2.55){
 }
 function buildCampusPerimeter(){
   // Cerramiento completo: muro sólido azul SENATI en los cuatro lados del croquis.
-  // Se conservan abiertos el ingreso peatonal del oeste y la salida del patio este.
+  // La línea amarilla indicada por el usuario marca el lindero este de SENATI:
+  // el muro debe ir sobre esa línea, no sobre la pared azul anterior que estaba más adentro.
+  // Se conserva abierto únicamente el ingreso peatonal confirmado del oeste.
   const blueWall={baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34,wallMaterial:matSenatiBlue};
   // Lado oeste, con paso peatonal abierto.
   addBoundarySegment(43,18,43,226,blueWall);
   addBoundarySegment(43,262,43,618,blueWall);
   addGatePillar(43,226);addGatePillar(43,262);
-  // Frente norte hacia Av. Pablo de Olavide.
-  addBoundarySegment(43,18,810,20,blueWall);
-  // Fondo sur, continuo.
-  addBoundarySegment(43,618,810,618,blueWall);
-  // Lado este, con salida del Patio Este abierta.
-  addBoundarySegment(810,20,810,224,blueWall);
-  addBoundarySegment(810,270,810,618,blueWall);
-  addGatePillar(810,224);addGatePillar(810,270);
+  // Frente norte hacia Av. Pablo de Olavide: se extiende hasta el lindero amarillo.
+  addBoundarySegment(43,18,835,20,blueWall);
+  // Fondo sur, continuo hasta el nuevo extremo oriental.
+  addBoundarySegment(43,618,835,618,blueWall);
+  // Lado este: muro azul continuo en la línea amarilla, sin rejas ni retranqueo.
+  addBoundarySegment(835,20,835,618,blueWall);
   const west=world(49,244),east=world(805,247);
   const entry=makeLabel('INGRESO PRINCIPAL');entry.position.set(west.x+1.2,3.3,west.z);layerGroups.details.add(entry);labels.push(entry);
   const exit=makeLabel('SALIDA · PATIO ESTE');exit.position.set(east.x-1.3,3.2,east.z);layerGroups.details.add(exit);labels.push(exit);
