@@ -502,6 +502,13 @@ function addSoccerGoal(x,y,depth=1.1){
 addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
 // Av. Pablo de Olavide: calzada exterior, al norte del muro SENATI.
 addRoad(12,-8,823,-6,5.0,matPabloOlavide);
+const avenueMarking = new THREE.MeshStandardMaterial({color:0xe7e5dd,roughness:0.9});
+for(let x=70;x<790;x+=52) addRoad(x,-7.1,x+24,-7.05,0.105,avenueMarking);
+const avenueName=makeLabel('AV. PABLO DE OLAVIDE');
+const avenueNamePosition=world(417,-10.5);
+avenueName.position.set(avenueNamePosition.x,0.32,avenueNamePosition.z);
+avenueName.scale.set(4.8,0.72,1);
+layerGroups.roads.add(avenueName);
 addSidewalk(43,14,810,16,0.58);
 // Vías esquemáticas interiores y del perímetro.
 addRoad(12,628,823,628,2.5);
@@ -578,8 +585,9 @@ renderer.domElement.addEventListener('click',e=>{
   raycaster.setFromCamera(pointer,camera); const hit=raycaster.intersectObjects(pickables,false)[0];
   if(hit) showInfo(hit.object.userData.element);
 });
-function showInfo(el) { document.querySelector('#info').innerHTML=`<b>${el.name}</b><p>${el.id} · ${el.status || 'Identificado'}</p><p>${el.description || 'Elemento identificado en el croquis del campus.'}</p>`; }
+function showInfo(el) { /* La ficha emergente se retiró para mantener despejada la barra. */ }
 const items=document.querySelector('#items');
+document.querySelector('#elements-count').textContent=`(${data.elements.length})`;
 for(const el of data.elements) {
   const btn=document.createElement('button'); btn.className='item'; btn.textContent=`${el.id} · ${el.name}`;
   btn.onclick=()=>{ if(!el.svgBounds)return; const p=world(el.svgBounds.centerX,el.svgBounds.centerY); orbit.target.set(p.x,0,p.z); const d=innerWidth<900?24:17; camera.position.set(p.x+d,innerWidth<900?d*.9:19,p.z+d); orbit.update(); showInfo(el); if(innerWidth<900) setPanelOpen(false); }; items.appendChild(btn);
@@ -629,9 +637,20 @@ function updateReferenceOpacity(){const value=Number(opacitySlider.value);satPla
 opacitySlider.addEventListener('input',updateReferenceOpacity);updateReferenceOpacity();
 satPlane.visible=satToggle.checked;comparePanel.classList.toggle('visible',satToggle.checked);
 satToggle.onchange=e=>{satPlane.visible=e.target.checked;comparePanel.classList.toggle('visible',e.target.checked);};
-for(const [id,key] of [['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],['layer-roads','roads'],['layer-courtyards','courtyards'],['layer-perimeter','perimeter']]){
-  document.querySelector('#'+id).onchange=e=>layerGroups[key].visible=e.target.checked;
+const layerControls=[['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],['layer-roads','roads'],['layer-courtyards','courtyards'],['layer-perimeter','perimeter']];
+function syncLayerControls(){
+  const all=layerControls.every(([id])=>document.querySelector('#'+id).checked);
+  document.querySelector('#layers-all').textContent=all?'Desmarcar todas':'Marcar todas';
 }
+for(const [id,key] of layerControls){
+  document.querySelector('#'+id).onchange=e=>{layerGroups[key].visible=e.target.checked;syncLayerControls();};
+}
+document.querySelector('#layers-all').onclick=()=>{
+  const enable=layerControls.some(([id])=>!document.querySelector('#'+id).checked);
+  for(const [id,key] of layerControls){document.querySelector('#'+id).checked=enable;layerGroups[key].visible=enable;}
+  syncLayerControls();
+};
+syncLayerControls();
 const keys={}; addEventListener('keydown',e=>keys[e.code]=true); addEventListener('keyup',e=>keys[e.code]=false);
 const clock=new THREE.Clock();
 function animate(){
@@ -648,7 +667,8 @@ function animate(){
 animate();
 function setPanelOpen(open){
  const panel=document.querySelector('#panel');panel.classList.toggle('is-collapsed',!open);
- const toggle=document.querySelector('#panel-toggle');toggle.textContent=open?'Cerrar ✕':'Edificios ☰';toggle.setAttribute('aria-expanded',String(open));
+ const toggle=document.querySelector('#panel-toggle');toggle.textContent=open?'Ocultar ✕':'Menú';toggle.setAttribute('aria-expanded',String(open));
+ toggle.setAttribute('aria-label',open?'Ocultar barra':'Mostrar barra');
 }
 if(innerWidth<900)setPanelOpen(false);
 document.querySelector('#panel-toggle').onclick=()=>setPanelOpen(document.querySelector('#panel').classList.contains('is-collapsed'));

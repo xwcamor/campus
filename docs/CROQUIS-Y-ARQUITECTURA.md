@@ -85,3 +85,12 @@ Diseño actual según las referencias del usuario:
 - La corrección solo modifica la capa de entorno de `src/main.js`. No altera los 44 elementos del inventario del croquis ni la copia histórica v1.7.
 
 Las coordenadas son unidades gráficas del lienzo 835 × 645; no son metros ni un levantamiento topográfico. No publicar en Vercel salvo petición expresa del usuario.
+
+## Interfaz y avenida Pablo de Olavide
+
+- La barra lateral puede ocultarse y volver a abrirse tanto en escritorio como en móvil.
+- La lista de elementos permanece plegada al iniciar; se abre a demanda y conserva búsqueda y enfoque de cámara.
+- Las capas visibles incluyen una acción para marcar o desmarcar todas de una vez.
+- Se retiró la tarjeta de ficha del elemento seleccionado para despejar la interfaz.
+- La avenida Pablo de Olavide conserva la calzada exterior y la acera aprobadas; se añadieron marcas viales discontinuas y el rótulo de la avenida. Todo permanece en la capa de circulación.
+- No se publica en Vercel sin solicitud expresa del usuario.
