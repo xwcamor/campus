@@ -73,3 +73,14 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - La escena sigue cargando el JSON desde `/data/campus.json`.
 - La compilación Vite termina sin errores.
 - El commit publicado corresponde a `main` y Vercel informa `READY`.
+
+## Frente norte: Av. Pablo de Olavide
+
+La corrección del 8 de diciembre de 2026 representa el frente norte de forma separada del croquis de edificios:
+
+- **Muro:** tramo continuo entre las coordenadas gráficas `(43,52)` y `(810,52)`, como muro sólido de concreto; reemplaza el zócalo bajo con malla del modelo anterior.
+- **Calzada:** avenida longitudinal exterior, desde `(12,22)` hasta `(823,22)`, más ancha que la vía esquemática anterior y con marcas centrales discontinuas.
+- **Vereda exterior:** tramo preliminar paralelo al muro entre `(43,47)` y `(245,47)`. Sus extremos son aproximados a partir de las referencias aportadas y deben afinarse si el usuario indica otro inicio o final.
+
+Estos valores pertenecen al lienzo gráfico de 835 × 645; no son metros. La corrección está en la capa de entorno de `src/main.js`, no modifica `public/data/campus.json` ni la versión histórica v1.7. El muro, la avenida y la vereda pueden reajustarse sin desplazar los edificios.
+
