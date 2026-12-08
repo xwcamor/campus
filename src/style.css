@@ -56,3 +56,6 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
 #map-compare a{color:#8bc9ff;font-size:11px;text-decoration:none}
 #map-compare a:hover{text-decoration:underline}
 @media(max-width:900px){#map-compare{padding:9px}#sat-opacity{min-height:28px}}
+
+.compare-ends{display:flex;justify-content:space-between;gap:8px;color:#9db4c9;font-size:10px}
+#map-compare{display:block}
