@@ -1,4 +1,4 @@
-# SENATI Independencia · Campus 3D v1.0
+# SENATI Independencia · Campus 3D v1.1
 
 Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene el proyecto **descomprimido y organizado**; no es necesario extraer un ZIP.
 
@@ -26,6 +26,12 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
+
+## Correcciones de v1.1
+
+- Se incorpora en `public/data/satellite_v17_clean.webp` la imagen satelital/croquis que utiliza la comparación.
+- La imagen se muestra inicialmente debajo de los volúmenes 3D y el deslizador permite graduar su opacidad para comparar la huella del modelo.
+- El plano de referencia ocupa ahora la superficie completa del terreno base; la cámara inicial vuelve a encuadrar el campus a mayor tamaño, con un ajuste específico para móviles.
 
 ## Correcciones de v1.0
 
