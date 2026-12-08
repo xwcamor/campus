@@ -67,3 +67,15 @@ El croquis v1.7 es la autoridad para la ubicación y proporciones en planta. Sus
 - https://github.com/xwcamor/aula-3d
 - https://github.com/xwcamor/proyecto_grupo1
 - https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE (consulta; no se modifica)
+
+## Desarrollo seguro, croquis y publicación
+
+- La rama oficial de trabajo es `main`. Las instrucciones para asistentes de IA están en `AGENTS.md`.
+- Antes de modificar el croquis ejecuta `npm run validate:campus`.
+- Para comprobar la compilación ejecuta `npm run build`.
+- El archivo activo de distribución es `public/data/campus.json`; el respaldo inmutable del croquis v1.7 está en `public/data/versions/campus-v1.7.json`.
+- El croquis usa coordenadas gráficas de 835 × 645. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
+- El proyecto Vercel oficial es `campus`, conectado a `xwcamor/campus` y a la rama `main`. Su dominio de prueba es https://campus-lyart-kappa.vercel.app.
+- El ZIP `SENATI_Campus_3D_v0.5.zip` se conserva como paquete histórico. La aplicación actual se ejecuta desde el proyecto descomprimido y no depende del ZIP.
+
+Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y validación.

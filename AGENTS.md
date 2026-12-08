@@ -1,0 +1,55 @@
+# Instrucciones para asistentes de IA — Campus SENATI 3D
+
+Estas reglas se aplican a cualquier asistente de IA, agente de programación o colaborador automatizado que modifique este repositorio.
+
+## 1. Rama de trabajo obligatoria
+
+- La única rama de trabajo autorizada es `main`.
+- Antes de editar, comprobar `git status --short` y `git branch --show-current`.
+- Actualizar siempre desde el remoto con `git fetch origin` y `git pull --ff-only origin main`, después de proteger cualquier cambio local.
+- No crear, cambiar ni usar ramas alternativas. No abrir PR como sustituto del trabajo en `main`.
+- Los cambios aprobados se guardan mediante commits directamente en `main`.
+- Nunca ejecutar `git reset --hard`, `git clean -fd`, force-push ni operaciones destructivas para resolver conflictos sin autorización explícita.
+- Nunca ejecutar `git stash pop` sin revisar antes el contenido y el estado del árbol de trabajo.
+
+## 2. Protección del croquis y de la geometría
+
+- `public/data/campus.json` es la distribución activa del campus.
+- `public/data/versions/campus-v1.7.json` es la copia histórica del croquis v1.7; no editarla ni sobrescribirla.
+- Antes de cambiar la distribución activa, crear una nueva copia versionada en `public/data/versions/`.
+- No cambiar coordenadas, proporciones, orientación ni escala por intuición. Solicitar evidencia del croquis, fotografía, medida o indicación explícita del usuario.
+- `coordinateReference.metricScale` debe permanecer en `null` y `georeferenced` en `false` hasta contar con una escala métrica y georreferenciación verificadas.
+- Mantener los identificadores de entidades estables. No reutilizar un ID para otro edificio.
+- Conservar los estados `Confirmado por usuario`, `Identificado en imagen` y `Por verificar`; no convertir una inferencia visual en un dato confirmado.
+- Separar la ubicación/transformación de cada edificio de su geometría 3D. Un ajuste de ubicación no debe obligar a remodelar el edificio.
+- No copiar aplicaciones completas de los repositorios de alumnos dentro de este proyecto. Reutilizar componentes o modelos aislados, documentar su origen y adaptar sus coordenadas, materiales y controles a la escena principal.
+
+## 3. Validación obligatoria antes de publicar
+
+Después de modificar código o datos:
+
+1. Ejecutar `npm run validate:campus`.
+2. Ejecutar `npm run build`.
+3. Corregir errores antes de considerar listo el cambio.
+4. Revisar el diff y confirmar que no se incluyeron credenciales, archivos locales ni respaldos accidentales.
+
+No modificar el croquis para hacer pasar una validación: corregir la regla o el dato solamente con evidencia.
+
+## 4. Publicación obligatoria en Vercel
+
+- El proyecto Vercel oficial es `campus`, conectado al repositorio `xwcamor/campus`.
+- La rama de producción es `main`; las publicaciones deben corresponder al commit revisado de esa rama.
+- Después de cada cambio aprobado y validado en `main`, verificar la publicación automática de Vercel.
+- Comprobar que el despliegue quede en estado `READY` y probar https://campus-lyart-kappa.vercel.app.
+- Si la integración Git no inicia el despliegue, usar la conexión autenticada de Vercel para publicar el proyecto `campus`; no inventar URLs ni afirmar que se publicó si no se verificó.
+- Existe otro proyecto Vercel llamado `campus-fx4t` conectado al mismo repositorio. No usarlo como destino oficial ni borrarlo o modificarlo sin autorización del propietario.
+- No pedir ni escribir tokens o secretos en el repositorio. Las credenciales deben permanecer en los ajustes seguros de Vercel.
+
+## 5. Criterios de calidad
+
+- Mantener la aplicación ligera y compatible con escritorio y móviles.
+- Probar cargas de JSON, texturas y modelos mediante rutas compatibles con Vite/Vercel.
+- Preferir módulos de modelo independientes y formatos optimizados como glTF/GLB para futuras integraciones.
+- Mantener créditos de los autores de los proyectos reutilizados.
+- No presentar medidas, alturas o ubicaciones aproximadas como levantamientos arquitectónicos certificados.
+- Documentar cambios estructurales y decisiones que afecten a los siguientes desarrollos.
