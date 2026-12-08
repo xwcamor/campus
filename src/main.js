@@ -59,6 +59,7 @@ const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: tru
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
 const matTowerFin = new THREE.MeshStandardMaterial({ color: 0x264b67, roughness: 0.42, metalness: 0.18 });
 const matRoad = new THREE.MeshStandardMaterial({ color: 0x66727b, roughness: 1 });
+const matPabloOlavide = new THREE.MeshStandardMaterial({ color: 0x454b50, roughness: 1 });
 const matRoof = new THREE.MeshStandardMaterial({ color: 0xe1ded5, roughness: 0.82 });
 const matGlass = new THREE.MeshStandardMaterial({ color: 0x68aec8, roughness: 0.22, metalness: 0.22, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
 const matWindow = new THREE.MeshStandardMaterial({ color: 0x315d78, roughness: 0.28, metalness: 0.22 });
@@ -68,6 +69,7 @@ const matRoofBlue = new THREE.MeshStandardMaterial({ color: 0x285d91, roughness:
 const matRoofDark = new THREE.MeshStandardMaterial({ color: 0x354b5a, roughness: 0.72 });
 const matSolar = new THREE.MeshStandardMaterial({ color: 0x173f70, roughness: 0.28, metalness: 0.32 });
 const matTrimBlue = new THREE.MeshStandardMaterial({ color: 0x1b5c91, roughness: 0.55 });
+const matSenatiBlue = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.82 });
 const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness: 0.95 });
 
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(112, 88), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
@@ -443,6 +445,16 @@ function addRoad(x1,y1,x2,y2,width=2.4,material=matRoad) {
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,0.035,len),material);
   mesh.position.set((a.x+b.x)/2,0.01,(a.z+b.z)/2); mesh.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); layerGroups.roads.add(mesh);
 }
+function addSidewalk(x1,y1,x2,y2,width=0.58) {
+  const a=world(x1,y1), b=world(x2,y2), dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
+  if(len<0.1)return;
+  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(width,0.06,len),matPaving);
+  sidewalk.name='Acera exterior · Av. Pablo de Olavide';
+  sidewalk.position.set((a.x+b.x)/2,0.045,(a.z+b.z)/2);
+  sidewalk.rotation.y=Math.atan2(dx,dz);
+  sidewalk.receiveShadow=true;
+  layerGroups.roads.add(sidewalk);
+}
 const data = await (await fetch('/data/campus.json')).json();
 data.elements.forEach(addElement);
 addTowerConnections();
@@ -488,19 +500,22 @@ function addSoccerGoal(x,y,depth=1.1){
   for(const [a,b] of bars)addBeamBetween(a,b,.035,m,layerGroups.details);
 }
 addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
+// Av. Pablo de Olavide: calzada exterior, al norte del muro SENATI.
+addRoad(12,-8,823,-6,5.0,matPabloOlavide);
+addSidewalk(43,14,810,16,0.58);
 // Vías esquemáticas interiores y del perímetro.
 addRoad(12,628,823,628,2.5);
 addRoad(28,42,28,620,2.4); addRoad(817,42,817,620,2.4);
 addRoad(45,244,790,244,1.35); addRoad(45,475,790,475,1.45);
 addRoad(465,50,465,610,1.15); addRoad(720,65,720,600,1.15);
 // Cerramiento exterior: muro bajo + malla metálica en los tramos documentados; dos accesos quedan diferenciados.
-function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=true,solid=false,stone=true,thickness=.22}={}){
+function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=true,solid=false,stone=true,thickness=.22,wallMaterial=null}={}){
   const a=world(x1,y1),b=world(x2,y2),dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
   if(len<.1)return;
   const centerX=(a.x+b.x)/2,centerZ=(a.z+b.z)/2;
   if(solid || baseHeight>.03){
     const wallH=solid?totalHeight:baseHeight;
-    const wall=new THREE.Mesh(new THREE.BoxGeometry(thickness,wallH,len),stone?matStone:matConcrete);
+    const wall=new THREE.Mesh(new THREE.BoxGeometry(thickness,wallH,len),wallMaterial || (stone?matStone:matConcrete));
     wall.position.set(centerX,wallH/2,centerZ);wall.rotation.y=angle;wall.castShadow=true;wall.receiveShadow=true;layerGroups.perimeter.add(wall);
   }
   if(!solid && baseHeight>.03){
@@ -539,8 +554,8 @@ function buildCampusPerimeter(){
   addBoundarySegment(43,18,43,226,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
   addBoundarySegment(43,262,43,618,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
   addPerimeterGate(43,226,43,262);
-  // Norte y sur: tramos de cierre con zócalo y malla; geometría aproximada del lindero.
-  addBoundarySegment(43,18,810,20,{baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34});
+  // Muro norte sólido azul SENATI; el resto del cerramiento conserva sus materiales y mallas.
+  addBoundarySegment(43,18,810,20,{baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34,wallMaterial:matSenatiBlue});
   addBoundarySegment(43,618,810,618,{baseHeight:1.0,totalHeight:2.65,mesh:true,stone:true});
   // Este: malla metálica junto a Av. Industrial. Se deja despejada la boca de salida del Patio Este.
   addBoundarySegment(810,20,810,224,{baseHeight:.72,totalHeight:2.65,mesh:true,stone:false});

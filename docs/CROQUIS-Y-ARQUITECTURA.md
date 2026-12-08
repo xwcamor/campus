@@ -77,12 +77,11 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 
 ## Frente norte: Av. Pablo de Olavide
 
-Corrección a partir de las imágenes de referencia del usuario:
+Diseño actual según las referencias del usuario:
 
-- La avenida Pablo de Olavide está **fuera del campus**. No se debe dibujar una calzada dentro del terreno ni añadir líneas de carril al lado interior del muro.
-- El muro sólido del frente norte se desplaza hacia arriba para seguir la línea amarilla marcada: de `(43,52)–(810,52)` a `(43,18)–(810,20)`.
-- Los tramos superiores de los muros laterales se prolongan hasta la nueva posición para conectar con el muro norte. Se conservan los accesos existentes y los cerramientos sur y este/oeste inferiores.
-- Se retiran la calzada artificial y la vereda provisional que se habían agregado en posiciones incorrectas.
-- La vereda exterior existe según la referencia del usuario, pero su tramo exacto queda pendiente de ubicar; no se inventan sus extremos.
+- **Avenida:** calzada exterior pavimentada, paralela al lindero norte y situada fuera del campus. Se modela como una franja de asfalto sin demarcación central inventada.
+- **Acera:** franja peatonal estrecha entre la calzada y el muro. Es una aproximación visual; su ancho y los extremos se pueden afinar con nuevas referencias.
+- **Muro:** tramo sólido continuo azul SENATI entre las coordenadas gráficas aproximadas `(43,18)` y `(810,20)`. Los laterales se prolongan hasta conectar con este frente.
+- La corrección solo modifica la capa de entorno de `src/main.js`. No altera los 44 elementos del inventario del croquis ni la copia histórica v1.7.
 
-Estas coordenadas son aproximaciones en el lienzo gráfico 835 × 645, no metros. Esta corrección no modifica el inventario de edificios ni la copia histórica del croquis v1.7.
+Las coordenadas son unidades gráficas del lienzo 835 × 645; no son metros ni un levantamiento topográfico. No publicar en Vercel salvo petición expresa del usuario.
