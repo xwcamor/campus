@@ -75,22 +75,13 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - Los cambios quedan registrados en `main`.
 - Vercel no se publica ni se comprueba como paso de rutina; requiere solicitud expresa del usuario.
 
-## Frente norte: Av. Pablo de Olavide
+## Perímetro completo y Av. Pablo de Olavide
 
-Diseño actual según las referencias del usuario:
+- Los cuatro lados del rectángulo del croquis se representan con muro sólido azul SENATI, sin malla ni rejas y sin zócalo gris expuesto.
+- Se conservan abiertos el ingreso peatonal del oeste y la salida del Patio Este. Sus extremos se rematan con pilastras azules.
+- El plano base coincide con las dimensiones del plano de referencia satelital (112 × 86.6 unidades Three.js) para evitar un borde de terreno desalineado.
+- La Avenida Pablo de Olavide se mantiene fuera del muro norte, con calzada asfaltada, línea central discontinua, líneas continuas de borde, rótulo y acera estrecha junto al muro.
+- Las dimensiones son proporciones gráficas y visuales, no mediciones topográficas ni metros verificados.
+- Estos cambios solo afectan la escena y el entorno. No mueven ni alteran las 44 entidades del croquis v1.7.
 
-- **Avenida:** calzada exterior pavimentada, paralela al lindero norte y situada fuera del campus. Se modela como una franja de asfalto sin demarcación central inventada.
-- **Acera:** franja peatonal estrecha entre la calzada y el muro. Es una aproximación visual; su ancho y los extremos se pueden afinar con nuevas referencias.
-- **Muro:** tramo sólido continuo azul SENATI entre las coordenadas gráficas aproximadas `(43,18)` y `(810,20)`. Los laterales se prolongan hasta conectar con este frente.
-- La corrección solo modifica la capa de entorno de `src/main.js`. No altera los 44 elementos del inventario del croquis ni la copia histórica v1.7.
-
-Las coordenadas son unidades gráficas del lienzo 835 × 645; no son metros ni un levantamiento topográfico. No publicar en Vercel salvo petición expresa del usuario.
-
-## Interfaz y avenida Pablo de Olavide
-
-- La barra lateral puede ocultarse y volver a abrirse tanto en escritorio como en móvil.
-- La lista de elementos permanece plegada al iniciar; se abre a demanda y conserva búsqueda y enfoque de cámara.
-- Las capas visibles incluyen una acción para marcar o desmarcar todas de una vez.
-- Se retiró la tarjeta de ficha del elemento seleccionado para despejar la interfaz.
-- La avenida Pablo de Olavide conserva la calzada exterior y la acera aprobadas; se añadieron marcas viales discontinuas y el rótulo de la avenida. Todo permanece en la capa de circulación.
-- No se publica en Vercel sin solicitud expresa del usuario.
+No publicar en Vercel salvo petición expresa del usuario.

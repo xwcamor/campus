@@ -72,7 +72,7 @@ const matTrimBlue = new THREE.MeshStandardMaterial({ color: 0x1b5c91, roughness:
 const matSenatiBlue = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.82 });
 const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness: 0.95 });
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(112, 88), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShadow = true; scene.add(ground);
 const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
@@ -503,11 +503,14 @@ addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
 // Av. Pablo de Olavide: calzada exterior, al norte del muro SENATI.
 addRoad(12,-8,823,-6,5.0,matPabloOlavide);
 const avenueMarking = new THREE.MeshStandardMaterial({color:0xe7e5dd,roughness:0.9});
+// Línea central discontinua y bordes continuos de la calzada.
 for(let x=70;x<790;x+=52) addRoad(x,-7.1,x+24,-7.05,0.105,avenueMarking);
+addRoad(12,-27.0,823,-25.0,0.085,avenueMarking);
+addRoad(12,11.0,823,13.0,0.085,avenueMarking);
 const avenueName=makeLabel('AV. PABLO DE OLAVIDE');
 const avenueNamePosition=world(417,-10.5);
-avenueName.position.set(avenueNamePosition.x,0.32,avenueNamePosition.z);
-avenueName.scale.set(4.8,0.72,1);
+avenueName.position.set(avenueNamePosition.x,0.75,avenueNamePosition.z);
+avenueName.scale.set(6.2,0.92,1);
 layerGroups.roads.add(avenueName);
 addSidewalk(43,14,810,16,0.58);
 // Vías esquemáticas interiores y del perímetro.
@@ -551,22 +554,27 @@ function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=t
     rail.position.set(centerX,totalHeight-.05,centerZ);rail.rotation.y=angle;layerGroups.perimeter.add(rail);
   }
 }
-function addGatePillar(x,y,height=2.9){const p=world(x,y);const post=new THREE.Mesh(new THREE.BoxGeometry(.30,height,.30),matConcrete);post.position.set(p.x,height/2,p.z);post.castShadow=true;layerGroups.perimeter.add(post);const cap=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.42),matTrimBlue);cap.position.set(p.x,height+.06,p.z);layerGroups.perimeter.add(cap);}
-function addPerimeterGate(x1,y1,x2,y2){
-  addBoundarySegment(x1,y1,x2,y2,{baseHeight:0,totalHeight:2.7,mesh:true,stone:false,thickness:.09});
-  addGatePillar(x1,y1);addGatePillar(x2,y2);
+function addGatePillar(x,y,height=2.55){
+  const p=world(x,y);
+  const post=new THREE.Mesh(new THREE.BoxGeometry(.38,height,.38),matSenatiBlue);
+  post.position.set(p.x,height/2,p.z);post.castShadow=true;post.receiveShadow=true;
+  layerGroups.perimeter.add(post);
 }
 function buildCampusPerimeter(){
-  // Oeste: la referencia Street View confirma cerco metálico sobre zócalo/muro bajo y portón peatonal.
-  addBoundarySegment(43,18,43,226,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
-  addBoundarySegment(43,262,43,618,{baseHeight:1.15,totalHeight:2.85,mesh:true,stone:true});
-  addPerimeterGate(43,226,43,262);
-  // Muro norte sólido azul SENATI; el resto del cerramiento conserva sus materiales y mallas.
-  addBoundarySegment(43,18,810,20,{baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34,wallMaterial:matSenatiBlue});
-  addBoundarySegment(43,618,810,618,{baseHeight:1.0,totalHeight:2.65,mesh:true,stone:true});
-  // Este: malla metálica junto a Av. Industrial. Se deja despejada la boca de salida del Patio Este.
-  addBoundarySegment(810,20,810,224,{baseHeight:.72,totalHeight:2.65,mesh:true,stone:false});
-  addBoundarySegment(810,270,810,618,{baseHeight:.72,totalHeight:2.65,mesh:true,stone:false});
+  // Cerramiento completo: muro sólido azul SENATI en los cuatro lados del croquis.
+  // Se conservan abiertos el ingreso peatonal del oeste y la salida del patio este.
+  const blueWall={baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34,wallMaterial:matSenatiBlue};
+  // Lado oeste, con paso peatonal abierto.
+  addBoundarySegment(43,18,43,226,blueWall);
+  addBoundarySegment(43,262,43,618,blueWall);
+  addGatePillar(43,226);addGatePillar(43,262);
+  // Frente norte hacia Av. Pablo de Olavide.
+  addBoundarySegment(43,18,810,20,blueWall);
+  // Fondo sur, continuo.
+  addBoundarySegment(43,618,810,618,blueWall);
+  // Lado este, con salida del Patio Este abierta.
+  addBoundarySegment(810,20,810,224,blueWall);
+  addBoundarySegment(810,270,810,618,blueWall);
   addGatePillar(810,224);addGatePillar(810,270);
   const west=world(49,244),east=world(805,247);
   const entry=makeLabel('INGRESO PRINCIPAL');entry.position.set(west.x+1.2,3.3,west.z);layerGroups.details.add(entry);labels.push(entry);
