@@ -62,6 +62,7 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
 
 
 /* Barra lateral plegable en escritorio y móvil */
+#panel.is-collapsed #panel-content{display:none}
 .panel-toggle{background:#28577d;min-height:36px}
 #panel.is-collapsed{width:58px;height:54px;right:auto;bottom:auto;overflow:hidden;padding:8px}
 #panel.is-collapsed .brand{display:none}
