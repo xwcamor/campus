@@ -134,3 +134,15 @@ El editor permite mover, redimensionar, girar, dibujar nuevos tramos, cambiar un
 
 Antes de iniciar los ajustes visuales se guardó una copia completa de la distribución actual (44 elementos y 16 tramos iniciales de infraestructura) en `public/data/versions/campus-infrastructure-baseline.json`. Esta versión es el punto de retorno previo a las correcciones manuales de avenidas, circulación, muros y rejas.
 
+## Perímetro y calles exteriores según la referencia marcada por el usuario
+
+La nueva referencia visual del 9 de diciembre de 2026 establece que el rectángulo azul es el límite de SENATI y que la franja exterior amarilla corresponde a la circulación vial. Las coordenadas siguientes son aproximaciones en el lienzo gráfico, no levantamientos topográficos.
+
+- El muro azul se alinea con el rectángulo interior señalado: oeste `x=63`, este `x=807`, norte `y=43`, sur `y=614`. Se mantiene la abertura peatonal oeste entre `y=242` y `y=274`.
+- La pista exterior se representa como calzada asfaltada continua con eje central discontinuo y líneas de borde.
+- Se agregan aceras entre el muro y las pistas en los cuatro frentes; la acera oeste se divide para conservar el ingreso peatonal.
+- Las vías se identifican con los nombres de referencia: `Av. Pablo de Olavide` al norte, `Av. Industrial` al este, `Calle Isidro Bonifaz` al sur y `Av. Alfredo Mendiola` al oeste. Las etiquetas se muestran en tamaño cartográfico grande.
+- El editor de infraestructura representa los anchos en proporción a la escala Three.js (0.12 unidades de mundo por unidad del croquis), de modo que la calzada y las aceras se puedan seleccionar y ajustar de forma visual.
+
+La Municipalidad de Independencia identifica el frontis de SENATI sobre Av. Alfredo Mendiola entre Calle Isidro Bonifaz y Calle Pablo de Olavide. Una referencia de SENATI Independencia también sitúa el campus entre Pablo de Olavide e Isidro Bonifaz, junto a la Panamericana Norte. Fuentes: https://www.muniindependencia.gob.pe/sgma/pdf/ubicacion.pdf y https://www.youtube.com/watch?v=YPyjyPirh_g.
+

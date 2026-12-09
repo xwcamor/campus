@@ -1445,22 +1445,22 @@
       "name": "Av. Pablo de Olavide",
       "points": [
         [
-          12,
-          -8
+          43,
+          4
         ],
         [
-          843,
-          -6
+          827,
+          4
         ]
       ],
-      "width": 5,
+      "width": 5.5,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 8,
+      "labelScale": 8.8,
       "labelRotation": "horizontal",
       "color": "#454b50"
     },
@@ -1471,15 +1471,15 @@
       "name": "Acera Av. Pablo de Olavide",
       "points": [
         [
-          43,
-          14
+          63,
+          35
         ],
         [
-          843,
-          16
+          807,
+          35
         ]
       ],
-      "width": 0.58,
+      "width": 0.95,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1490,22 +1490,22 @@
       "name": "Av. Industrial",
       "points": [
         [
-          874,
-          18
+          843,
+          43
         ],
         [
-          874,
-          618
+          843,
+          614
         ]
       ],
-      "width": 5,
+      "width": 5.5,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 7.2,
+      "labelScale": 8,
       "labelRotation": "vertical",
       "color": "#454b50"
     },
@@ -1516,77 +1516,69 @@
       "name": "Acera Av. Industrial",
       "points": [
         [
-          850,
-          20
+          817,
+          43
         ],
         [
-          850,
-          618
+          817,
+          614
         ]
       ],
-      "width": 0.58,
+      "width": 0.95,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
     {
-      "id": "CIR-SUR",
+      "id": "VIA-CA-ISIDRO",
       "type": "road",
-      "category": "circulation",
-      "name": "Circulación sur",
+      "category": "avenue",
+      "name": "Calle Isidro Bonifaz",
       "points": [
         [
-          12,
-          628
+          43,
+          655
         ],
         [
-          823,
-          628
+          827,
+          655
         ]
       ],
-      "width": 2.5,
+      "width": 5.5,
       "surface": "asphalt",
-      "markings": {},
-      "color": "#66727b"
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "color": "#454b50",
+      "label": true,
+      "labelScale": 8.5,
+      "labelRotation": "horizontal"
     },
     {
-      "id": "CIR-OESTE",
+      "id": "VIA-AV-ALFREDO",
       "type": "road",
-      "category": "circulation",
-      "name": "Circulación oeste",
+      "category": "avenue",
+      "name": "Av. Alfredo Mendiola",
       "points": [
         [
-          28,
-          42
+          24,
+          43
         ],
         [
-          28,
-          620
+          24,
+          614
         ]
       ],
-      "width": 2.4,
+      "width": 5.5,
       "surface": "asphalt",
-      "markings": {},
-      "color": "#66727b"
-    },
-    {
-      "id": "CIR-ESTE",
-      "type": "road",
-      "category": "circulation",
-      "name": "Circulación este",
-      "points": [
-        [
-          817,
-          42
-        ],
-        [
-          817,
-          620
-        ]
-      ],
-      "width": 2.4,
-      "surface": "asphalt",
-      "markings": {},
-      "color": "#66727b"
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "color": "#454b50",
+      "label": true,
+      "labelScale": 7.6,
+      "labelRotation": "vertical"
     },
     {
       "id": "CIR-CENTRAL-NORTE",
@@ -1675,12 +1667,12 @@
       "name": "Muro oeste · tramo norte",
       "points": [
         [
-          43,
-          18
+          63,
+          43
         ],
         [
-          43,
-          226
+          63,
+          242
         ]
       ],
       "height": 2.55,
@@ -1695,12 +1687,12 @@
       "name": "Muro oeste · tramo sur",
       "points": [
         [
-          43,
-          262
+          63,
+          274
         ],
         [
-          43,
-          618
+          63,
+          614
         ]
       ],
       "height": 2.55,
@@ -1715,12 +1707,12 @@
       "name": "Muro norte · Av. Pablo de Olavide",
       "points": [
         [
-          43,
-          18
+          63,
+          43
         ],
         [
-          843,
-          20
+          807,
+          43
         ]
       ],
       "height": 2.55,
@@ -1734,12 +1726,12 @@
       "name": "Muro sur",
       "points": [
         [
-          43,
-          618
+          63,
+          614
         ],
         [
-          843,
-          618
+          807,
+          614
         ]
       ],
       "height": 2.55,
@@ -1753,17 +1745,74 @@
       "name": "Muro este · Av. Industrial",
       "points": [
         [
-          843,
-          20
+          807,
+          43
         ],
         [
-          843,
-          618
+          807,
+          614
         ]
       ],
       "height": 2.55,
       "thickness": 0.34,
       "color": "#07539a"
+    },
+    {
+      "id": "ACE-CA-ISIDRO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Calle Isidro Bonifaz",
+      "points": [
+        [
+          63,
+          624
+        ],
+        [
+          807,
+          624
+        ]
+      ],
+      "width": 0.95,
+      "surface": "concrete",
+      "color": "#b8b7ae"
+    },
+    {
+      "id": "ACE-AV-ALFREDO-NORTE",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Alfredo Mendiola · tramo norte",
+      "points": [
+        [
+          52,
+          43
+        ],
+        [
+          52,
+          242
+        ]
+      ],
+      "width": 0.95,
+      "surface": "concrete",
+      "color": "#b8b7ae"
+    },
+    {
+      "id": "ACE-AV-ALFREDO-SUR",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Alfredo Mendiola · tramo sur",
+      "points": [
+        [
+          52,
+          274
+        ],
+        [
+          52,
+          614
+        ]
+      ],
+      "width": 0.95,
+      "surface": "concrete",
+      "color": "#b8b7ae"
     }
   ]
 }

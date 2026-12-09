@@ -245,12 +245,21 @@ export function createCroquisEditor({root,initialData}) {
     const points=(feature.points||[]).map(p=>p.join(',')).join(' ');
     const type=feature.type||'road';
     const colors={road:feature.color||'#555d63',sidewalk:feature.color||'#b8b7ae',wall:feature.color||'#07539a',fence:feature.color||'#252c31'};
-    const width=type==='road'?Math.max(1,Number(feature.width)||2.4):type==='sidewalk'?Math.max(1,Number(feature.width)||.58):type==='wall'?Math.max(3,(Number(feature.thickness)||.34)*7):Math.max(2,(Number(feature.thickness)||.12)*7);
+    // SVG canvas uses croquis units; Three.js uses 0.12 world units per croquis unit.
+    const width=type==='road'?Math.max(1,(Number(feature.width)||2.4)/.12):type==='sidewalk'?Math.max(1,(Number(feature.width)||.58)/.12):type==='wall'?Math.max(2,(Number(feature.thickness)||.34)/.12):Math.max(1,(Number(feature.thickness)||.12)/.12);
     const path=svgNode('polyline',{points,fill:'none',stroke:colors[type]||'#777','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
     if(type==='fence')path.setAttribute('stroke-dasharray','3 2');
     group.appendChild(path);
     if(type==='road'&&feature.markings?.center==='dashed'){
-      group.appendChild(svgNode('polyline',{points,fill:'none',stroke:'#f4f1e8','stroke-width':Math.max(.45,width*.035),'stroke-dasharray':'18 20','stroke-linecap':'butt'}));
+      group.appendChild(svgNode('polyline',{points,fill:'none',stroke:'#f4f1e8','stroke-width':Math.max(.8,width*.035),'stroke-dasharray':'18 20','stroke-linecap':'butt'}));
+    }
+    if(type==='road'&&feature.markings?.edges&&feature.points?.length>=2){
+      const [[x1,y1],[x2,y2]]=feature.points,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
+      const offset=(Number(feature.width)||2.4)/(.12*2)-1.5,nx=-dy/len,ny=dx/len;
+      for(const sign of [-1,1]){
+        const edgePoints=feature.points.map(([x,y])=>[x+nx*offset*sign,y+ny*offset*sign].join(',')).join(' ');
+        group.appendChild(svgNode('polyline',{points:edgePoints,fill:'none',stroke:'#f4f1e8','stroke-width':.8}));
+      }
     }
     if(feature.label&&feature.name&&feature.points?.length){
       const p=feature.points[Math.floor((feature.points.length-1)/2)];
