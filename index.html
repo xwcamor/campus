@@ -15,6 +15,7 @@
     <div class="actions">
       <button id="top">Vista superior</button><button id="reset">Vista inicial</button>
       <button id="walk">Recorrer</button><button id="light">Noche</button>
+      <button id="edit-croquis">Editar croquis</button>
     </div>
     <label class="toggle"><input id="labels" type="checkbox" checked> Mostrar nombres</label>
     <label class="toggle"><input id="sat" type="checkbox" checked> Mostrar imagen satelital / croquis</label>
@@ -41,6 +42,34 @@
     </details>
     <small>Las huellas proceden del croquis v1.7. Las alturas, fachadas y cerramientos son aproximados; no representan un levantamiento métrico.</small></div>
   </aside>
+  <section id="croquis-editor" hidden aria-label="Editor del croquis">
+    <header class="editor-toolbar">
+      <div class="editor-title"><strong>Editor del croquis</strong><span>Mover · redimensionar · girar</span></div>
+      <div class="editor-toolbar-actions">
+        <button id="editor-undo" type="button">Deshacer</button>
+        <button id="editor-redo" type="button">Rehacer</button>
+        <button id="editor-download" type="button">Descargar campus.json</button>
+        <button id="editor-close" type="button" class="editor-close">Volver al 3D</button>
+      </div>
+    </header>
+    <div class="editor-workspace">
+      <div class="editor-canvas-wrap">
+        <svg id="croquis-svg" viewBox="0 0 835 645" role="application" aria-label="Croquis editable del campus">
+          <image href="/data/satellite_v17_clean.webp" x="0" y="0" width="835" height="645" preserveAspectRatio="none"></image>
+        </svg>
+      </div>
+      <aside class="editor-sidebar">
+        <div class="editor-instructions">
+          <strong>Edición tipo Paint</strong>
+          <p>Selecciona un bloque. Arrastra el centro para moverlo, los cuadrados para cambiar su tamaño y el círculo superior para girarlo.</p>
+        </div>
+        <label class="editor-search-label" for="editor-search">Buscar elemento</label>
+        <input id="editor-search" type="search" placeholder="Nombre o código…">
+        <div id="editor-elements" class="editor-elements"></div>
+        <p id="editor-status" class="editor-status">Selecciona un elemento del croquis.</p>
+      </aside>
+    </div>
+  </section>
   <main id="scene"></main>
   <div id="hint"><span class="desktop-hint">Arrastra para girar · rueda para acercar · selecciona un edificio</span><span class="mobile-hint">Desliza para girar · pellizca para acercar</span></div>
   <nav id="mobile-controls" aria-label="Controles del campus">

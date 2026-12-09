@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import './style.css';
+import { createCroquisEditor } from './croquis-editor.js';
 
 const VIEW = { w: 835, h: 645, scale: 0.12, cx: 417.5, cy: 322.5 };
 const world = (x, y) => ({ x: (x - VIEW.cx) * VIEW.scale, z: (y - VIEW.cy) * VIEW.scale });
@@ -456,6 +457,11 @@ function addSidewalk(x1,y1,x2,y2,width=0.58) {
   layerGroups.roads.add(sidewalk);
 }
 const data = await (await fetch('/data/campus.json')).json();
+const croquisEditor = createCroquisEditor({
+  root: document.querySelector('#croquis-editor'),
+  initialData: data
+});
+document.querySelector('#edit-croquis').onclick = () => croquisEditor.open();
 data.elements.forEach(addElement);
 addTowerConnections();
 // COM-02 se identifica dentro de IND-01: no se levanta como edificio separado.

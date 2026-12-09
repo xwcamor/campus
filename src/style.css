@@ -89,3 +89,54 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
  #panel-content .layers-heading h2{margin:0 0 8px}
  #elements-disclosure #items{max-height:180px}
 }
+
+
+/* Editor visual del croquis — trabaja sobre una copia y exporta JSON. */
+#croquis-editor[hidden]{display:none!important}
+#croquis-editor{position:fixed;z-index:30;inset:0;background:#081827;color:#eef5fb;display:flex;flex-direction:column;font-family:Inter,system-ui,Arial}
+.editor-toolbar{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:#102a43;border-bottom:1px solid #385671}
+.editor-title{display:flex;flex-direction:column;gap:3px;min-width:170px}
+.editor-title strong{font-size:17px}
+.editor-title span{font-size:11px;color:#a9bfd0}
+.editor-toolbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.editor-toolbar button{min-height:36px}
+.editor-toolbar .editor-close{background:#536777}
+.editor-workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0;flex:1}
+.editor-canvas-wrap{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#0b1722}
+#croquis-svg{display:block;width:100%;height:100%;max-height:100%;background:#1d2b36;touch-action:none;user-select:none}
+.editor-object{cursor:move}
+.editor-object rect,.editor-object polygon,.editor-object circle{fill:rgba(34,133,205,.12);stroke:#39a0ed;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.editor-object.selected rect,.editor-object.selected polygon,.editor-object.selected circle{fill:rgba(255,211,67,.13);stroke:#ffd343;stroke-width:2.2}
+.editor-selection-box{fill:rgba(255,211,67,.035);stroke:#ffd343;stroke-width:1.7;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.editor-handle{fill:#fff;stroke:#07539a;stroke-width:1.8;vector-effect:non-scaling-stroke;cursor:nwse-resize}
+.editor-handle[data-handle="n"],.editor-handle[data-handle="s"]{cursor:ns-resize}
+.editor-handle[data-handle="e"],.editor-handle[data-handle="w"]{cursor:ew-resize}
+.editor-rotate-stem{stroke:#ffd343;stroke-width:1.5;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.editor-rotate-handle{fill:#ffbd36;stroke:#102a43;stroke-width:2;vector-effect:non-scaling-stroke;cursor:grab}
+.editor-sidebar{display:flex;flex-direction:column;min-height:0;padding:15px;background:#102a43;border-left:1px solid #385671}
+.editor-instructions{padding:12px;background:#193a57;border:1px solid #365b78;border-radius:10px}
+.editor-instructions strong{font-size:13px}
+.editor-instructions p{margin:6px 0 0;font-size:11px;line-height:1.5;color:#c4d5e2}
+.editor-search-label{margin:15px 0 6px;font-size:11px;color:#b5c9d8;font-weight:700}
+#editor-search{width:100%;padding:10px;border:1px solid #42617a;border-radius:8px;background:#0a2238;color:white;font-size:13px}
+.editor-elements{min-height:0;overflow:auto;display:grid;align-content:start;gap:5px;margin-top:9px}
+.editor-element{width:100%;text-align:left;background:#19344e;border:1px solid #31516b;color:#e8f0f7;font-size:11px;padding:8px 9px}
+.editor-element.active{background:#245b83;border-color:#ffd343;color:#fff}
+.editor-element[hidden]{display:none}
+.editor-status{font-size:11px;line-height:1.45;color:#ffd77b;margin-top:10px;min-height:34px}
+@media(max-width:900px){
+ .editor-toolbar{align-items:flex-start;flex-direction:column;padding:9px 10px;gap:8px}
+ .editor-title{gap:1px}
+ .editor-title strong{font-size:15px}
+ .editor-toolbar-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .editor-toolbar button{font-size:11px;min-height:38px}
+ .editor-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(170px,30dvh)}
+ .editor-canvas-wrap{padding:5px;min-height:0}
+ .editor-sidebar{border-left:0;border-top:1px solid #385671;padding:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:5px}
+ .editor-instructions{grid-column:1/-1;padding:8px}
+ .editor-instructions p{font-size:10px;margin-top:3px}
+ .editor-search-label{margin:4px 0 0;align-self:end}
+ #editor-search{grid-column:1/-1;grid-row:2}
+ .editor-elements{grid-column:1/-1;grid-row:3;margin-top:2px}
+ .editor-status{grid-column:1/-1;grid-row:4;margin:2px 0 0;min-height:20px}
+}

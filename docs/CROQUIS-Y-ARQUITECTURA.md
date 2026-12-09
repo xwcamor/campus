@@ -107,3 +107,14 @@ Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no
 - Se amplía únicamente el terreno base al este para que la Av. Industrial tenga soporte visual. La imagen satelital/croquis mantiene su tamaño original.
 - Son ajustes de visualización basados en la referencia proporcionada, no un levantamiento topográfico. Vercel no se publica sin petición expresa.
 
+## Editor visual del croquis
+
+- El botón **Editar croquis** abre un editor 2D sobre la imagen satelital de referencia.
+- Los elementos con geometría rectangular, poligonal o circular se pueden seleccionar y transformar en conjunto.
+- Arrastrar el objeto lo mueve; los ocho tiradores permiten redimensionar; el tirador circular superior rota la selección.
+- El editor permite deshacer/rehacer y descargar un nuevo `campus.json`.
+- La descarga no escribe directamente en el repositorio ni en el servidor. Para incorporar los cambios al modelo local, reemplazar `public/data/campus.json` por el archivo descargado y recargar la aplicación.
+- Antes de aceptar una distribución editada, conservar una copia versionada del JSON anterior, ejecutar `npm run validate:campus` y revisar la correspondencia con la imagen.
+- La geometría editada sigue expresándose en coordenadas gráficas del croquis; no equivale a medidas en metros.
+- No publicar en Vercel sin solicitud expresa del usuario.
+
