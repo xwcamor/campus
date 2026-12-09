@@ -141,8 +141,12 @@ La nueva referencia visual del 9 de diciembre de 2026 establece que el rectángu
 - El muro azul se alinea con el rectángulo interior señalado: oeste `x=63`, este `x=807`, norte `y=43`, sur `y=614`. Se mantiene la abertura peatonal oeste entre `y=242` y `y=274`.
 - La pista exterior se representa como calzada asfaltada continua con eje central discontinuo y líneas de borde.
 - Se agregan aceras entre el muro y las pistas en los cuatro frentes; la acera oeste se divide para conservar el ingreso peatonal.
-- Las vías se identifican con los nombres de referencia: `Av. Pablo de Olavide` al norte, `Av. Industrial` al este, `Calle Isidro Bonifaz` al sur y `Av. Alfredo Mendiola` al oeste. Las etiquetas se muestran en tamaño cartográfico grande.
+- Las vías se identifican con los nombres de referencia: `Calle Pablo de Olavide` al norte, `Av. Industrial` al este, `Calle Isidro Bonifaz` al sur y `Av. Alfredo Mendiola` al oeste. Las etiquetas se muestran en tamaño cartográfico grande.
 - El editor de infraestructura representa los anchos en proporción a la escala Three.js (0.12 unidades de mundo por unidad del croquis), de modo que la calzada y las aceras se puedan seleccionar y ajustar de forma visual.
 
 La Municipalidad de Independencia identifica el frontis de SENATI sobre Av. Alfredo Mendiola entre Calle Isidro Bonifaz y Calle Pablo de Olavide. Una referencia de SENATI Independencia también sitúa el campus entre Pablo de Olavide e Isidro Bonifaz, junto a la Panamericana Norte. Fuentes: https://www.muniindependencia.gob.pe/sgma/pdf/ubicacion.pdf y https://www.youtube.com/watch?v=YPyjyPirh_g.
+
+### Ajuste de la vista de edición
+
+Se amplió el `viewBox` del editor para incluir el borde exterior de las cuatro pistas, sus aceras y sus líneas de demarcación. El fondo exterior a la imagen satelital es gris claro para distinguir las calzadas y aceras del mapa de referencia. La etiqueta superior usa `Calle Pablo de Olavide`, denominación que figura en la documentación municipal consultada.
 
