@@ -22,7 +22,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
 - `src/style.css`: estilos de la interfaz.
-- `public/data/campus.json`: 44 entidades y huellas del croquis v1.7.
+- `public/data/campus.json`: 44 entidades y huellas del croquis v2 4K.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
@@ -60,7 +60,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 ## Criterios de modelado
 
-El croquis v1.7 es la autoridad para la ubicación y proporciones en planta. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
+El croquis v2 4K es la autoridad para la ubicación y proporciones en planta. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
 
 ## Repositorios de referencia
 
@@ -73,9 +73,16 @@ El croquis v1.7 es la autoridad para la ubicación y proporciones en planta. Sus
 - La rama oficial de trabajo es `main`. Las instrucciones para asistentes de IA están en `AGENTS.md`.
 - Antes de modificar el croquis ejecuta `npm run validate:campus`.
 - Para comprobar la compilación ejecuta `npm run build`.
-- El archivo activo de distribución es `public/data/campus.json`; el respaldo inmutable del croquis v1.7 está en `public/data/versions/campus-v1.7.json`.
+- El archivo activo de distribución es `public/data/campus.json`; el respaldo inmutable del croquis v2 4K está en `public/data/versions/campus-v1.7.json`.
 - El croquis usa coordenadas gráficas de 835 × 645. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
 - El proyecto Vercel oficial es `campus`, pero **no se despliega automáticamente**. Solo se publica cuando el usuario lo solicita expresamente.
 - Los cambios locales se prueban en `http://localhost:5173` con `npm run dev`.
 
 Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y validación.
+
+## Croquis de referencia
+
+- Actual: `public/data/croquis-v2.webp` (2048 × 1432).
+- Anterior: `public/data/versions/croquis-v1.webp`.
+- Datos anteriores: `public/data/versions/campus-v1.json`.
+

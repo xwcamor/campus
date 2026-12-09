@@ -82,3 +82,13 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Las demarcaciones viales y los rótulos son objetos superpuestos a la superficie pavimentada.
 - No modificar la imagen satelital ni la posición de edificios al ajustar las vías.
 
+## 10. Croquis maestro v2
+
+- Mapa fuente actual: `public/data/croquis-v2.webp` (2048 × 1432); conservar la imagen anterior en `public/data/versions/croquis-v1.webp`.
+- Respaldar la distribución anterior en `public/data/versions/campus-v1.json` antes de una conversión mayor.
+- Mantener los IDs de las 44 entidades y asignarlas a sectores.
+- Escala de Three.js para v2: 0.05 unidades por píxel.
+- Separar filtros de pista exterior, pista interior, aceras, edificios, verde, deportes, patios y perímetro.
+- En Recorrer, desplazar `camera.position` y `orbit.target` en conjunto para evitar saltos en navegador.
+- No publicar en Vercel salvo solicitud expresa.
+

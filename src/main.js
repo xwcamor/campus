@@ -4,7 +4,7 @@ import { PointerLockControls } from 'three/addons/controls/PointerLockControls.j
 import './style.css';
 import { createCroquisEditor } from './croquis-editor.js';
 
-const VIEW = { w: 835, h: 645, scale: 0.12, cx: 417.5, cy: 322.5 };
+const VIEW = { w: 2048, h: 1432, scale: 0.05, cx: 1024, cy: 716 };
 const world = (x, y) => ({ x: (x - VIEW.cx) * VIEW.scale, z: (y - VIEW.cy) * VIEW.scale });
 const scene = new THREE.Scene();
 const dayColor = new THREE.Color(0xdbe5ec), nightColor = new THREE.Color(0x101c2c);
@@ -40,7 +40,10 @@ sun.shadow.camera.top = 100; sun.shadow.camera.bottom = -100;
 scene.add(sun);
 
 const campus = new THREE.Group(); scene.add(campus);
-const pickables = [], labels = [], layerGroups = { buildings: new THREE.Group(), green: new THREE.Group(), sports: new THREE.Group(), courtyards: new THREE.Group(), roads: new THREE.Group(), perimeter: new THREE.Group(), details: new THREE.Group() };
+const pickables = [], labels = [], roadLabels = [], layerGroups = {
+  buildings:new THREE.Group(),green:new THREE.Group(),sports:new THREE.Group(),courtyards:new THREE.Group(),
+  roadsExterior:new THREE.Group(),roadsInterior:new THREE.Group(),sidewalks:new THREE.Group(),perimeter:new THREE.Group(),details:new THREE.Group()
+};
 Object.values(layerGroups).forEach(g => campus.add(g));
 const mats = {
   tor: new THREE.MeshStandardMaterial({ color: 0x596f85, roughness: 0.68 }),
@@ -74,11 +77,11 @@ const matTrimBlue = new THREE.MeshStandardMaterial({ color: 0x1b5c91, roughness:
 const matSenatiBlue = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.82 });
 const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness: 0.95 });
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(124, 100), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(VIEW.w*VIEW.scale+5, VIEW.h*VIEW.scale+5), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShadow = true; scene.add(ground);
-const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72, depthWrite: false }));
+const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(VIEW.w*VIEW.scale, VIEW.h*VIEW.scale), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
-new THREE.TextureLoader().load('/data/satellite_v17_clean.webp', tex => { tex.colorSpace = THREE.SRGBColorSpace; satPlane.material.map = tex; satPlane.material.needsUpdate = true; });
+new THREE.TextureLoader().load('/data/croquis-v2.webp', tex => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); satPlane.material.map = tex; satPlane.material.needsUpdate = true; });
 
 function shapePolygon(points) {
   const s = new THREE.Shape();
@@ -442,27 +445,26 @@ function makeLabel(text) {
   const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false})); sprite.scale.set(width/95,0.62,1); return sprite;
 }
-function addRoad(x1,y1,x2,y2,width=2.4,material=matRoad,height=0.01) {
+function addRoad(x1,y1,x2,y2,width=2.4,material=matRoad,height=0.01,group=layerGroups.roadsInterior) {
   const a=world(x1,y1), b=world(x2,y2), len=Math.hypot(b.x-a.x,b.z-a.z);
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,0.035,len),material);
-  mesh.position.set((a.x+b.x)/2,height,(a.z+b.z)/2); mesh.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); layerGroups.roads.add(mesh);
+  mesh.position.set((a.x+b.x)/2,height,(a.z+b.z)/2); mesh.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); group.add(mesh);
 }
-function addInfrastructureArea(points,material,height=0.025,name=''){
+function addInfrastructureArea(points,material,height=0.025,name='',group=layerGroups.sidewalks){
   if(!Array.isArray(points)||points.length<3)return null;
   const shape=shapePolygon(points);
   const geometry=new THREE.ShapeGeometry(shape);
   geometry.rotateX(-Math.PI/2);
   const mesh=new THREE.Mesh(geometry,material);
   mesh.position.y=height;mesh.receiveShadow=true;mesh.name=name;
-  layerGroups.roads.add(mesh);
+  group.add(mesh);
   return mesh;
 }
 function addExteriorAsphaltRing(items=[]){
   const north=items.find(f=>f.id==='MUR-NORTE'),east=items.find(f=>f.id==='MUR-ESTE');
   const south=items.find(f=>f.id==='MUR-SUR'),west=items.find(f=>f.id==='MUR-OESTE');
   if(!north?.points?.length||!east?.points?.length||!south?.points?.length||!west?.points?.length)return;
-  const halfW=124/(2*VIEW.scale),halfH=100/(2*VIEW.scale);
-  const outer=[[VIEW.cx-halfW,VIEW.cy-halfH],[VIEW.cx+halfW,VIEW.cy-halfH],[VIEW.cx+halfW,VIEW.cy+halfH],[VIEW.cx-halfW,VIEW.cy+halfH]];
+  const outer=[[0,0],[VIEW.w,0],[VIEW.w,VIEW.h],[0,VIEW.h]];
   const boundary=[north.points[0],north.points[north.points.length-1],east.points[east.points.length-1],south.points[south.points.length-1]];
   const toXY=([x,y])=>{const p=world(x,y);return [p.x,-p.z];};
   const shape=new THREE.Shape();
@@ -476,7 +478,7 @@ function addExteriorAsphaltRing(items=[]){
   geometry.rotateX(-Math.PI/2);
   const surface=new THREE.Mesh(geometry,matPabloOlavide);
   surface.position.y=-0.105;surface.receiveShadow=true;surface.name='Calzada exterior continua · SENATI';
-  layerGroups.roads.add(surface);
+  layerGroups.roadsExterior.add(surface);
 }
 function addSidewalk(x1,y1,x2,y2,width=0.58) {
   const a=world(x1,y1), b=world(x2,y2), dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
@@ -486,7 +488,7 @@ function addSidewalk(x1,y1,x2,y2,width=0.58) {
   sidewalk.position.set((a.x+b.x)/2,0.045,(a.z+b.z)/2);
   sidewalk.rotation.y=Math.atan2(dx,dz);
   sidewalk.receiveShadow=true;
-  layerGroups.roads.add(sidewalk);
+  layerGroups.sidewalks.add(sidewalk);
 }
 const data = await (await fetch('/data/campus.json')).json();
 const croquisEditor = createCroquisEditor({
@@ -577,15 +579,17 @@ function addGatePillar(x,y,height=2.55){
 }
 function renderRoadFeature(feature){
   const pts=feature.points||[],width=Number(feature.width)||2;
-  const roadMaterial=feature.category==='avenue'?matPabloOlavide:matRoad;
+  const exterior=feature.category==='avenue';
+  const group=exterior?layerGroups.roadsExterior:layerGroups.roadsInterior;
+  const roadMaterial=exterior?matPabloOlavide:matRoad;
   for(let i=0;i<pts.length-1;i++){
     const [x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
     if(len<.1)continue;
-    if(!feature.surfaceOnly)addRoad(x1,y1,x2,y2,width,roadMaterial);
+    if(!feature.surfaceOnly)addRoad(x1,y1,x2,y2,width,roadMaterial,.01,group);
     if(feature.markings?.center==='dashed'){
       for(let at=0;at<len;at+=52){
         const finish=Math.min(len,at+24),t0=at/len,t1=finish/len;
-        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.11,matLaneLine,.055);
+        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.055,matLaneLine,.055,group);
       }
     }
     if(feature.markings?.edges){
@@ -593,17 +597,18 @@ function renderRoadFeature(feature){
         ? feature.edgePaths
         : (()=>{const nx=-dy/len,ny=dx/len,offset=Math.max(.04,width/2-.04);return [-1,1].map(sign=>[[x1+nx*offset*sign,y1+ny*offset*sign],[x2+nx*offset*sign,y2+ny*offset*sign]]);})();
       for(const path of edgePaths){
-        for(let j=0;j<path.length-1;j++)addRoad(path[j][0],path[j][1],path[j+1][0],path[j+1][1],.10,matLaneLine,.055);
+        for(let j=0;j<path.length-1;j++)addRoad(path[j][0],path[j][1],path[j+1][0],path[j+1][1],.05,matLaneLine,.055,group);
       }
     }
   }
   if(feature.label&&pts.length){
     const idx=Math.floor((pts.length-1)/2),a=pts[idx],b=pts[idx+1]||pts[idx];
     const p=world((a[0]+b[0])/2,(a[1]+b[1])/2),label=makeLabel(feature.name||feature.id);
-    label.position.set(p.x,Number(feature.labelHeight)||1.5,p.z);
-    label.scale.set(Number(feature.labelScale)||6,Number(feature.labelHeight)||1.5,1);
+    label.position.set(p.x,Number(feature.labelHeight)||1.3,p.z);
+    label.scale.set(Number(feature.labelScale)||16,Number(feature.labelHeight)||1.6,1);
     if(feature.labelRotation==='vertical')label.rotation.z=Math.PI/2;
-    layerGroups.roads.add(label);
+    label.visible=!satPlane.visible;
+    layerGroups.roadsExterior.add(label);roadLabels.push(label);
   }
 }
 function renderInfrastructure(items=[]){
@@ -613,7 +618,7 @@ function renderInfrastructure(items=[]){
     if(pts.length<2)continue;
     if(feature.type==='road')renderRoadFeature(feature);
     else if(feature.type==='sidewalk'){
-      if(feature.surfaceArea?.length>=3)addInfrastructureArea(feature.surfaceArea,matPaving,.035,feature.name||feature.id);
+      if(feature.surfaceArea?.length>=3)addInfrastructureArea(feature.surfaceArea,matPaving,.035,feature.name||feature.id,layerGroups.sidewalks);
       else for(let i=0;i<pts.length-1;i++)addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
     }else if(feature.type==='wall'||feature.type==='fence'){
       const isWall=feature.type==='wall',color=feature.color||'#07539a';
@@ -626,7 +631,7 @@ function renderInfrastructure(items=[]){
       if(feature.capEnd)addGatePillar(pts[pts.length-1][0],pts[pts.length-1][1],Number(feature.height)||2.55);
     }
   }
-  const p=world(49,244),entry=makeLabel('INGRESO PRINCIPAL');
+  const p=world(118,545),entry=makeLabel('INGRESO PRINCIPAL');
   entry.position.set(p.x+1.2,3.3,p.z);layerGroups.details.add(entry);labels.push(entry);
 }
 renderInfrastructure(data.infrastructure||[]);
@@ -670,16 +675,28 @@ function setWalking(active){
  if(innerWidth<900){
    walkPad.classList.toggle('active',active);
    document.querySelector('#walk').textContent=active?'Salir':'Recorrer';
+   document.querySelector('#walk').setAttribute('aria-pressed',String(active));
    setPanelOpen(false);
-   orbit.enabled=true; // en móvil el dedo sigue girando la cámara; el pad desplaza al visitante
+   orbit.enabled=true;
  }else{
    if(active){orbit.enabled=false;walk.lock();}
    else{walk.unlock();orbit.enabled=true;}
+   document.querySelector('#walk').textContent=active?'Salir':'Recorrer';
+   document.querySelector('#walk').setAttribute('aria-pressed',String(active));
+ }
+ if(!active){
+   Object.keys(mobileMove).forEach(key=>mobileMove[key]=false);
+   walkPad.classList.remove('active');
  }
 }
 document.querySelector('#walk').onclick=()=>setWalking(!walking);
 document.querySelector('#walk-exit').onclick=()=>setWalking(false);
-walk.addEventListener('unlock',()=>{if(innerWidth>=900){walking=false;orbit.enabled=true;}});
+walk.addEventListener('unlock',()=>{if(innerWidth>=900&&walking){walking=false;orbit.enabled=true;document.querySelector('#walk').textContent='Recorrer';document.querySelector('#walk').setAttribute('aria-pressed','false');}});
+walk.addEventListener('lock',()=>{if(innerWidth>=900){walking=true;document.querySelector('#walk').textContent='Salir';}});
+document.addEventListener('pointerlockerror',()=>{
+  walking=false;orbit.enabled=true;document.querySelector('#walk').textContent='Recorrer';
+  document.querySelector('#walk').setAttribute('aria-pressed','false');
+});
 const moveButtons=[...document.querySelectorAll('#walk-pad [data-move]')];
 const mobileMove={forward:false,back:false,left:false,right:false};
 for(const btn of moveButtons){
@@ -690,11 +707,16 @@ for(const btn of moveButtons){
  btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);
 }
 const satToggle=document.querySelector('#sat'),comparePanel=document.querySelector('#map-compare'),opacitySlider=document.querySelector('#sat-opacity'),opacityValue=document.querySelector('#sat-opacity-value');
+function syncRoadLabelVisibility(){roadLabels.forEach(label=>{label.visible=!satPlane.visible;});}
 function updateReferenceOpacity(){const value=Number(opacitySlider.value);satPlane.material.opacity=value/100;opacityValue.value=value+'%';opacityValue.textContent=value+'%';}
 opacitySlider.addEventListener('input',updateReferenceOpacity);updateReferenceOpacity();
 satPlane.visible=satToggle.checked;comparePanel.classList.toggle('visible',satToggle.checked);
-satToggle.onchange=e=>{satPlane.visible=e.target.checked;comparePanel.classList.toggle('visible',e.target.checked);};
-const layerControls=[['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],['layer-roads','roads'],['layer-courtyards','courtyards'],['layer-perimeter','perimeter']];
+satToggle.onchange=e=>{satPlane.visible=e.target.checked;comparePanel.classList.toggle('visible',e.target.checked);syncRoadLabelVisibility();};
+const layerControls=[
+ ['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],
+ ['layer-roads-exterior','roadsExterior'],['layer-roads-interior','roadsInterior'],['layer-sidewalks','sidewalks'],
+ ['layer-courtyards','courtyards'],['layer-perimeter','perimeter']
+];
 function syncLayerControls(){
   const all=layerControls.every(([id])=>document.querySelector('#'+id).checked);
   document.querySelector('#layers-all').textContent=all?'Desmarcar todas':'Marcar todas';
@@ -708,16 +730,24 @@ document.querySelector('#layers-all').onclick=()=>{
   syncLayerControls();
 };
 syncLayerControls();
+syncRoadLabelVisibility();
 const keys={}; addEventListener('keydown',e=>keys[e.code]=true); addEventListener('keyup',e=>keys[e.code]=false);
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.05);
-  if(walk.isLocked || (walking && innerWidth<900)){
-    const speed=(innerWidth<900?8:12)*dt;
-    if(keys.KeyW || mobileMove.forward) walk.moveForward(speed);
-    if(keys.KeyS || mobileMove.back) walk.moveForward(-speed);
-    if(keys.KeyA || mobileMove.left) walk.moveRight(-speed);
-    if(keys.KeyD || mobileMove.right) walk.moveRight(speed);
+  if(walking){
+    const direction=new THREE.Vector3();
+    camera.getWorldDirection(direction);direction.y=0;
+    if(direction.lengthSq()>0)direction.normalize();
+    const right=new THREE.Vector3().crossVectors(direction,camera.up).normalize();
+    const forwardInput=(keys.KeyW||keys.ArrowUp||mobileMove.forward?1:0)-(keys.KeyS||keys.ArrowDown||mobileMove.back?1:0);
+    const sideInput=(keys.KeyD||keys.ArrowRight||mobileMove.right?1:0)-(keys.KeyA||keys.ArrowLeft||mobileMove.left?1:0);
+    const movement=new THREE.Vector3().addScaledVector(direction,forwardInput).addScaledVector(right,sideInput);
+    if(movement.lengthSq()>0){
+      movement.normalize().multiplyScalar((innerWidth<900?7:10)*dt);
+      camera.position.add(movement);
+      orbit.target.add(movement);
+    }
   }
   orbit.update(); renderer.render(scene,camera);
 }

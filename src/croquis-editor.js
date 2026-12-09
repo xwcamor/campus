@@ -1,6 +1,6 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const VIEW_WIDTH = 835;
-const VIEW_HEIGHT = 645;
+const VIEW_WIDTH = 2048;
+const VIEW_HEIGHT = 1432;
 const HANDLE_SIZE = 8;
 const ROTATE_OFFSET = 24;
 const INFRA_DEFAULTS = {
@@ -255,7 +255,7 @@ export function createCroquisEditor({root,initialData}) {
       const polygon=svgNode('polygon',{points:feature.surfaceArea.map(p=>p.join(',')).join(' '),fill:colors[type],stroke:colors[type],'stroke-width':.8});
       group.appendChild(polygon);
     }else if(type==='wall'||type==='fence'||(type==='road'&&!feature.surfaceOnly)){
-      const width=type==='road'?Math.max(1,(Number(feature.width)||2.4)/.12):type==='wall'?Math.max(2,(Number(feature.thickness)||.34)/.12):Math.max(1,(Number(feature.thickness)||.12)/.12);
+      const width=type==='road'?Math.max(1,(Number(feature.width)||2.4)/.05):type==='wall'?Math.max(2,(Number(feature.thickness)||.34)/.05):Math.max(1,(Number(feature.thickness)||.12)/.05);
       const path=svgNode('polyline',{points,fill:'none',stroke:colors[type]||'#777','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
       if(type==='fence')path.setAttribute('stroke-dasharray','3 2');
       group.appendChild(path);
@@ -271,7 +271,7 @@ export function createCroquisEditor({root,initialData}) {
     }
     if(feature.label&&feature.name&&feature.points?.length){
       const p=feature.points[Math.floor((feature.points.length-1)/2)];
-      const label=svgNode('text',{x:p[0],y:p[1]-5,'font-size':18,'font-weight':800,'text-anchor':'middle',fill:'#fff','paint-order':'stroke','stroke':'#25313b','stroke-width':2.5});
+      const label=svgNode('text',{x:p[0],y:p[1]-5,'font-size':30,'font-weight':800,'text-anchor':'middle',fill:'#fff','paint-order':'stroke','stroke':'#25313b','stroke-width':4});
       label.textContent=feature.name;group.appendChild(label);
     }
     if(feature.id===selectedId&&selectedKind==='infrastructure')group.classList.add('selected');
@@ -314,7 +314,7 @@ export function createCroquisEditor({root,initialData}) {
     const north=walls.find(f=>f.id==='MUR-NORTE'),east=walls.find(f=>f.id==='MUR-ESTE');
     const south=walls.find(f=>f.id==='MUR-SUR'),west=walls.find(f=>f.id==='MUR-OESTE');
     if(north?.points?.length&&east?.points?.length&&south?.points?.length&&west?.points?.length){
-      const outer=[[-99.1667,-94.1667],[934.1667,-94.1667],[934.1667,739.1667],[-99.1667,739.1667]];
+      const outer=[[0,0],[2048,0],[2048,1432],[0,1432]];
       const boundary=[north.points[0],north.points[north.points.length-1],east.points[east.points.length-1],south.points[south.points.length-1]];
       const pathData=ring=>ring.map((p,i)=>(i?'L':'M')+' '+p[0]+' '+p[1]).join(' ')+' Z';
       const paved=svgNode('path',{d:pathData(outer)+' '+pathData(boundary),'fill':'#686f75','fill-rule':'evenodd',stroke:'none'});

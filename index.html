@@ -11,7 +11,7 @@
   <aside id="panel">
     <div class="panel-head"><div class="brand">SENATI <span>Campus Independencia · Modelo 3D · v1.1</span></div><button id="panel-toggle" class="panel-toggle" aria-expanded="true" aria-controls="panel-content" aria-label="Ocultar o mostrar barra">Ocultar ✕</button></div>
     <div id="panel-content"><h1>Campus 3D</h1>
-    <p class="sub">Modelo volumétrico construido desde el croquis v1.7</p>
+    <p class="sub">Modelo 3D basado en el croquis ilustrado SENATI v2 · 4K</p>
     <div class="actions">
       <button id="top">Vista superior</button><button id="reset">Vista inicial</button>
       <button id="walk">Recorrer</button><button id="light">Noche</button>
@@ -29,7 +29,9 @@
       <label><input id="layer-buildings" type="checkbox" checked> Edificios</label>
       <label><input id="layer-green" type="checkbox" checked> Áreas verdes</label>
       <label><input id="layer-sports" type="checkbox" checked> Deportes</label>
-      <label><input id="layer-roads" type="checkbox" checked> Circulación</label>
+      <label><input id="layer-roads-exterior" type="checkbox" checked> Pista exterior</label>
+      <label><input id="layer-roads-interior" type="checkbox" checked> Pista interior</label>
+      <label><input id="layer-sidewalks" type="checkbox" checked> Aceras y veredas</label>
       <label><input id="layer-courtyards" type="checkbox" checked> Patios</label>
       <label><input id="layer-perimeter" type="checkbox" checked> Muros y rejas</label>
     </div>
@@ -40,7 +42,7 @@
         <div id="items"></div>
       </div>
     </details>
-    <small>Las huellas proceden del croquis v1.7. Las alturas, fachadas y cerramientos son aproximados; no representan un levantamiento métrico.</small></div>
+    <small>Las huellas están alineadas al croquis ilustrado v2 (2048 × 1432). Las alturas, fachadas y cerramientos son aproximados; no representan un levantamiento métrico.</small></div>
   </aside>
   <section id="croquis-editor" hidden aria-label="Editor del croquis">
     <header class="editor-toolbar">
@@ -57,8 +59,8 @@
     </header>
     <div class="editor-workspace">
       <div class="editor-canvas-wrap">
-        <svg id="croquis-svg" viewBox="-110 -105 1060 860" role="application" tabindex="0" aria-label="Editor de avenidas, circulación, muros y rejas del campus">
-          <image href="/data/satellite_v17_clean.webp" x="0" y="0" width="835" height="645" preserveAspectRatio="none"></image>
+        <svg id="croquis-svg" viewBox="-60 -55 2168 1542" role="application" tabindex="0" aria-label="Editor de avenidas, circulación, muros y rejas del campus">
+          <image href="/data/croquis-v2.webp" x="0" y="0" width="2048" height="1432" preserveAspectRatio="none"></image>
         </svg>
       </div>
       <aside class="editor-sidebar">

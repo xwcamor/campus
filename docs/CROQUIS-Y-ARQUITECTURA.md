@@ -195,3 +195,14 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - Las cuatro avenidas mantienen sus ejes de circulación, bordes pintados y rótulos grandes.
 - El editor 2D muestra la calzada gris exterior y permite seleccionar aceras, muros y líneas viales. La geometría exterior se mantiene dentro del terreno base ampliado a `124 × 100` unidades.
 
+## Croquis v2 · mapa ilustrado 4K (2048 × 1432)
+
+- Mapa maestro: `public/data/croquis-v2.webp`; la imagen anterior se conserva en `public/data/versions/croquis-v1.webp`.
+- La distribución previa se respalda en `public/data/versions/campus-v1.json`.
+- Sistema gráfico: `2048 × 1432`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
+- Se conservan los 44 IDs y nombres de entidades y se asignan a siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
+- Se actualizan las cuatro paredes perimetrales, las calles exteriores y sus aceras; se mantienen cuatro recorridos internos.
+- Las capas de pista exterior, pista interior y aceras tienen visibilidad independiente.
+- El modo Recorrer mueve cámara y objetivo de OrbitControls juntos para que el desplazamiento funcione en navegador de escritorio y móvil.
+- El croquis es una referencia ilustrada, no un levantamiento topográfico ni una escala métrica certificada.
+
