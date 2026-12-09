@@ -59,8 +59,8 @@ const matStone = new THREE.MeshStandardMaterial({ color: 0x76756f, roughness: 0.
 const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: true, opacity: 0.96 });
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
 const matTowerFin = new THREE.MeshStandardMaterial({ color: 0x264b67, roughness: 0.42, metalness: 0.18 });
-const matRoad = new THREE.MeshStandardMaterial({ color: 0x454b50, roughness: 1 });
-const matPabloOlavide = new THREE.MeshStandardMaterial({ color: 0x454b50, roughness: 1 });
+const matRoad = new THREE.MeshStandardMaterial({ color: 0x686f75, roughness: 1 });
+const matPabloOlavide = new THREE.MeshStandardMaterial({ color: 0x686f75, roughness: 1 });
 const matLaneLine = new THREE.MeshStandardMaterial({ color: 0xe7e5dd, roughness: 0.9 });
 const matRoof = new THREE.MeshStandardMaterial({ color: 0xe1ded5, roughness: 0.82 });
 const matGlass = new THREE.MeshStandardMaterial({ color: 0x68aec8, roughness: 0.22, metalness: 0.22, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
@@ -546,7 +546,7 @@ function addGatePillar(x,y,height=2.55){
 }
 function renderRoadFeature(feature){
   const pts=feature.points||[],width=Number(feature.width)||2;
-  const roadMaterial=feature.color==='#454b50'?matPabloOlavide:matRoad;
+  const roadMaterial=feature.category==='avenue'?matPabloOlavide:matRoad;
   for(let i=0;i<pts.length-1;i++){
     const [x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
     if(len<.1)continue;

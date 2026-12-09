@@ -62,3 +62,9 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Antes de incorporar un JSON editado, crear copia versionada, ejecutar `npm run validate:campus` y revisar visualmente en local.
 - No publicar en Vercel sin petición expresa.
 
+## 7. Limpieza del repositorio
+
+- No mantener ZIP históricos o duplicados del proyecto fuente dentro del repositorio.
+- Mantener en Git los archivos fuente, datos JSON versionados y documentación necesaria para desarrollar y compilar.
+- Los ZIP de descarga que GitHub genera para usuarios no se deben confundir con archivos ZIP agregados al repositorio.
+

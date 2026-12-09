@@ -150,3 +150,25 @@ La Municipalidad de Independencia identifica el frontis de SENATI sobre Av. Alfr
 
 Se amplió el `viewBox` del editor para incluir el borde exterior de las cuatro pistas, sus aceras y sus líneas de demarcación. El fondo exterior a la imagen satelital es gris claro para distinguir las calzadas y aceras del mapa de referencia. La etiqueta superior usa `Calle Pablo de Olavide`, denominación que figura en la documentación municipal consultada.
 
+## Límite SENATI y calles exteriores según la última imagen del usuario
+
+La línea amarilla dibujada por el usuario representa el límite exterior del recinto SENATI. El rectángulo azul anterior estaba demasiado hacia adentro y se sustituye por un cerramiento azul SENATI sobre el contorno amarillo aproximado:
+
+- Norte: `(28,33) → (808,60)`
+- Este: `(808,60) → (806,642)`
+- Sur: `(806,642) → (13,620)`
+- Oeste: `(13,620) → (28,33)`
+
+Las cuatro paredes forman un perímetro continuo; ya no se conservan los dos tramos cortados del antiguo muro oeste.
+
+Fuera de este contorno hay una acera peatonal continua y una calzada gris de mayor anchura en cada lado. Las calzadas tienen línea central discontinua y dos líneas de borde. Los rótulos son grandes y se ubican sobre la vía:
+
+- Norte: `AV. PABLO DE OLAVIDE`
+- Este: `AV. INDUSTRIAL`
+- Sur: `CALLE ISIDRO BONIFAZ`
+- Oeste: `AV. ALFREDO MENDIOLA`
+
+Las cuatro calles y aceras se definen en `public/data/campus.json → infrastructure`, por lo que se pueden ajustar en el editor. Las cuatro circulaciones internas existentes se conservan. Las ubicaciones son aproximaciones trazadas sobre la imagen del usuario y deben revisarse visualmente en el modelo 3D; no representan un levantamiento topográfico.
+
+El ZIP histórico `SENATI_Campus_3D_v0.5.zip` fue eliminado del repositorio porque no participa en el build ni es requerido por Vite.
+

@@ -1,6 +1,6 @@
 # SENATI Independencia · Campus 3D v1.1
 
-Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene el proyecto **descomprimido y organizado**; no es necesario extraer un ZIP.
+Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene únicamente el proyecto fuente organizado; no hay un ZIP histórico duplicado dentro del repositorio.
 
 ## Ejecutar en Windows
 
@@ -77,6 +77,5 @@ El croquis v1.7 es la autoridad para la ubicación y proporciones en planta. Sus
 - El croquis usa coordenadas gráficas de 835 × 645. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
 - El proyecto Vercel oficial es `campus`, pero **no se despliega automáticamente**. Solo se publica cuando el usuario lo solicita expresamente.
 - Los cambios locales se prueban en `http://localhost:5173` con `npm run dev`.
-- El ZIP `SENATI_Campus_3D_v0.5.zip` se conserva como paquete histórico. La aplicación actual se ejecuta desde el proyecto descomprimido y no depende del ZIP.
 
 Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y validación.

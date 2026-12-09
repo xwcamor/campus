@@ -1442,27 +1442,105 @@
       "id": "VIA-AV-PABLO",
       "type": "road",
       "category": "avenue",
-      "name": "Calle Pablo de Olavide",
+      "name": "AV. PABLO DE OLAVIDE",
       "points": [
         [
-          43,
-          4
+          28,
+          20
         ],
         [
-          827,
-          4
+          808,
+          47
         ]
       ],
-      "width": 0.66,
+      "width": 2,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 8.8,
+      "labelScale": 11.8,
       "labelRotation": "horizontal",
-      "color": "#454b50"
+      "color": "#686f75"
+    },
+    {
+      "id": "VIA-AV-INDUSTRIAL",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. INDUSTRIAL",
+      "points": [
+        [
+          821,
+          60
+        ],
+        [
+          819,
+          642
+        ]
+      ],
+      "width": 2,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 11.2,
+      "labelRotation": "vertical",
+      "color": "#686f75"
+    },
+    {
+      "id": "VIA-CA-ISIDRO",
+      "type": "road",
+      "category": "avenue",
+      "name": "CALLE ISIDRO BONIFAZ",
+      "points": [
+        [
+          806,
+          655
+        ],
+        [
+          13,
+          633
+        ]
+      ],
+      "width": 2,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 11.8,
+      "labelRotation": "horizontal",
+      "color": "#686f75"
+    },
+    {
+      "id": "VIA-AV-ALFREDO",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. ALFREDO MENDIOLA",
+      "points": [
+        [
+          0,
+          620
+        ],
+        [
+          15,
+          33
+        ]
+      ],
+      "width": 2,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 11.2,
+      "labelRotation": "vertical",
+      "color": "#686f75"
     },
     {
       "id": "ACE-AV-PABLO",
@@ -1471,43 +1549,17 @@
       "name": "Acera Av. Pablo de Olavide",
       "points": [
         [
-          63,
-          35
+          28,
+          30.5
         ],
         [
-          807,
-          35
+          808,
+          57.5
         ]
       ],
-      "width": 0.114,
+      "width": 0.48,
       "surface": "concrete",
       "color": "#b8b7ae"
-    },
-    {
-      "id": "VIA-AV-INDUSTRIAL",
-      "type": "road",
-      "category": "avenue",
-      "name": "Av. Industrial",
-      "points": [
-        [
-          843,
-          43
-        ],
-        [
-          843,
-          614
-        ]
-      ],
-      "width": 0.66,
-      "surface": "asphalt",
-      "markings": {
-        "center": "dashed",
-        "edges": true
-      },
-      "label": true,
-      "labelScale": 8,
-      "labelRotation": "vertical",
-      "color": "#454b50"
     },
     {
       "id": "ACE-AV-INDUSTRIAL",
@@ -1516,69 +1568,131 @@
       "name": "Acera Av. Industrial",
       "points": [
         [
-          817,
-          43
+          811,
+          60
         ],
         [
-          817,
-          614
+          809,
+          642
         ]
       ],
-      "width": 0.114,
+      "width": 0.48,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
     {
-      "id": "VIA-CA-ISIDRO",
-      "type": "road",
-      "category": "avenue",
-      "name": "Calle Isidro Bonifaz",
+      "id": "ACE-CA-ISIDRO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Calle Isidro Bonifaz",
       "points": [
         [
-          43,
-          655
+          806,
+          644.5
         ],
         [
-          827,
-          655
+          13,
+          622.5
         ]
       ],
-      "width": 0.66,
-      "surface": "asphalt",
-      "markings": {
-        "center": "dashed",
-        "edges": true
-      },
-      "color": "#454b50",
-      "label": true,
-      "labelScale": 8.5,
-      "labelRotation": "horizontal"
+      "width": 0.48,
+      "surface": "concrete",
+      "color": "#b8b7ae"
     },
     {
-      "id": "VIA-AV-ALFREDO",
-      "type": "road",
-      "category": "avenue",
-      "name": "Av. Alfredo Mendiola",
+      "id": "ACE-AV-ALFREDO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Alfredo Mendiola",
       "points": [
         [
-          24,
-          43
+          10.5,
+          620
         ],
         [
-          24,
-          614
+          25.5,
+          33
         ]
       ],
-      "width": 0.66,
-      "surface": "asphalt",
-      "markings": {
-        "center": "dashed",
-        "edges": true
-      },
-      "color": "#454b50",
-      "label": true,
-      "labelScale": 7.6,
-      "labelRotation": "vertical"
+      "width": 0.48,
+      "surface": "concrete",
+      "color": "#b8b7ae"
+    },
+    {
+      "id": "MUR-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro norte · SENATI",
+      "points": [
+        [
+          28,
+          33
+        ],
+        [
+          808,
+          60
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · SENATI",
+      "points": [
+        [
+          808,
+          60
+        ],
+        [
+          806,
+          642
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro sur · SENATI",
+      "points": [
+        [
+          806,
+          642
+        ],
+        [
+          13,
+          620
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-OESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · SENATI",
+      "points": [
+        [
+          13,
+          620
+        ],
+        [
+          28,
+          33
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
     },
     {
       "id": "CIR-CENTRAL-NORTE",
@@ -1659,160 +1773,6 @@
       "surface": "asphalt",
       "markings": {},
       "color": "#66727b"
-    },
-    {
-      "id": "MUR-OESTE-NORTE",
-      "type": "wall",
-      "category": "perimeter",
-      "name": "Muro oeste · tramo norte",
-      "points": [
-        [
-          63,
-          43
-        ],
-        [
-          63,
-          242
-        ]
-      ],
-      "height": 2.55,
-      "thickness": 0.34,
-      "color": "#07539a",
-      "capEnd": true
-    },
-    {
-      "id": "MUR-OESTE-SUR",
-      "type": "wall",
-      "category": "perimeter",
-      "name": "Muro oeste · tramo sur",
-      "points": [
-        [
-          63,
-          274
-        ],
-        [
-          63,
-          614
-        ]
-      ],
-      "height": 2.55,
-      "thickness": 0.34,
-      "color": "#07539a",
-      "capStart": true
-    },
-    {
-      "id": "MUR-NORTE",
-      "type": "wall",
-      "category": "perimeter",
-      "name": "Muro norte · Av. Pablo de Olavide",
-      "points": [
-        [
-          63,
-          43
-        ],
-        [
-          807,
-          43
-        ]
-      ],
-      "height": 2.55,
-      "thickness": 0.34,
-      "color": "#07539a"
-    },
-    {
-      "id": "MUR-SUR",
-      "type": "wall",
-      "category": "perimeter",
-      "name": "Muro sur",
-      "points": [
-        [
-          63,
-          614
-        ],
-        [
-          807,
-          614
-        ]
-      ],
-      "height": 2.55,
-      "thickness": 0.34,
-      "color": "#07539a"
-    },
-    {
-      "id": "MUR-ESTE",
-      "type": "wall",
-      "category": "perimeter",
-      "name": "Muro este · Av. Industrial",
-      "points": [
-        [
-          807,
-          43
-        ],
-        [
-          807,
-          614
-        ]
-      ],
-      "height": 2.55,
-      "thickness": 0.34,
-      "color": "#07539a"
-    },
-    {
-      "id": "ACE-CA-ISIDRO",
-      "type": "sidewalk",
-      "category": "sidewalk",
-      "name": "Acera Calle Isidro Bonifaz",
-      "points": [
-        [
-          63,
-          624
-        ],
-        [
-          807,
-          624
-        ]
-      ],
-      "width": 0.114,
-      "surface": "concrete",
-      "color": "#b8b7ae"
-    },
-    {
-      "id": "ACE-AV-ALFREDO-NORTE",
-      "type": "sidewalk",
-      "category": "sidewalk",
-      "name": "Acera Av. Alfredo Mendiola · tramo norte",
-      "points": [
-        [
-          52,
-          43
-        ],
-        [
-          52,
-          242
-        ]
-      ],
-      "width": 0.114,
-      "surface": "concrete",
-      "color": "#b8b7ae"
-    },
-    {
-      "id": "ACE-AV-ALFREDO-SUR",
-      "type": "sidewalk",
-      "category": "sidewalk",
-      "name": "Acera Av. Alfredo Mendiola · tramo sur",
-      "points": [
-        [
-          52,
-          274
-        ],
-        [
-          52,
-          614
-        ]
-      ],
-      "width": 0.114,
-      "surface": "concrete",
-      "color": "#b8b7ae"
     }
   ]
 }
