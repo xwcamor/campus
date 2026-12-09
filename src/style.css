@@ -182,3 +182,19 @@ body.walking #walk-help{opacity:1}
 @media(max-width:900px){#walk-help{bottom:165px;font-size:11px;max-width:90vw;text-align:center}}
 #gate-help{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:12;padding:8px 13px;border-radius:9px;background:rgba(7,83,154,.94);color:#fff;font:700 12px system-ui;box-shadow:0 5px 18px rgba(0,0,0,.22);pointer-events:none;display:none}
 body.walking #gate-help{display:block}
+#scene canvas{touch-action:none}
+body.walking #hint{display:none}
+body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:center}
+#walk-camera[aria-pressed="true"]{background:#07539a;border-color:#65b8f2}
+#walk-pad #walk-camera{width:auto;min-width:116px;height:34px;font-size:11px;background:#07539a}
+#walk-pad #walk-exit{width:auto;min-width:116px}
+.element-section{margin:4px 0;border:1px solid #34546d;border-radius:8px;background:#112a40;overflow:hidden}
+.element-section summary{padding:9px 10px;color:#eaf4fb;font-size:12px;font-weight:700;cursor:pointer;list-style:none}
+.element-section summary::after{content:'＋';float:right;color:#93c8ef}
+.element-section[open] summary::after{content:'−'}
+.element-section-items{display:grid;gap:4px;padding:0 7px 7px}
+.element-section-items .item{width:100%;text-align:left}
+@media(max-width:900px){
+ #walk-help{bottom:calc(174px + env(safe-area-inset-bottom));max-width:95vw;white-space:normal}
+ #walk-pad #walk-camera,#walk-pad #walk-exit{min-width:124px}
+}

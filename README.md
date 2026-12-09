@@ -1,4 +1,4 @@
-# SENATI Independencia · Campus 3D v2.3
+# SENATI Independencia · Campus 3D v2.4
 
 Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene únicamente el proyecto fuente organizado; no hay un ZIP histórico duplicado dentro del repositorio.
 
@@ -83,15 +83,17 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 
 ## Croquis de referencia
 
-- Actual: `public/data/croquis-v2.webp` (2048 × 1432).
+- Actual: `public/data/croquis-v2.webp` (2048 × 1432), plano CAD.
 - Anterior: `public/data/versions/croquis-v1.webp`.
+- Fuente original v2: `public/data/versions/croquis-v2-original.webp`.
 - Datos anteriores: `public/data/versions/campus-v1.json`.
+- Las cuatro pistas interiores mantienen ancho uniforme de 0.82 unidades de escena.
 
 
-## Mundo virtual v2.3
+## Mundo virtual v2.4
 
 - Modo Recorrer con personaje SENATI, marcha animada, WASD/flechas, Shift y cruceta táctil.
 - Coches y trailers de varios colores circulan por las cuatro avenidas exteriores.
 - Acceso conceptual con pórtico azul, caseta acristalada, puerta peatonal, portón vehicular, pluma y letrero INGRESO SENATI.
-- El muro oeste tiene una abertura en el ingreso; el resto del perímetro permanece cerrado.
+- El muro oeste conserva la abertura de ingreso; el acceso se orienta perpendicular al muro, con caseta, puerta abatible, portón corredizo y pluma.
 - Personaje, tráfico y acceso son modelos procedurales. La siguiente mejora es completar colisiones con edificios, animar la pluma y ampliar las interacciones del acceso.

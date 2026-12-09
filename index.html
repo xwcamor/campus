@@ -60,7 +60,7 @@
     <div class="editor-workspace">
       <div class="editor-canvas-wrap">
         <svg id="croquis-svg" viewBox="-60 -55 2168 1542" role="application" tabindex="0" aria-label="Editor de avenidas, circulación, muros y rejas del campus">
-          <image href="/data/croquis-v2.webp" x="0" y="0" width="2048" height="1432" preserveAspectRatio="none"></image>
+          <image href="/data/croquis-v2.webp" onerror="this.onerror=null;this.setAttribute('href','/data/satellite_v17_clean.webp')" x="0" y="0" width="2048" height="1432" preserveAspectRatio="none"></image>
         </svg>
       </div>
       <aside class="editor-sidebar">
@@ -113,10 +113,11 @@
   <nav id="mobile-controls" aria-label="Controles del campus">
     <button id="m-menu" aria-label="Abrir menú">☰<span>Menú</span></button><button id="m-top" aria-label="Vista superior">▦<span>Arriba</span></button><button id="m-reset" aria-label="Vista inicial">⌂<span>Inicio</span></button><button id="m-walk" aria-label="Recorrer campus">➤<span>Recorrer</span></button><button id="m-light" aria-label="Cambiar iluminación">☼<span>Día/Noche</span></button><button id="m-dark" aria-label="Alternar mapa oscuro">◐<span>Oscuro</span></button>
   </nav>
-  <div id="walk-help">WASD / flechas · Shift para correr · Avatar SENATI</div>
+  <div id="walk-help">3ª persona · WASD/flechas · arrastra para mirar · Shift correr · V cámara · G puerta · H portón/pluma</div>
   <div id="walk-pad" aria-label="Controles para caminar por el campus">
     <button data-move="forward" aria-label="Avanzar">▲</button>
     <div><button data-move="left" aria-label="Izquierda">◀</button><button data-move="back" aria-label="Retroceder">▼</button><button data-move="right" aria-label="Derecha">▶</button></div>
+    <button id="walk-camera" aria-pressed="true">3ª persona</button>
     <button id="walk-exit">Salir de recorrido</button>
   </div>
 </div>

@@ -227,6 +227,18 @@ for (const [index, feature] of data.infrastructure.entries()) {
   }
 }
 
+
+const internalRoads = (data.infrastructure || []).filter(feature => feature.type === 'road' && feature.category === 'circulation');
+const internalWidths = new Set(internalRoads.map(feature => Number(feature.width).toFixed(3)));
+if (internalRoads.length && internalWidths.size !== 1) error('Todas las pistas interiores deben mantener exactamente el mismo ancho.');
+if (Array.isArray(data.sections)) {
+  const knownElementIds = new Set((data.elements || []).map(element => element.id));
+  for (const section of data.sections) {
+    if (!section || typeof section.id !== 'string' || !Array.isArray(section.elements)) { error('Cada sección debe tener ID y arreglo elements.'); continue; }
+    for (const id of section.elements) if (!knownElementIds.has(id)) error('La sección ' + section.id + ' referencia un elemento inexistente: ' + id + '.');
+  }
+}
+
 if (errors.length) {
   console.error(`\nValidación fallida: ${errors.length} error(es).`);
   for (const message of errors) console.error(`- ${message}`);

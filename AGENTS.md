@@ -115,3 +115,15 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Pirámide: https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — campus, avatar, NPC, interacciones, editor de escenarios e inventario.
 - No importar autenticación, PHP, credenciales, bases de datos ni Socket.IO de los repositorios de referencia sin una revisión de seguridad y arquitectura.
 - Trabajar siempre en `main`; no desplegar en Vercel salvo petición expresa.
+
+## 13. Croquis CAD v2 y modo de tercera persona
+
+- Imagen activa: `public/data/croquis-v2.webp` (2048 × 1432); conservar v1 en `public/data/versions/croquis-v1.webp` y fuente original v2 en `public/data/versions/croquis-v2-original.webp`.
+- Mantener los 45 IDs y las siete secciones actuales; agrupar el selector de elementos por sección.
+- Las cuatro pistas interiores deben compartir exactamente el mismo `width` (0.82 unidades Three.js).
+- Recorrer inicia con avatar visible y cámara de seguimiento en tercera persona en escritorio y móvil. WASD/flechas y cruceta mueven; arrastrar gira cámara; V alterna primera/tercera persona.
+- Las colisiones utilizan las formas de edificios existentes y respetan la abertura oeste.
+- El acceso se alinea perpendicular al muro oeste; G controla la puerta peatonal y H el portón/pluma.
+- Usar el repo `cxrloz-star/trabajo-final` como referencia del acceso modular, sin importar PHP, MySQL, autenticación ni Socket.IO.
+- No publicar en Vercel salvo solicitud expresa.
+

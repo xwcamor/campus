@@ -1,5 +1,5 @@
 {
-  "sourceVersion": "Croquis v2.0 · mundo virtual v2.3",
+  "sourceVersion": "Croquis v2.1 CAD · mundo virtual v2.4",
   "coordinateReference": {
     "viewBox": "2048 1432",
     "metricScale": null,
@@ -2111,7 +2111,7 @@
           1308.86
         ]
       ],
-      "width": 0.68,
+      "width": 0.82,
       "surface": "asphalt",
       "markings": {},
       "color": "#858b8e"
@@ -2131,7 +2131,7 @@
           1270.1
         ]
       ],
-      "width": 0.68,
+      "width": 0.82,
       "surface": "asphalt",
       "markings": {},
       "color": "#858b8e"
