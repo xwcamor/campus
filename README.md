@@ -29,9 +29,9 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 ## Correcciones de v1.1
 
-- Se incorpora en `public/data/satellite_v17_clean.webp` la imagen satelital/croquis que utiliza la comparación.
-- La imagen se muestra inicialmente debajo de los volúmenes 3D y el deslizador permite graduar su opacidad para comparar la huella del modelo.
-- El plano de referencia ocupa ahora la superficie completa del terreno base; la cámara inicial vuelve a encuadrar el campus a mayor tamaño, con un ajuste específico para móviles.
+- La comparación del modelo debe utilizar exclusivamente `public/data/croquis-v2.webp`, derivado del nuevo croquis 4K.
+- `satellite_v17_clean.webp` queda como referencia histórica y nunca como sustituto automático del croquis vigente.
+- El plano de referencia se alinea con las coordenadas gráficas 2048 × 1432 del inventario `campus.json`.
 
 ## Correcciones de v1.0
 
@@ -60,7 +60,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 ## Criterios de modelado
 
-El croquis v2 4K es la autoridad para la ubicación y proporciones en planta. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
+El nuevo croquis 4K es la autoridad para la ubicación y proporciones en planta. El modelo 3D se genera desde las huellas identificadas en `public/data/campus.json`, no desde la imagen satelital antigua. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
 
 ## Repositorios de referencia e integración
 

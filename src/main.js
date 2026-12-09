@@ -82,8 +82,10 @@ satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visibl
 const mapLoader=new THREE.TextureLoader();
 function applyCampusMap(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();satPlane.material.map=tex;satPlane.material.needsUpdate=true;}
 mapLoader.load('/data/croquis-v2.webp',applyCampusMap,undefined,()=>{
-  console.warn('No se encontró croquis-v2.webp. Copia el paquete de croquis v2 en public/data/. Se usa un respaldo temporal.');
-  mapLoader.load('/data/satellite_v17_clean.webp',applyCampusMap);
+  // Nunca sustituir el croquis vigente por la antigua imagen satelital:
+  // ambos mapas tienen distribuciones distintas y desalinean el modelo 3D.
+  satPlane.visible=false;
+  console.error('Falta /data/croquis-v2.webp: agrega el croquis v2 en public/data/. No se cargará el mapa satelital antiguo.');
 });
 
 function shapePolygon(points) {

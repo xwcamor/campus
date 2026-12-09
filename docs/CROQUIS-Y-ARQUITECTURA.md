@@ -2,6 +2,9 @@
 
 ## Estado de referencia
 
+- Croquis activo: **v2 4K** (`public/data/croquis-v2.webp`).
+- La imagen satelital v1.7 es solo histórica; no debe cargarse como fallback ni usarse para ubicar edificios.
+
 - Croquis activo: **v1.7**.
 - Entidades registradas: **44**.
 - Estado actual: 20 confirmadas por el usuario, 21 identificadas en imágenes y 3 por verificar.
@@ -16,7 +19,7 @@ El archivo `public/data/versions/campus-v1.7.json` conserva una copia exacta del
 | Ruta | Responsabilidad |
 | --- | --- |
 | `public/data/campus.json` | Inventario, nombres, categorías, huellas y estados de los espacios |
-| `public/data/satellite_v17_clean.webp` | Imagen de referencia visual para comparar la distribución |
+| `public/data/croquis-v2.webp` | Nuevo croquis 4K; referencia visual alineada con las coordenadas activas |
 | `src/main.js` | Escena Three.js, construcción de volúmenes y controles |
 | `src/style.css` | Interfaz y adaptación a pantallas |
 | `scripts/validate-campus-data.mjs` | Validación estática del archivo de distribución |
@@ -24,7 +27,7 @@ El archivo `public/data/versions/campus-v1.7.json` conserva una copia exacta del
 
 ## Regla de coordenadas
 
-El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
+El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1432 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
 
 Hasta contar con una medida real de referencia:
 
