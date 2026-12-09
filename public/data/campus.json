@@ -1453,7 +1453,7 @@
           4
         ]
       ],
-      "width": 5.5,
+      "width": 0.66,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
@@ -1479,7 +1479,7 @@
           35
         ]
       ],
-      "width": 0.95,
+      "width": 0.114,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1498,7 +1498,7 @@
           614
         ]
       ],
-      "width": 5.5,
+      "width": 0.66,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
@@ -1524,7 +1524,7 @@
           614
         ]
       ],
-      "width": 0.95,
+      "width": 0.114,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1543,7 +1543,7 @@
           655
         ]
       ],
-      "width": 5.5,
+      "width": 0.66,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
@@ -1569,7 +1569,7 @@
           614
         ]
       ],
-      "width": 5.5,
+      "width": 0.66,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
@@ -1772,7 +1772,7 @@
           624
         ]
       ],
-      "width": 0.95,
+      "width": 0.114,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1791,7 +1791,7 @@
           242
         ]
       ],
-      "width": 0.95,
+      "width": 0.114,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1810,7 +1810,7 @@
           614
         ]
       ],
-      "width": 0.95,
+      "width": 0.114,
       "surface": "concrete",
       "color": "#b8b7ae"
     }

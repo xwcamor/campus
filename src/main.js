@@ -59,7 +59,7 @@ const matStone = new THREE.MeshStandardMaterial({ color: 0x76756f, roughness: 0.
 const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: true, opacity: 0.96 });
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
 const matTowerFin = new THREE.MeshStandardMaterial({ color: 0x264b67, roughness: 0.42, metalness: 0.18 });
-const matRoad = new THREE.MeshStandardMaterial({ color: 0x66727b, roughness: 1 });
+const matRoad = new THREE.MeshStandardMaterial({ color: 0x454b50, roughness: 1 });
 const matPabloOlavide = new THREE.MeshStandardMaterial({ color: 0x454b50, roughness: 1 });
 const matLaneLine = new THREE.MeshStandardMaterial({ color: 0xe7e5dd, roughness: 0.9 });
 const matRoof = new THREE.MeshStandardMaterial({ color: 0xe1ded5, roughness: 0.82 });
@@ -554,14 +554,14 @@ function renderRoadFeature(feature){
     if(feature.markings?.center==='dashed'){
       for(let at=0;at<len;at+=52){
         const finish=Math.min(len,at+24),t0=at/len,t1=finish/len;
-        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.105,matLaneLine);
+        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.035,matLaneLine);
       }
     }
     if(feature.markings?.edges){
-      const nx=-dy/len,ny=dx/len,offset=Math.max(.25,width/2-.18);
+      const nx=-dy/len,ny=dx/len,offset=Math.max(.04,width/2-.04);
       for(const sign of [-1,1]){
         const ox=nx*offset*sign,oy=ny*offset*sign;
-        addRoad(x1+ox,y1+oy,x2+ox,y2+oy,.075,matLaneLine);
+        addRoad(x1+ox,y1+oy,x2+ox,y2+oy,.035,matLaneLine);
       }
     }
   }
