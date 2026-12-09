@@ -12,21 +12,42 @@ function svgNode(name, attributes = {}) {
   for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
   return node;
 }
+function pathPoints(path) {
+  const tokens=String(path).match(/[a-zA-Z]|[-+]?(?:\\d*\\.)?\\d+(?:[eE][-+]?\\d+)?/g)||[];
+  const points=[];
+  let command=null,numbers=[];
+  const flush=()=>{
+    for(let i=0;i+1<numbers.length;i+=2){
+      const x=Number(numbers[i]),y=Number(numbers[i+1]);
+      if(Number.isFinite(x)&&Number.isFinite(y))points.push([x,y]);
+    }
+    numbers=[];
+  };
+  for(const token of tokens){
+    if(/^[a-zA-Z]$/.test(token)){
+      flush();command=token;
+    }else numbers.push(token);
+  }
+  flush();
+  return points;
+}
 function readPoints(shape) {
-  if (shape[0] === 'r') {
-    const x = Number(shape[1]), y = Number(shape[2]), w = Number(shape[3]), h = Number(shape[4]);
+  const type=shape[0];
+  if (['r','gl','grs','saw','sol'].includes(type)) {
+    const x=Number(shape[1]),y=Number(shape[2]),w=Number(shape[3]),h=Number(shape[4]);
     return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   }
-  if (shape[0] === 'p') {
-    return String(shape[1]).trim().split(/\s+/).map(pair => pair.split(',').map(Number)).filter(pair => pair.length === 2 && pair.every(Number.isFinite));
+  if (type === 'p') {
+    return String(shape[1]).trim().split(/\\s+/).map(pair => pair.split(',').map(Number)).filter(pair => pair.length === 2 && pair.every(Number.isFinite));
   }
-  if (shape[0] === 'c') {
-    const cx=Number(shape[1]), cy=Number(shape[2]), r=Number(shape[3]);
+  if (type === 'c' || type === 'tree') {
+    const cx=Number(shape[1]),cy=Number(shape[2]),r=Number(shape[3]);
     return Array.from({length:32},(_,i)=>{
       const a=Math.PI*2*i/32;
       return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];
     });
   }
+  if(type==='trail')return pathPoints(shape[1]);
   return [];
 }
 function elementPoints(element) {
@@ -51,6 +72,12 @@ function transformPoint(x,y,bounds,transform) {
 function fmt(n) {
   return String(Math.round(n*100)/100);
 }
+function transformRectLike(shape,bounds,transform) {
+  const x=Number(shape[1]),y=Number(shape[2]),w=Number(shape[3]),h=Number(shape[4]);
+  const points=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(p=>transformPoint(p[0],p[1],bounds,transform));
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  return [shape[0],Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),...shape.slice(5)];
+}
 function transformElement(base,transform) {
   const bounds=getBounds(base);
   if(!bounds)return clone(base);
@@ -58,29 +85,46 @@ function transformElement(base,transform) {
   result.shape=(base.shape||[]).map(shape=>{
     const type=shape[0];
     if(type==='r'){
+      const mapped=transformRectLike(shape,bounds,transform);
+      if(Math.abs(transform.angle)<0.000001)return mapped;
       const x=Number(shape[1]),y=Number(shape[2]),w=Number(shape[3]),h=Number(shape[4]);
       const points=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(p=>transformPoint(p[0],p[1],bounds,transform));
-      if(Math.abs(transform.angle)<0.000001){
-        const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
-        return ['r',Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)];
-      }
-      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' ')];
+      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' '),...shape.slice(5)];
     }
+    if(['gl','grs','saw','sol'].includes(type))return transformRectLike(shape,bounds,transform);
     if(type==='p'){
       const points=readPoints(shape).map(p=>transformPoint(p[0],p[1],bounds,transform));
-      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' ')];
+      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' '),...shape.slice(2)];
     }
-    if(type==='c'){
+    if(type==='c'||type==='tree'){
       const cx=Number(shape[1]),cy=Number(shape[2]),radius=Number(shape[3]);
       const center=transformPoint(cx,cy,bounds,transform);
       if(Math.abs(transform.sx-transform.sy)<0.000001){
-        return ['c',center[0],center[1],radius*Math.abs(transform.sx)];
+        return [type,center[0],center[1],radius*Math.abs(transform.sx),...shape.slice(4)];
       }
       const points=Array.from({length:32},(_,i)=>{
         const a=Math.PI*2*i/32;
         return transformPoint(cx+Math.cos(a)*radius,cy+Math.sin(a)*radius,bounds,transform);
       });
-      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' ')];
+      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' '),...shape.slice(4)];
+    }
+    if(type==='trail'){
+      const tokens=String(shape[1]).match(/[a-zA-Z]|[-+]?(?:\\d*\\.)?\\d+(?:[eE][-+]?\\d+)?/g)||[];
+      const output=[];
+      let numbers=[];
+      const flush=()=>{
+        for(let i=0;i+1<numbers.length;i+=2){
+          const p=transformPoint(Number(numbers[i]),Number(numbers[i+1]),bounds,transform);
+          output.push(fmt(p[0]),fmt(p[1]));
+        }
+        numbers=[];
+      };
+      for(const token of tokens){
+        if(/^[a-zA-Z]$/.test(token)){flush();output.push(token);}
+        else numbers.push(token);
+      }
+      flush();
+      return ['trail',output.join(' '),...shape.slice(2)];
     }
     return clone(shape);
   });
@@ -94,12 +138,13 @@ function transformElement(base,transform) {
   return result;
 }
 function drawPrimitive(shape) {
-  if(shape[0]==='r')return svgNode('rect',{x:shape[1],y:shape[2],width:shape[3],height:shape[4],rx:1});
-  if(shape[0]==='c')return svgNode('circle',{cx:shape[1],cy:shape[2],r:shape[3]});
+  if(['r','gl','grs','saw','sol'].includes(shape[0]))return svgNode('rect',{x:shape[1],y:shape[2],width:shape[3],height:shape[4],rx:1});
+  if(shape[0]==='c'||shape[0]==='tree')return svgNode('circle',{cx:shape[1],cy:shape[2],r:shape[3]});
   if(shape[0]==='p'){
     const points=readPoints(shape);
     if(points.length>=3)return svgNode('polygon',{points:points.map(p=>p.join(',')).join(' ')});
   }
+  if(shape[0]==='trail')return svgNode('path',{d:shape[1],fill:'none'});
   return null;
 }
 function listLabel(element) {
