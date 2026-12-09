@@ -98,3 +98,12 @@ La línea amarilla de la referencia del usuario representa el límite de la prop
 
 Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no metros ni levantamiento topográfico. No se modifica la posición de edificios ni se publica en Vercel sin petición expresa.
 
+## Ajuste del frente este y alineación de torres
+
+- El muro azul este y sus uniones norte/sur se acercan ligeramente a la Av. Industrial: de `x=835` a `x=843`. El perímetro permanece cerrado y sólido.
+- Las huellas activas de TOR-01, TOR-02 y TOR-03 se desplazan 8 unidades gráficas hacia el este para acercarlas al conjunto del lindero y la Av. Industrial. Sus separaciones relativas y alturas no cambian.
+- La distribución anterior se conserva en `public/data/versions/campus-v1.7-before-tower-adjustment.json`.
+- La Av. Pablo de Olavide y la Av. Industrial tienen calzadas exteriores asfaltadas, líneas centrales discontinuas, bordes continuos y rótulos grandes tipo cartografía. Se conserva la acera aprobada.
+- Se amplía únicamente el terreno base al este para que la Av. Industrial tenga soporte visual. La imagen satelital/croquis mantiene su tamaño original.
+- Son ajustes de visualización basados en la referencia proporcionada, no un levantamiento topográfico. Vercel no se publica sin petición expresa.
+

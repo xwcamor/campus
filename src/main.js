@@ -72,7 +72,7 @@ const matTrimBlue = new THREE.MeshStandardMaterial({ color: 0x1b5c91, roughness:
 const matSenatiBlue = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.82 });
 const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness: 0.95 });
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(124, 86.6), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShadow = true; scene.add(ground);
 const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
@@ -501,18 +501,31 @@ function addSoccerGoal(x,y,depth=1.1){
 }
 addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
 // Av. Pablo de Olavide: calzada exterior, al norte del muro SENATI.
-addRoad(12,-8,823,-6,5.0,matPabloOlavide);
+addRoad(12,-8,843,-6,5.0,matPabloOlavide);
 const avenueMarking = new THREE.MeshStandardMaterial({color:0xe7e5dd,roughness:0.9});
-// Línea central discontinua y bordes continuos de la calzada.
-for(let x=70;x<790;x+=52) addRoad(x,-7.1,x+24,-7.05,0.105,avenueMarking);
-addRoad(12,-27.0,823,-25.0,0.085,avenueMarking);
-addRoad(12,11.0,823,13.0,0.085,avenueMarking);
+// Eje central discontinuo y bordes continuos de la calzada norte.
+for(let x=70;x<815;x+=52) addRoad(x,-7.1,x+24,-7.05,0.105,avenueMarking);
+addRoad(12,-27.0,843,-25.0,0.085,avenueMarking);
+addRoad(12,11.0,843,13.0,0.085,avenueMarking);
 const avenueName=makeLabel('AV. PABLO DE OLAVIDE');
 const avenueNamePosition=world(417,-10.5);
-avenueName.position.set(avenueNamePosition.x,0.75,avenueNamePosition.z);
-avenueName.scale.set(6.2,0.92,1);
+avenueName.position.set(avenueNamePosition.x,0.95,avenueNamePosition.z);
+avenueName.scale.set(8.0,1.15,1);
 layerGroups.roads.add(avenueName);
-addSidewalk(43,14,810,16,0.58);
+addSidewalk(43,14,843,16,0.58);
+
+// Av. Industrial: calzada exterior paralela al muro este.
+addSidewalk(850,20,850,618,0.58);
+addRoad(874,18,874,618,5.0,matPabloOlavide);
+for(let y=60;y<600;y+=52) addRoad(874,y,874,y+24,0.105,avenueMarking);
+addRoad(853,18,853,618,0.085,avenueMarking);
+addRoad(895,18,895,618,0.085,avenueMarking);
+const industrialName=makeLabel('AV. INDUSTRIAL');
+const industrialNamePosition=world(874,318);
+industrialName.position.set(industrialNamePosition.x,0.95,industrialNamePosition.z);
+industrialName.rotation.z=Math.PI/2;
+industrialName.scale.set(7.2,1.1,1);
+layerGroups.roads.add(industrialName);
 // Vías esquemáticas interiores y del perímetro.
 addRoad(12,628,823,628,2.5);
 addRoad(28,42,28,620,2.4); addRoad(817,42,817,620,2.4);
@@ -571,11 +584,11 @@ function buildCampusPerimeter(){
   addBoundarySegment(43,262,43,618,blueWall);
   addGatePillar(43,226);addGatePillar(43,262);
   // Frente norte hacia Av. Pablo de Olavide: se extiende hasta el lindero amarillo.
-  addBoundarySegment(43,18,835,20,blueWall);
+  addBoundarySegment(43,18,843,20,blueWall);
   // Fondo sur, continuo hasta el nuevo extremo oriental.
-  addBoundarySegment(43,618,835,618,blueWall);
-  // Lado este: muro azul continuo en la línea amarilla, sin rejas ni retranqueo.
-  addBoundarySegment(835,20,835,618,blueWall);
+  addBoundarySegment(43,618,843,618,blueWall);
+  // Lado este: muro azul continuo, un poco más cerca de la Av. Industrial.
+  addBoundarySegment(843,20,843,618,blueWall);
   const west=world(49,244),east=world(805,247);
   const entry=makeLabel('INGRESO PRINCIPAL');entry.position.set(west.x+1.2,3.3,west.z);layerGroups.details.add(entry);labels.push(entry);
   const exit=makeLabel('SALIDA · PATIO ESTE');exit.position.set(east.x-1.3,3.2,east.z);layerGroups.details.add(exit);labels.push(exit);
