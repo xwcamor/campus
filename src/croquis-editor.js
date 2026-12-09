@@ -13,7 +13,7 @@ function svgNode(name, attributes = {}) {
   return node;
 }
 function pathPoints(path) {
-  const tokens=String(path).match(/[a-zA-Z]|[-+]?(?:\\d*\\.)?\\d+(?:[eE][-+]?\\d+)?/g)||[];
+  const tokens=String(path).match(/[a-zA-Z]|[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?/g)||[];
   const points=[];
   let command=null,numbers=[];
   const flush=()=>{
@@ -38,7 +38,7 @@ function readPoints(shape) {
     return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   }
   if (type === 'p') {
-    return String(shape[1]).trim().split(/\\s+/).map(pair => pair.split(',').map(Number)).filter(pair => pair.length === 2 && pair.every(Number.isFinite));
+    return String(shape[1]).trim().split(/\s+/).map(pair => pair.split(',').map(Number)).filter(pair => pair.length === 2 && pair.every(Number.isFinite));
   }
   if (type === 'c' || type === 'tree') {
     const cx=Number(shape[1]),cy=Number(shape[2]),r=Number(shape[3]);
@@ -51,7 +51,7 @@ function readPoints(shape) {
   return [];
 }
 function elementPoints(element) {
-  return (element.shape || []).filter(s=>['r','p','c'].includes(s[0])).flatMap(readPoints);
+  return (element.shape || []).flatMap(readPoints);
 }
 function getBounds(element) {
   const points=elementPoints(element);
@@ -99,17 +99,13 @@ function transformElement(base,transform) {
     if(type==='c'||type==='tree'){
       const cx=Number(shape[1]),cy=Number(shape[2]),radius=Number(shape[3]);
       const center=transformPoint(cx,cy,bounds,transform);
-      if(Math.abs(transform.sx-transform.sy)<0.000001){
-        return [type,center[0],center[1],radius*Math.abs(transform.sx),...shape.slice(4)];
-      }
-      const points=Array.from({length:32},(_,i)=>{
-        const a=Math.PI*2*i/32;
-        return transformPoint(cx+Math.cos(a)*radius,cy+Math.sin(a)*radius,bounds,transform);
-      });
-      return ['p',points.map(p=>fmt(p[0])+','+fmt(p[1])).join(' '),...shape.slice(4)];
+      const scale=type==='tree'
+        ? Math.sqrt(Math.abs(transform.sx*transform.sy))
+        : (Math.abs(transform.sx-transform.sy)<0.000001?Math.abs(transform.sx):Math.sqrt(Math.abs(transform.sx*transform.sy)));
+      return [type,center[0],center[1],radius*scale,...shape.slice(4)];
     }
     if(type==='trail'){
-      const tokens=String(shape[1]).match(/[a-zA-Z]|[-+]?(?:\\d*\\.)?\\d+(?:[eE][-+]?\\d+)?/g)||[];
+      const tokens=String(shape[1]).match(/[a-zA-Z]|[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?/g)||[];
       const output=[];
       let numbers=[];
       const flush=()=>{
