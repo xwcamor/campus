@@ -165,3 +165,14 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
  .editor-properties strong,.editor-properties button{grid-column:1/-1}
  .editor-add-tools input{grid-column:1/-1}
 }
+
+.editor-properties[hidden]{display:none!important}
+@media(max-width:900px){
+ .editor-sidebar{display:flex;flex-direction:column;gap:6px;min-height:0;overflow:auto}
+ .editor-add-tools,.editor-properties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px;margin-top:4px}
+ .editor-properties[hidden]{display:none!important}
+ .editor-properties strong,.editor-properties button{grid-column:1/-1}
+ .editor-add-tools input{grid-column:1/-1}
+ #editor-search{width:100%;min-width:0}
+ .editor-elements{min-height:80px}
+}

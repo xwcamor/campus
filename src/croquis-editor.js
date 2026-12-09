@@ -390,7 +390,7 @@ export function createCroquisEditor({root,initialData}) {
       undoStack.push(gesture.before);
       if(undoStack.length>40)undoStack.shift();
       redoStack=[];
-      renderList();
+      renderList();syncProperties();
       setStatus('Cambio realizado. Puedes seguir ajustando o descargar campus.json.');
     }
     gesture=null;
@@ -472,14 +472,14 @@ export function createCroquisEditor({root,initialData}) {
     working=undoStack.pop();
     const selected=getElement(selectedId);
     if(!selected||!getBounds(selected))selectedId=null;
-    renderCanvas();renderList();updateHistoryButtons();
+    renderCanvas();renderList();syncProperties();updateHistoryButtons();
     setStatus('Se deshizo el último cambio.');
   });
   redoButton.addEventListener('click',()=>{
     if(!redoStack.length)return;
     undoStack.push(clone(working));
     working=redoStack.pop();
-    renderCanvas();renderList();updateHistoryButtons();
+    renderCanvas();renderList();syncProperties();updateHistoryButtons();
     setStatus('Se restauró el cambio.');
   });
   function flipSelected(sx,sy) {
@@ -495,8 +495,8 @@ export function createCroquisEditor({root,initialData}) {
     const index=target.findIndex(item=>item.id===selectedId);
     if(index<0)return;
     target[index]=transformElement(element,{sx,sy,angle:0,dx:0,dy:0});
-    renderCanvas();renderList();updateHistoryButtons();
-    setStatus('Elemento volteado. Puedes seguir ajustándolo o descargar campus.json.');
+    renderCanvas();renderList();syncProperties();updateHistoryButtons();
+    setStatus('Tramo volteado. Puedes seguir ajustándolo o descargar campus.json.');
   }
   flipHorizontalButton.addEventListener('click',()=>flipSelected(-1,1));
   flipVerticalButton.addEventListener('click',()=>flipSelected(1,-1));
