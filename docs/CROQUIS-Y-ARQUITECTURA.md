@@ -206,3 +206,12 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - El modo Recorrer mueve cámara y objetivo de OrbitControls juntos para que el desplazamiento funcione en navegador de escritorio y móvil.
 - El croquis es una referencia ilustrada, no un levantamiento topográfico ni una escala métrica certificada.
 
+## Recorrido v2.4 y acceso principal
+
+- El modo Recorrer ya no depende de Pointer Lock. Inicia en tercera persona, centra la cámara detrás del avatar y sigue su desplazamiento.
+- Escritorio: WASD/flechas para moverse, Shift para correr, arrastrar con el mouse para girar la cámara y V para alternar primera/tercera persona.
+- Móvil: cruceta táctil para moverse, arrastrar sobre el escenario para mirar y botón de cámara para cambiar perspectiva.
+- El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados. La abertura del muro oeste queda libre como punto de acceso.
+- El ingreso se reorienta sobre la abertura del muro oeste, perpendicular a la pared, con caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H). Su diseño toma como referencia el proyecto de aulas modulares de cxrloz-star.
+- Las cuatro circulaciones interiores comparten ancho `0.82` en unidades de escena; el validador comprueba que ese valor sea uniforme.
+- El mapa CAD y las referencias v1/v2 se distribuyen en el paquete binario aparte; deben añadirse a Git antes de compilar para producción.

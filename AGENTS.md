@@ -127,3 +127,8 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Usar el repo `cxrloz-star/trabajo-final` como referencia del acceso modular, sin importar PHP, MySQL, autenticación ni Socket.IO.
 - No publicar en Vercel salvo solicitud expresa.
 
+## 14. Activos raster del croquis
+
+- El paquete `campus-croquis-assets-v2.zip` se extrae en la raíz y crea el mapa CAD activo, la referencia v1 y la imagen fuente v2.
+- Tras copiarlo, añadir los tres WebP a Git sobre `main`; el visor usa el mapa antiguo como fallback hasta que exista `croquis-v2.webp`.
+- No publicar en Vercel hasta que el asset binario esté incluido en GitHub y se haya validado el build.

@@ -42,7 +42,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 ## Correcciones de v0.9
 
 - Interfaz móvil con panel plegable, barra inferior y controles táctiles de cámara.
-- Recorrido móvil mediante cruceta táctil; el recorrido de escritorio conserva Pointer Lock y teclado.
+- Recorrido en tercera persona en escritorio y móvil: WASD/flechas o cruceta táctil; arrastrar sobre la escena para girar la cámara. Ya no depende de Pointer Lock.
 - Modo visual oscuro para el visor y mayor adaptación a pantallas estrechas.
 - Pirámide con más lectura arquitectónica: aletas laterales, travesaños de vidrio, marquesina y barandas.
 
@@ -92,8 +92,27 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 
 ## Mundo virtual v2.4
 
-- Modo Recorrer con personaje SENATI, marcha animada, WASD/flechas, Shift y cruceta táctil.
+- Modo Recorrer en tercera persona con cámara que sigue al avatar, WASD/flechas, Shift y cruceta táctil; arrastra para mirar y V alterna primera/tercera persona.
 - Coches y trailers de varios colores circulan por las cuatro avenidas exteriores.
-- Acceso conceptual con pórtico azul, caseta acristalada, puerta peatonal, portón vehicular, pluma y letrero INGRESO SENATI.
+- Acceso principal orientado perpendicular al muro oeste, con pórtico azul, caseta acristalada, puerta peatonal abatible, portón vehicular corredizo y pluma; G abre la puerta y H acciona portón/pluma.
 - El muro oeste conserva la abertura de ingreso; el acceso se orienta perpendicular al muro, con caseta, puerta abatible, portón corredizo y pluma.
 - Personaje, tráfico y acceso son modelos procedurales. La siguiente mejora es completar colisiones con edificios, animar la pluma y ampliar las interacciones del acceso.
+
+
+## Instalar el plano CAD v2 y conservar v1
+
+Descarga el paquete `campus-croquis-assets-v2.zip` entregado con esta actualización y extráelo **en la raíz del repositorio** (por ejemplo, `C:\\laragon\\www\\campus`). Debe conservar la estructura de carpetas:
+
+- `public/data/croquis-v2.webp`: plano CAD activo 2048 × 1432.
+- `public/data/versions/croquis-v1.webp`: mapa anterior preservado como v1.
+- `public/data/versions/croquis-v2-original.webp`: imagen fuente v2 con las flechas de circulación.
+
+Después de extraerlo, sube esos binarios a `main` para que también estén disponibles en GitHub y Vercel:
+
+```bash
+git add public/data/croquis-v2.webp public/data/versions/croquis-v1.webp public/data/versions/croquis-v2-original.webp
+git commit -m "Add CAD croquis v2 and preserve v1 reference"
+git push origin main
+```
+
+Mientras el archivo CAD no esté en `public/data`, el visor usa temporalmente el mapa antiguo como respaldo.
