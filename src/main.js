@@ -61,6 +61,7 @@ const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness
 const matTowerFin = new THREE.MeshStandardMaterial({ color: 0x264b67, roughness: 0.42, metalness: 0.18 });
 const matRoad = new THREE.MeshStandardMaterial({ color: 0x66727b, roughness: 1 });
 const matPabloOlavide = new THREE.MeshStandardMaterial({ color: 0x454b50, roughness: 1 });
+const matLaneLine = new THREE.MeshStandardMaterial({ color: 0xe7e5dd, roughness: 0.9 });
 const matRoof = new THREE.MeshStandardMaterial({ color: 0xe1ded5, roughness: 0.82 });
 const matGlass = new THREE.MeshStandardMaterial({ color: 0x68aec8, roughness: 0.22, metalness: 0.22, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
 const matWindow = new THREE.MeshStandardMaterial({ color: 0x315d78, roughness: 0.28, metalness: 0.22 });
@@ -506,38 +507,7 @@ function addSoccerGoal(x,y,depth=1.1){
   for(const [a,b] of bars)addBeamBetween(a,b,.035,m,layerGroups.details);
 }
 addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
-// Av. Pablo de Olavide: calzada exterior, al norte del muro SENATI.
-addRoad(12,-8,843,-6,5.0,matPabloOlavide);
-const avenueMarking = new THREE.MeshStandardMaterial({color:0xe7e5dd,roughness:0.9});
-// Eje central discontinuo y bordes continuos de la calzada norte.
-for(let x=70;x<815;x+=52) addRoad(x,-7.1,x+24,-7.05,0.105,avenueMarking);
-addRoad(12,-27.0,843,-25.0,0.085,avenueMarking);
-addRoad(12,11.0,843,13.0,0.085,avenueMarking);
-const avenueName=makeLabel('AV. PABLO DE OLAVIDE');
-const avenueNamePosition=world(417,-10.5);
-avenueName.position.set(avenueNamePosition.x,0.95,avenueNamePosition.z);
-avenueName.scale.set(8.0,1.15,1);
-layerGroups.roads.add(avenueName);
-addSidewalk(43,14,843,16,0.58);
-
-// Av. Industrial: calzada exterior paralela al muro este.
-addSidewalk(850,20,850,618,0.58);
-addRoad(874,18,874,618,5.0,matPabloOlavide);
-for(let y=60;y<600;y+=52) addRoad(874,y,874,y+24,0.105,avenueMarking);
-addRoad(853,18,853,618,0.085,avenueMarking);
-addRoad(895,18,895,618,0.085,avenueMarking);
-const industrialName=makeLabel('AV. INDUSTRIAL');
-const industrialNamePosition=world(874,318);
-industrialName.position.set(industrialNamePosition.x,0.95,industrialNamePosition.z);
-industrialName.rotation.z=Math.PI/2;
-industrialName.scale.set(7.2,1.1,1);
-layerGroups.roads.add(industrialName);
-// Vías esquemáticas interiores y del perímetro.
-addRoad(12,628,823,628,2.5);
-addRoad(28,42,28,620,2.4); addRoad(817,42,817,620,2.4);
-addRoad(45,244,790,244,1.35); addRoad(45,475,790,475,1.45);
-addRoad(465,50,465,610,1.15); addRoad(720,65,720,600,1.15);
-// Cerramiento exterior: muro bajo + malla metálica en los tramos documentados; dos accesos quedan diferenciados.
+// Infraestructura editable desde campus.json: pistas, veredas, muros y rejas.
 function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=true,solid=false,stone=true,thickness=.22,wallMaterial=null}={}){
   const a=world(x1,y1),b=world(x2,y2),dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
   if(len<.1)return;
@@ -552,17 +522,14 @@ function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=t
     cap.position.set(centerX,baseHeight+.05,centerZ);cap.rotation.y=angle;layerGroups.perimeter.add(cap);
   }
   if(mesh&&!solid){
-    const yBottom=baseHeight+.12,yTop=totalHeight-.10;
-    const pts=[];
-    // Reja de malla: alambres horizontales y verticales; se deja abierta visualmente.
+    const yBottom=baseHeight+.12,yTop=totalHeight-.10,pts=[];
     for(let dist=.12;dist<len-.08;dist+=.22){
       const t=dist/len,px=a.x+dx*t,pz=a.z+dz*t;
-      pts.push(px,yBottom,pz, px,yTop,pz);
+      pts.push(px,yBottom,pz,px,yTop,pz);
     }
     for(let yy=yBottom+.18;yy<yTop;yy+=.22)pts.push(a.x,yy,a.z,b.x,yy,b.z);
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
-    const wires=new THREE.LineSegments(geo,matFence);layerGroups.perimeter.add(wires);
-    // Postes tubulares cada 2.2 m y pasamanos superior.
+    layerGroups.perimeter.add(new THREE.LineSegments(geo,matFence));
     const posts=Math.max(1,Math.ceil(len/2.2));
     for(let i=0;i<=posts;i++){
       const t=i/posts,px=a.x+dx*t,pz=a.z+dz*t;
@@ -574,32 +541,61 @@ function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=t
   }
 }
 function addGatePillar(x,y,height=2.55){
-  const p=world(x,y);
-  const post=new THREE.Mesh(new THREE.BoxGeometry(.38,height,.38),matSenatiBlue);
-  post.position.set(p.x,height/2,p.z);post.castShadow=true;post.receiveShadow=true;
-  layerGroups.perimeter.add(post);
+  const p=world(x,y),post=new THREE.Mesh(new THREE.BoxGeometry(.38,height,.38),matSenatiBlue);
+  post.position.set(p.x,height/2,p.z);post.castShadow=true;post.receiveShadow=true;layerGroups.perimeter.add(post);
 }
-function buildCampusPerimeter(){
-  // Cerramiento completo: muro sólido azul SENATI en los cuatro lados del croquis.
-  // La línea amarilla indicada por el usuario marca el lindero este de SENATI:
-  // el muro debe ir sobre esa línea, no sobre la pared azul anterior que estaba más adentro.
-  // Se conserva abierto únicamente el ingreso peatonal confirmado del oeste.
-  const blueWall={baseHeight:0,totalHeight:2.55,mesh:false,solid:true,stone:false,thickness:.34,wallMaterial:matSenatiBlue};
-  // Lado oeste, con paso peatonal abierto.
-  addBoundarySegment(43,18,43,226,blueWall);
-  addBoundarySegment(43,262,43,618,blueWall);
-  addGatePillar(43,226);addGatePillar(43,262);
-  // Frente norte hacia Av. Pablo de Olavide: se extiende hasta el lindero amarillo.
-  addBoundarySegment(43,18,843,20,blueWall);
-  // Fondo sur, continuo hasta el nuevo extremo oriental.
-  addBoundarySegment(43,618,843,618,blueWall);
-  // Lado este: muro azul continuo, un poco más cerca de la Av. Industrial.
-  addBoundarySegment(843,20,843,618,blueWall);
-  const west=world(49,244),east=world(805,247);
-  const entry=makeLabel('INGRESO PRINCIPAL');entry.position.set(west.x+1.2,3.3,west.z);layerGroups.details.add(entry);labels.push(entry);
-  const exit=makeLabel('SALIDA · PATIO ESTE');exit.position.set(east.x-1.3,3.2,east.z);layerGroups.details.add(exit);labels.push(exit);
+function renderRoadFeature(feature){
+  const pts=feature.points||[],width=Number(feature.width)||2;
+  const roadMaterial=feature.color==='#454b50'?matPabloOlavide:matRoad;
+  for(let i=0;i<pts.length-1;i++){
+    const [x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+    if(len<.1)continue;
+    addRoad(x1,y1,x2,y2,width,roadMaterial);
+    if(feature.markings?.center==='dashed'){
+      for(let at=0;at<len;at+=52){
+        const finish=Math.min(len,at+24),t0=at/len,t1=finish/len;
+        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.105,matLaneLine);
+      }
+    }
+    if(feature.markings?.edges){
+      const nx=-dy/len,ny=dx/len,offset=Math.max(.25,width/2-.18);
+      for(const sign of [-1,1]){
+        const ox=nx*offset*sign,oy=ny*offset*sign;
+        addRoad(x1+ox,y1+oy,x2+ox,y2+oy,.075,matLaneLine);
+      }
+    }
+  }
+  if(feature.label&&pts.length){
+    const idx=Math.floor((pts.length-1)/2),a=pts[idx],b=pts[idx+1]||pts[idx];
+    const p=world((a[0]+b[0])/2,(a[1]+b[1])/2),label=makeLabel(feature.name||feature.id);
+    label.position.set(p.x,Number(feature.labelHeight)||.95,p.z);
+    label.scale.set(Number(feature.labelScale)||6,.9,1);
+    if(feature.labelRotation==='vertical')label.rotation.z=Math.PI/2;
+    layerGroups.roads.add(label);
+  }
 }
-buildCampusPerimeter();
+function renderInfrastructure(items=[]){
+  for(const feature of items){
+    const pts=feature.points||[];
+    if(pts.length<2)continue;
+    if(feature.type==='road')renderRoadFeature(feature);
+    else if(feature.type==='sidewalk'){
+      for(let i=0;i<pts.length-1;i++)addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
+    }else if(feature.type==='wall'||feature.type==='fence'){
+      const isWall=feature.type==='wall',color=feature.color||'#07539a';
+      const wallMaterial=color==='#07539a'?matSenatiBlue:matConcrete;
+      const options=isWall
+        ? {baseHeight:0,totalHeight:Number(feature.height)||2.55,mesh:false,solid:true,stone:false,thickness:Number(feature.thickness)||.34,wallMaterial}
+        : {baseHeight:Number(feature.baseHeight)||.72,totalHeight:Number(feature.height)||2.65,mesh:true,solid:false,stone:false,thickness:Number(feature.thickness)||.12,wallMaterial};
+      for(let i=0;i<pts.length-1;i++)addBoundarySegment(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],options);
+      if(feature.capStart)addGatePillar(pts[0][0],pts[0][1],Number(feature.height)||2.55);
+      if(feature.capEnd)addGatePillar(pts[pts.length-1][0],pts[pts.length-1][1],Number(feature.height)||2.55);
+    }
+  }
+  const p=world(49,244),entry=makeLabel('INGRESO PRINCIPAL');
+  entry.position.set(p.x+1.2,3.3,p.z);layerGroups.details.add(entry);labels.push(entry);
+}
+renderInfrastructure(data.infrastructure||[]);
 
 // Tree clusters mark selected green areas without pretending to be surveyed tree locations.
 function addTree(x,y,size=1) { const p=world(x,y); const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*size,.18*size,1.25*size,7),new THREE.MeshStandardMaterial({color:0x76543a})); trunk.position.set(p.x,.62*size,p.z); const crown=new THREE.Mesh(new THREE.SphereGeometry(.85*size,9,7),new THREE.MeshStandardMaterial({color:0x47834b,roughness:1})); crown.position.set(p.x,1.65*size,p.z); crown.scale.y=.82; trunk.castShadow=crown.castShadow=true; layerGroups.details.add(trunk,crown); }

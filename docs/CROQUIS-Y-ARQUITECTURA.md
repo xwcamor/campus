@@ -122,3 +122,11 @@ Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no
 
 El editor incluye huellas rectangulares y poligonales, círculos, árboles, senderos y geometrías auxiliares de pabellones (`gl`, `grs`, `saw`, `sol`). Las piezas auxiliares se transforman junto con su elemento principal. Los elementos sin huella, como `NO-02` mientras siga sin geometría confirmada, aparecen en la lista pero no se pueden arrastrar hasta que se dibuje su huella.
 
+## Infraestructura editable
+
+La infraestructura (pistas, avenidas, veredas, circulaciones, muros y rejas) está separada de `elements` en el arreglo superior `infrastructure` de `public/data/campus.json`.
+
+Cada tramo contiene un ID, tipo, nombre, puntos de coordenadas y propiedades de ancho, espesor, altura, material y demarcación. La escena 3D debe leer estos datos; no se deben volver a codificar tramos fijos de vías o cerramientos en `src/main.js`.
+
+El editor permite mover, redimensionar, girar, dibujar nuevos tramos, cambiar un muro por reja o viceversa, modificar medidas y descargar un `campus.json`. Los edificios permanecen en `elements` y no se desplazan al corregir la infraestructura.
+

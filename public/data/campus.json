@@ -1436,5 +1436,334 @@
         "centerY": 440
       }
     }
+  ],
+  "infrastructure": [
+    {
+      "id": "VIA-AV-PABLO",
+      "type": "road",
+      "category": "avenue",
+      "name": "Av. Pablo de Olavide",
+      "points": [
+        [
+          12,
+          -8
+        ],
+        [
+          843,
+          -6
+        ]
+      ],
+      "width": 5,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 8,
+      "labelRotation": "horizontal",
+      "color": "#454b50"
+    },
+    {
+      "id": "ACE-AV-PABLO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Pablo de Olavide",
+      "points": [
+        [
+          43,
+          14
+        ],
+        [
+          843,
+          16
+        ]
+      ],
+      "width": 0.58,
+      "surface": "concrete",
+      "color": "#b8b7ae"
+    },
+    {
+      "id": "VIA-AV-INDUSTRIAL",
+      "type": "road",
+      "category": "avenue",
+      "name": "Av. Industrial",
+      "points": [
+        [
+          874,
+          18
+        ],
+        [
+          874,
+          618
+        ]
+      ],
+      "width": 5,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 7.2,
+      "labelRotation": "vertical",
+      "color": "#454b50"
+    },
+    {
+      "id": "ACE-AV-INDUSTRIAL",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Industrial",
+      "points": [
+        [
+          850,
+          20
+        ],
+        [
+          850,
+          618
+        ]
+      ],
+      "width": 0.58,
+      "surface": "concrete",
+      "color": "#b8b7ae"
+    },
+    {
+      "id": "CIR-SUR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación sur",
+      "points": [
+        [
+          12,
+          628
+        ],
+        [
+          823,
+          628
+        ]
+      ],
+      "width": 2.5,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-OESTE",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación oeste",
+      "points": [
+        [
+          28,
+          42
+        ],
+        [
+          28,
+          620
+        ]
+      ],
+      "width": 2.4,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-ESTE",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación este",
+      "points": [
+        [
+          817,
+          42
+        ],
+        [
+          817,
+          620
+        ]
+      ],
+      "width": 2.4,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-CENTRAL-NORTE",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación central norte",
+      "points": [
+        [
+          45,
+          244
+        ],
+        [
+          790,
+          244
+        ]
+      ],
+      "width": 1.35,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-CENTRAL-SUR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación central sur",
+      "points": [
+        [
+          45,
+          475
+        ],
+        [
+          790,
+          475
+        ]
+      ],
+      "width": 1.45,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-EJE-CENTRAL",
+      "type": "road",
+      "category": "circulation",
+      "name": "Eje de circulación central",
+      "points": [
+        [
+          465,
+          50
+        ],
+        [
+          465,
+          610
+        ]
+      ],
+      "width": 1.15,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-ESTE-INTERIOR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación interior este",
+      "points": [
+        [
+          720,
+          65
+        ],
+        [
+          720,
+          600
+        ]
+      ],
+      "width": 1.15,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "MUR-OESTE-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · tramo norte",
+      "points": [
+        [
+          43,
+          18
+        ],
+        [
+          43,
+          226
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a",
+      "capEnd": true
+    },
+    {
+      "id": "MUR-OESTE-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · tramo sur",
+      "points": [
+        [
+          43,
+          262
+        ],
+        [
+          43,
+          618
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a",
+      "capStart": true
+    },
+    {
+      "id": "MUR-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro norte · Av. Pablo de Olavide",
+      "points": [
+        [
+          43,
+          18
+        ],
+        [
+          843,
+          20
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro sur",
+      "points": [
+        [
+          43,
+          618
+        ],
+        [
+          843,
+          618
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · Av. Industrial",
+      "points": [
+        [
+          843,
+          20
+        ],
+        [
+          843,
+          618
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    }
   ]
 }
