@@ -130,3 +130,7 @@ Cada tramo contiene un ID, tipo, nombre, puntos de coordenadas y propiedades de 
 
 El editor permite mover, redimensionar, girar, dibujar nuevos tramos, cambiar un muro por reja o viceversa, modificar medidas y descargar un `campus.json`. Los edificios permanecen en `elements` y no se desplazan al corregir la infraestructura.
 
+### Respaldo base del editor de infraestructura
+
+Antes de iniciar los ajustes visuales se guardó una copia completa de la distribución actual (44 elementos y 16 tramos iniciales de infraestructura) en `public/data/versions/campus-infrastructure-baseline.json`. Esta versión es el punto de retorno previo a las correcciones manuales de avenidas, circulación, muros y rejas.
+
