@@ -140,3 +140,8 @@ html,body,#app{height:100%;height:100dvh}#scene{inset:0}
  .editor-elements{grid-column:1/-1;grid-row:3;margin-top:2px}
  .editor-status{grid-column:1/-1;grid-row:4;margin:2px 0 0;min-height:20px}
 }
+
+@media(max-width:900px){
+ .editor-toolbar-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#croquis-svg:focus{outline:2px solid #38a0ed;outline-offset:-3px}

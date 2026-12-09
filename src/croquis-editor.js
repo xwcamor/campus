@@ -115,6 +115,8 @@ export function createCroquisEditor({root,initialData}) {
   const redoButton=root.querySelector('#editor-redo');
   const closeButton=root.querySelector('#editor-close');
   const downloadButton=root.querySelector('#editor-download');
+  const flipHorizontalButton=root.querySelector('#editor-flip-h');
+  const flipVerticalButton=root.querySelector('#editor-flip-v');
   let original=clone(initialData);
   let working=clone(initialData);
   let selectedId=null;
@@ -309,12 +311,28 @@ export function createCroquisEditor({root,initialData}) {
     renderCanvas();renderList();updateHistoryButtons();
     setStatus('Se restauró el cambio.');
   });
+  function flipSelected(sx,sy) {
+    const element=getElement(selectedId);
+    if(!element||!getBounds(element)){
+      setStatus('Primero selecciona un elemento del croquis.');
+      return;
+    }
+    undoStack.push(clone(working));
+    if(undoStack.length>40)undoStack.shift();
+    redoStack=[];
+    const index=working.elements.findIndex(item=>item.id===selectedId);
+    working.elements[index]=transformElement(element,{sx,sy,angle:0,dx:0,dy:0});
+    renderCanvas();renderList();updateHistoryButtons();
+    setStatus('Elemento volteado. Puedes seguir ajustándolo o descargar campus.json.');
+  }
+  flipHorizontalButton.addEventListener('click',()=>flipSelected(-1,1));
+  flipVerticalButton.addEventListener('click',()=>flipSelected(1,-1));
   downloadButton.addEventListener('click',()=>{
     const blob=new Blob([JSON.stringify(working,null,2)+'\n'],{type:'application/json;charset=utf-8'});
     const url=URL.createObjectURL(blob);
     const link=document.createElement('a');
     link.href=url;link.download='campus.json';link.click();
-    URL.revokeObjectURL(url);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
     setStatus('Descargado campus.json. Reemplaza public/data/campus.json y ejecuta npm run validate:campus.');
   });
   function open() {
@@ -324,6 +342,7 @@ export function createCroquisEditor({root,initialData}) {
     renderCanvas();renderList();updateHistoryButtons();
     setStatus('Selecciona un elemento. El croquis original no se modifica hasta descargar el JSON.');
     document.body.classList.add('croquis-editor-open');
+    svg.focus();
   }
   function close() {
     isOpen=false;
