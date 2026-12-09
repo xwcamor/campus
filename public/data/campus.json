@@ -1617,6 +1617,18 @@
         "SEC-VERDE-PATIOS"
       ],
       "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "ACC-01",
+      "name": "Acceso principal SENATI",
+      "category": "access",
+      "status": "Modelo conceptual basado en repositorios de alumnos",
+      "shape": [],
+      "svgBounds": null,
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
     }
   ],
   "infrastructure": [
@@ -2037,7 +2049,7 @@
         ],
         [
           83,
-          78
+          541
         ]
       ],
       "height": 2.55,
@@ -2123,6 +2135,25 @@
       "surface": "asphalt",
       "markings": {},
       "color": "#858b8e"
+    },
+    {
+      "id": "MUR-OESTE-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · tramo norte",
+      "points": [
+        [
+          83,
+          78
+        ],
+        [
+          83,
+          530
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
     }
   ],
   "sections": [

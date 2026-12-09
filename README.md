@@ -1,4 +1,4 @@
-# SENATI Independencia · Campus 3D v1.1
+# SENATI Independencia · Campus 3D v2.2
 
 Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene únicamente el proyecto fuente organizado; no hay un ZIP histórico duplicado dentro del repositorio.
 
@@ -62,11 +62,12 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 El croquis v2 4K es la autoridad para la ubicación y proporciones en planta. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
 
-## Repositorios de referencia
+## Repositorios de referencia e integración
 
-- https://github.com/xwcamor/aula-3d
-- https://github.com/xwcamor/proyecto_grupo1
-- https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE (consulta; no se modifica)
+- **Torre Tecnológica:** https://github.com/MarlonCarrasco2009/Torre-Tecnologica — referencia para avatar articulado, uniforme y vigilancia.
+- **Aulas prefabricadas:** https://github.com/cxrloz-star/trabajo-final — referencia para caseta, portones peatonales/vehiculares y plumas del ingreso.
+- **Pirámide:** https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — referencia de modelos y entorno de campus 3D.
+- Se integran patrones visuales, no los sistemas PHP, autenticación, bases de datos ni multijugador de los repositorios de referencia.
 
 ## Desarrollo seguro, croquis y publicación
 
@@ -86,3 +87,12 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 - Anterior: `public/data/versions/croquis-v1.webp`.
 - Datos anteriores: `public/data/versions/campus-v1.json`.
 
+
+## Mundo virtual v2.2
+
+- Modo Recorrer con avatar estudiantil SENATI y animación básica de marcha.
+- WASD/flechas para caminar y Shift para correr; cruceta táctil en móvil.
+- Tráfico exterior con coches y trailers de distintos colores en las cuatro avenidas.
+- Acceso conceptual con pórtico azul, caseta acristalada, puerta peatonal, portón vehicular, pluma y letrero INGRESO SENATI.
+- Tramo oeste del muro abierto alrededor del acceso.
+- Los modelos son conceptuales; faltan colisiones completas, animación de plumas y guardias interactivos.

@@ -634,6 +634,57 @@ function renderInfrastructure(items=[]){
   const p=world(118,545),entry=makeLabel('INGRESO PRINCIPAL');
   entry.position.set(p.x+1.2,3.3,p.z);layerGroups.details.add(entry);labels.push(entry);
 }
+
+function addCampusMainGate(){
+  const center=world(83,535),x=center.x,z=center.z;
+  const gate=new THREE.Group();gate.name='Acceso principal SENATI';campus.add(gate);
+  const blue=new THREE.MeshStandardMaterial({color:0x07539a,roughness:.55,metalness:.18});
+  const darkBlue=new THREE.MeshStandardMaterial({color:0x0c2f57,roughness:.5,metalness:.25});
+  const glass=new THREE.MeshStandardMaterial({color:0x8ecbe3,transparent:true,opacity:.34,roughness:.15,metalness:.18});
+  const steel=new THREE.MeshStandardMaterial({color:0x202a33,roughness:.5,metalness:.55});
+  const white=new THREE.MeshStandardMaterial({color:0xf1f4f7,roughness:.7});
+  const yellow=new THREE.MeshStandardMaterial({color:0xf2c230,roughness:.6});
+  const box=(name,material,w,h,d,px,py,pz)=>{
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+    mesh.name=name;mesh.position.set(px,py,pz);mesh.castShadow=true;mesh.receiveShadow=true;gate.add(mesh);return mesh;
+  };
+  const opening=7.8,left=x-opening/2,right=x+opening/2;
+  for(const px of [left,right]){
+    box('Columna azul SENATI',blue,.52,3.25,.55,px,1.625,z);
+    box('Remate de columna',darkBlue,.62,.16,.64,px,3.28,z);
+  }
+  box('Viga superior pórtico',blue,opening,.34,.48,x,3.18,z);
+  const bx=x-1.9,bz=z+1.0;
+  box('Piso caseta',white,3.1,.15,2.25,bx,.08,bz);
+  box('Techo caseta azul',blue,3.25,.22,2.4,bx,2.65,bz);
+  for(const [dx,dz] of [[-1.48,-1.02],[1.48,-1.02],[-1.48,1.02],[1.48,1.02]])
+    box('Pilar caseta',blue,.18,2.5,.18,bx+dx,1.35,bz+dz);
+  box('Vidrio frontal caseta',glass,2.72,1.18,.06,bx,1.86,bz-1.02);
+  box('Vidrio lateral caseta',glass,.06,1.18,1.9,bx+1.48,1.86,bz);
+  box('Mostrador de vigilancia',darkBlue,2.65,.18,.68,bx,1.05,bz-.55);
+  const px=x+1.7;
+  box('Marco acceso peatonal',darkBlue,1.1,2.22,.14,px,1.1,z-.8);
+  box('Puerta peatonal azul',blue,.84,1.95,.08,px,1.02,z-.9);
+  box('Visor peatonal',glass,.55,.68,.02,px,1.4,z-.95);
+  const vx=x+4.35;
+  box('Marco superior portón vehicular',blue,3.25,.16,.14,vx,2.3,z-.45);
+  box('Marco inferior portón vehicular',blue,3.25,.16,.14,vx,.16,z-.45);
+  for(let i=0;i<=18;i++)box('Barrote portón vehicular',steel,.045,2.0,.06,vx-1.58+i*.175,1.15,z-.45);
+  const postX=vx-1.85;
+  box('Base pluma',yellow,.34,.28,.4,postX,.14,z-1.15);
+  box('Poste pluma',steel,.13,.96,.13,postX,.72,z-1.15);
+  box('Brazo pluma',white,2.7,.11,.11,postX+1.24,1.22,z-1.15);
+  for(let i=0;i<6;i++)box('Franja roja pluma',new THREE.MeshStandardMaterial({color:0xd62f37}),.2,.115,.12,postX+.15+i*.4,1.22,z-1.15);
+  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=180;
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#07539a';ctx.fillRect(0,0,1200,180);
+  ctx.strokeStyle='#f2c230';ctx.lineWidth=8;ctx.strokeRect(6,6,1188,168);
+  ctx.fillStyle='#fff';ctx.font='900 104px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('INGRESO SENATI',600,92);
+  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.55,.66),new THREE.MeshBasicMaterial({map:tex}));
+  sign.name='Letrero INGRESO SENATI';sign.position.set(x+.3,3.22,z-.28);gate.add(sign);
+  const tag=makeLabel('ACCESO PRINCIPAL · SENATI');tag.position.set(x,4.25,z-1.2);tag.scale.set(7,.7,1);gate.add(tag);labels.push(tag);
+}
+addCampusMainGate();
 renderInfrastructure(data.infrastructure||[]);
 
 // Tree clusters mark selected green areas without pretending to be surveyed tree locations.
@@ -671,7 +722,7 @@ document.querySelector('#reset').onclick=()=>{camera.position.set(innerWidth<900
 let walking=false;
 const walkPad=document.querySelector('#walk-pad');
 function setWalking(active){
- walking=active;
+ walking=active;studentPlayer.visible=active;
  if(innerWidth<900){
    walkPad.classList.toggle('active',active);
    document.querySelector('#walk').textContent=active?'Salir':'Recorrer';
@@ -685,6 +736,7 @@ function setWalking(active){
    document.querySelector('#walk').setAttribute('aria-pressed',String(active));
  }
  if(!active){
+   studentPlayer.visible=false;
    Object.keys(mobileMove).forEach(key=>mobileMove[key]=false);
    walkPad.classList.remove('active');
  }
@@ -732,23 +784,107 @@ document.querySelector('#layers-all').onclick=()=>{
 syncLayerControls();
 syncRoadLabelVisibility();
 const keys={}; addEventListener('keydown',e=>keys[e.code]=true); addEventListener('keyup',e=>keys[e.code]=false);
+
+function installExteriorTraffic(){
+ const root=new THREE.Group();root.name='Tráfico exterior';scene.add(root);
+ const paints=['#f0f1ed','#244d75','#b93337','#252a2e','#d2a839','#538a65'].map(color=>new THREE.MeshStandardMaterial({color,roughness:.42,metalness:.18}));
+ const glass=new THREE.MeshStandardMaterial({color:0x8bc4df,roughness:.18,metalness:.22,transparent:true,opacity:.72});
+ const rubber=new THREE.MeshStandardMaterial({color:0x111417,roughness:.9});
+ const alloy=new THREE.MeshStandardMaterial({color:0xaab2b8,metalness:.7,roughness:.3});
+ const lanes=[
+  {a:[80,-8],b:[1960,-8],count:6},
+  {a:[1960,1440],b:[80,1440],count:6},
+  {a:[2056,110],b:[2056,1325],count:5},
+  {a:[-8,1325],b:[-8,110],count:5}
+ ].map(item=>({...item,pa:world(...item.a),pb:world(...item.b)}));
+ function makeVehicle(lane,i){
+  const truck=i%4===0,g=new THREE.Group();g.name=truck?'Trailer':'Vehículo exterior';
+  const length=truck?5.7:3.4,width=1.48;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(length,truck?1.05:.7,width),paints[(i+lanes.indexOf(lane))%paints.length]);
+  body.position.y=truck?1.05:.62;body.castShadow=true;g.add(body);
+  if(truck){
+   const trailer=new THREE.Mesh(new THREE.BoxGeometry(3.8,1.62,1.58),paints[(i+2)%paints.length]);
+   trailer.position.set(1.25,2.08,0);trailer.castShadow=true;g.add(trailer);
+  }else{
+   const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.48,.72,width*.94),glass);
+   cabin.position.set(-.08,1.3,0);g.add(cabin);
+  }
+  for(const wx of (truck?[-2.15,-.65,2.5]:[-1.0,1.0]))for(const wz of [-.78,.78]){
+   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.17,12),rubber);wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.32,wz);g.add(wheel);
+   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.18,10),alloy);rim.rotation.x=Math.PI/2;rim.position.copy(wheel.position);g.add(rim);
+  }
+  g.userData.traffic={lane,t:(i*.171)%1,speed:truck?.019:.035+(i%3)*.009,dir:i%2?1:-1};
+  root.add(g);
+ }
+ lanes.forEach(lane=>{for(let i=0;i<lane.count;i++)makeVehicle(lane,i);});
+ function update(dt){
+  for(const g of root.children){
+   const v=g.userData.traffic;v.t=(v.t+v.speed*dt)%1;
+   const t=v.dir>0?v.t:1-v.t,pos=v.lane.pa.clone().lerp(v.lane.pb,t);
+   const tangent=v.lane.pb.clone().sub(v.lane.pa).normalize();
+   const normal=new THREE.Vector3(-tangent.z,0,tangent.x);
+   pos.addScaledVector(normal,v.dir>0?1.65:-1.65);
+   g.position.set(pos.x,.01,pos.z);
+   const direction=tangent.clone().multiplyScalar(v.dir);
+   g.rotation.y=Math.atan2(direction.x,direction.z);
+  }
+ }
+ return update;
+}
+const updateExteriorTraffic=installExteriorTraffic();
+
+function createStudentPlayer(){
+ const avatar=new THREE.Group();avatar.name='Estudiante SENATI · jugador';
+ const material=color=>new THREE.MeshStandardMaterial({color,roughness:.84});
+ const skin=material('#b77d55'),blue=material('#07539a'),dark=material('#1c2731'),shoe=material('#111820'),hair=material('#151312');
+ const mesh=(geo,mat,x,y,z,parent=avatar)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
+ mesh(new THREE.BoxGeometry(.5,.67,.28),blue,0,1.05,0);
+ mesh(new THREE.BoxGeometry(.42,.22,.25),dark,0,.62,0);
+ mesh(new THREE.SphereGeometry(.19,16,12),skin,0,1.56,0);
+ mesh(new THREE.SphereGeometry(.195,16,8,0,Math.PI*2,0,Math.PI/2),hair,0,1.66,0);
+ const limbs=[];
+ for(const side of [-1,1]){
+  const leg=new THREE.Group();leg.position.set(side*.13,.52,0);avatar.add(leg);
+  mesh(new THREE.BoxGeometry(.17,.46,.19),dark,0,-.22,0,leg);
+  mesh(new THREE.BoxGeometry(.19,.1,.29),shoe,0,-.46,-.05,leg);
+  const arm=new THREE.Group();arm.position.set(side*.32,1.32,0);avatar.add(arm);
+  mesh(new THREE.BoxGeometry(.16,.42,.18),blue,0,-.2,0,arm);
+  mesh(new THREE.SphereGeometry(.07,10,8),skin,0,-.43,0,arm);
+  limbs.push({leg,arm,side});
+ }
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(.34,20),new THREE.MeshBasicMaterial({color:0x17202a,transparent:true,opacity:.25,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;sh.position.y=.012;avatar.add(sh);
+ const cv=document.createElement('canvas');cv.width=256;cv.height=80;
+ const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText('SENATI',128,56);
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+ mesh(new THREE.PlaneGeometry(.27,.09),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}),0,1.17,.146);
+ avatar.userData.limbs=limbs;avatar.visible=false;scene.add(avatar);return avatar;
+}
+const studentPlayer=createStudentPlayer();
+const playerSpawn=world(120,580);studentPlayer.position.set(playerSpawn.x,.02,playerSpawn.z);
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.05);
   if(walking){
     const direction=new THREE.Vector3();
     camera.getWorldDirection(direction);direction.y=0;
-    if(direction.lengthSq()>0)direction.normalize();
+    if(direction.lengthSq())direction.normalize();
     const right=new THREE.Vector3().crossVectors(direction,camera.up).normalize();
-    const forwardInput=(keys.KeyW||keys.ArrowUp||mobileMove.forward?1:0)-(keys.KeyS||keys.ArrowDown||mobileMove.back?1:0);
-    const sideInput=(keys.KeyD||keys.ArrowRight||mobileMove.right?1:0)-(keys.KeyA||keys.ArrowLeft||mobileMove.left?1:0);
-    const movement=new THREE.Vector3().addScaledVector(direction,forwardInput).addScaledVector(right,sideInput);
-    if(movement.lengthSq()>0){
-      movement.normalize().multiplyScalar((innerWidth<900?7:10)*dt);
-      camera.position.add(movement);
-      orbit.target.add(movement);
+    const forward=(keys.KeyW||keys.ArrowUp||mobileMove.forward?1:0)-(keys.KeyS||keys.ArrowDown||mobileMove.back?1:0);
+    const side=(keys.KeyD||keys.ArrowRight||mobileMove.right?1:0)-(keys.KeyA||keys.ArrowLeft||mobileMove.left?1:0);
+    const movement=new THREE.Vector3().addScaledVector(direction,forward).addScaledVector(right,side);
+    if(movement.lengthSq()){
+      movement.normalize();const speed=(keys.ShiftLeft||keys.ShiftRight?5.8:3.5)*dt;
+      studentPlayer.position.addScaledVector(movement,speed);
+      camera.position.addScaledVector(movement,speed);orbit.target.addScaledVector(movement,speed);
+      studentPlayer.rotation.y=Math.atan2(movement.x,movement.z);
+      studentPlayer.userData.limbs.forEach(({leg,arm,side})=>{
+        const swing=Math.sin(performance.now()*.012)*.58;
+        leg.rotation.x=swing*side;arm.rotation.x=-swing*side*.7;
+      });
     }
   }
+  updateExteriorTraffic(dt);
   orbit.update(); renderer.render(scene,camera);
 }
 animate();

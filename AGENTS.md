@@ -92,3 +92,10 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - En Recorrer, desplazar `camera.position` y `orbit.target` en conjunto para evitar saltos en navegador.
 - No publicar en Vercel salvo solicitud expresa.
 
+
+## 11. Mundo virtual
+- Mantener los IDs originales; el acceso conceptual ACC-01 puede añadirse sin reordenar huellas existentes.
+- El avatar sólo aparece al activar Recorrer.
+- Vehículos y trailers permanecen en las avenidas exteriores, sin cruzar muros.
+- El acceso se integra a Three.js, sin importar autenticación ni backend PHP de repositorios de alumnos.
+- No publicar en Vercel salvo solicitud expresa.
