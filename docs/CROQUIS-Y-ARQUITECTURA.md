@@ -185,3 +185,13 @@ La referencia del usuario confirma que la línea amarilla es el límite de SENAT
 
 Las geometrías son una reconstrucción visual de la referencia del usuario y deben verificarse en la vista superior 3D. No equivalen a un levantamiento vial topográfico.
 
+## Superficie vial exterior continua
+
+La captura superior del usuario muestra que las cuatro franjas exteriores deben verse como calzada completa, no como barras estrechas.
+
+- Three.js crea una superficie asfaltada gris continua entre el límite de SENATI y los bordes del terreno.
+- El contorno interior de esa superficie se calcula a partir de los cuatro muros perimetrales `MUR-NORTE`, `MUR-ESTE`, `MUR-SUR` y `MUR-OESTE`; si se corrige el muro, el límite de la calzada se actualiza al recargar.
+- Las cuatro aceras se renderizan como polígonos independientes inmediatamente por fuera del muro.
+- Las cuatro avenidas mantienen sus ejes de circulación, bordes pintados y rótulos grandes.
+- El editor 2D muestra la calzada gris exterior y permite seleccionar aceras, muros y líneas viales. La geometría exterior se mantiene dentro del terreno base ampliado a `124 × 100` unidades.
+

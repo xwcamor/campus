@@ -442,10 +442,41 @@ function makeLabel(text) {
   const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false})); sprite.scale.set(width/95,0.62,1); return sprite;
 }
-function addRoad(x1,y1,x2,y2,width=2.4,material=matRoad) {
+function addRoad(x1,y1,x2,y2,width=2.4,material=matRoad,height=0.01) {
   const a=world(x1,y1), b=world(x2,y2), len=Math.hypot(b.x-a.x,b.z-a.z);
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,0.035,len),material);
-  mesh.position.set((a.x+b.x)/2,0.01,(a.z+b.z)/2); mesh.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); layerGroups.roads.add(mesh);
+  mesh.position.set((a.x+b.x)/2,height,(a.z+b.z)/2); mesh.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); layerGroups.roads.add(mesh);
+}
+function addInfrastructureArea(points,material,height=0.025,name=''){
+  if(!Array.isArray(points)||points.length<3)return null;
+  const shape=shapePolygon(points);
+  const geometry=new THREE.ShapeGeometry(shape);
+  geometry.rotateX(-Math.PI/2);
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.position.y=height;mesh.receiveShadow=true;mesh.name=name;
+  layerGroups.roads.add(mesh);
+  return mesh;
+}
+function addExteriorAsphaltRing(items=[]){
+  const north=items.find(f=>f.id==='MUR-NORTE'),east=items.find(f=>f.id==='MUR-ESTE');
+  const south=items.find(f=>f.id==='MUR-SUR'),west=items.find(f=>f.id==='MUR-OESTE');
+  if(!north?.points?.length||!east?.points?.length||!south?.points?.length||!west?.points?.length)return;
+  const halfW=124/(2*VIEW.scale),halfH=100/(2*VIEW.scale);
+  const outer=[[VIEW.cx-halfW,VIEW.cy-halfH],[VIEW.cx+halfW,VIEW.cy-halfH],[VIEW.cx+halfW,VIEW.cy+halfH],[VIEW.cx-halfW,VIEW.cy+halfH]];
+  const boundary=[north.points[0],north.points[north.points.length-1],east.points[east.points.length-1],south.points[south.points.length-1]];
+  const toXY=([x,y])=>{const p=world(x,y);return [p.x,-p.z];};
+  const shape=new THREE.Shape();
+  outer.map(toXY).forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));
+  shape.closePath();
+  const hole=new THREE.Path();
+  boundary.map(toXY).forEach(([x,y],i)=>i?hole.lineTo(x,y):hole.moveTo(x,y));
+  hole.closePath();
+  shape.holes.push(hole);
+  const geometry=new THREE.ShapeGeometry(shape);
+  geometry.rotateX(-Math.PI/2);
+  const surface=new THREE.Mesh(geometry,matPabloOlavide);
+  surface.position.y=-0.105;surface.receiveShadow=true;surface.name='Calzada exterior continua · SENATI';
+  layerGroups.roads.add(surface);
 }
 function addSidewalk(x1,y1,x2,y2,width=0.58) {
   const a=world(x1,y1), b=world(x2,y2), dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
@@ -550,37 +581,40 @@ function renderRoadFeature(feature){
   for(let i=0;i<pts.length-1;i++){
     const [x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
     if(len<.1)continue;
-    addRoad(x1,y1,x2,y2,width,roadMaterial);
+    if(!feature.surfaceOnly)addRoad(x1,y1,x2,y2,width,roadMaterial);
     if(feature.markings?.center==='dashed'){
       for(let at=0;at<len;at+=52){
         const finish=Math.min(len,at+24),t0=at/len,t1=finish/len;
-        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.11,matLaneLine);
+        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.11,matLaneLine,.055);
       }
     }
     if(feature.markings?.edges){
-      const nx=-dy/len,ny=dx/len,offset=Math.max(.04,width/2-.04);
-      for(const sign of [-1,1]){
-        const ox=nx*offset*sign,oy=ny*offset*sign;
-        addRoad(x1+ox,y1+oy,x2+ox,y2+oy,.10,matLaneLine);
+      const edgePaths=Array.isArray(feature.edgePaths)&&feature.edgePaths.length
+        ? feature.edgePaths
+        : (()=>{const nx=-dy/len,ny=dx/len,offset=Math.max(.04,width/2-.04);return [-1,1].map(sign=>[[x1+nx*offset*sign,y1+ny*offset*sign],[x2+nx*offset*sign,y2+ny*offset*sign]]);})();
+      for(const path of edgePaths){
+        for(let j=0;j<path.length-1;j++)addRoad(path[j][0],path[j][1],path[j+1][0],path[j+1][1],.10,matLaneLine,.055);
       }
     }
   }
   if(feature.label&&pts.length){
     const idx=Math.floor((pts.length-1)/2),a=pts[idx],b=pts[idx+1]||pts[idx];
     const p=world((a[0]+b[0])/2,(a[1]+b[1])/2),label=makeLabel(feature.name||feature.id);
-    label.position.set(p.x,Number(feature.labelHeight)||.95,p.z);
+    label.position.set(p.x,Number(feature.labelHeight)||1.5,p.z);
     label.scale.set(Number(feature.labelScale)||6,Number(feature.labelHeight)||1.5,1);
     if(feature.labelRotation==='vertical')label.rotation.z=Math.PI/2;
     layerGroups.roads.add(label);
   }
 }
 function renderInfrastructure(items=[]){
+  addExteriorAsphaltRing(items);
   for(const feature of items){
     const pts=feature.points||[];
     if(pts.length<2)continue;
     if(feature.type==='road')renderRoadFeature(feature);
     else if(feature.type==='sidewalk'){
-      for(let i=0;i<pts.length-1;i++)addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
+      if(feature.surfaceArea?.length>=3)addInfrastructureArea(feature.surfaceArea,matPaving,.035,feature.name||feature.id);
+      else for(let i=0;i<pts.length-1;i++)addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
     }else if(feature.type==='wall'||feature.type==='fence'){
       const isWall=feature.type==='wall',color=feature.color||'#07539a';
       const wallMaterial=color==='#07539a'?matSenatiBlue:matConcrete;

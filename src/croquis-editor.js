@@ -57,7 +57,10 @@ function readPoints(shape) {
   return [];
 }
 function elementPoints(element) {
-  if(Array.isArray(element.points))return element.points.map(p=>[Number(p[0]),Number(p[1])]).filter(p=>p.every(Number.isFinite));
+  const collect=value=>Array.isArray(value)?value.map(p=>[Number(p[0]),Number(p[1])]).filter(p=>p.every(Number.isFinite)):[];
+  if(Array.isArray(element.points)){
+    return [...collect(element.points),...collect(element.surfaceArea),...(element.edgePaths||[]).flatMap(collect)];
+  }
   return (element.shape || []).flatMap(readPoints);
 }
 function getBounds(element) {
@@ -92,7 +95,10 @@ function transformElement(base,transform) {
   if(!bounds)return clone(base);
   const result=clone(base);
   if(Array.isArray(base.points)){
-    result.points=base.points.map(point=>transformPoint(Number(point[0]),Number(point[1]),bounds,transform));
+    const mapPoints=points=>(points||[]).map(point=>transformPoint(Number(point[0]),Number(point[1]),bounds,transform));
+    result.points=mapPoints(base.points);
+    if(Array.isArray(base.surfaceArea))result.surfaceArea=mapPoints(base.surfaceArea);
+    if(Array.isArray(base.edgePaths))result.edgePaths=base.edgePaths.map(mapPoints);
     const scale=Math.sqrt(Math.abs(transform.sx*transform.sy));
     if(Number.isFinite(result.width))result.width=Math.max(.05,result.width*scale);
     if(Number.isFinite(result.thickness))result.thickness=Math.max(.05,result.thickness*scale);
@@ -244,26 +250,28 @@ export function createCroquisEditor({root,initialData}) {
     const group=svgNode('g',{class:'editor-infrastructure','data-id':feature.id,'data-kind':'infrastructure'});
     const points=(feature.points||[]).map(p=>p.join(',')).join(' ');
     const type=feature.type||'road';
-    const colors={road:feature.color||'#555d63',sidewalk:feature.color||'#b8b7ae',wall:feature.color||'#07539a',fence:feature.color||'#252c31'};
-    // SVG canvas uses croquis units; Three.js uses 0.12 world units per croquis unit.
-    const width=type==='road'?Math.max(1,(Number(feature.width)||2.4)/.12):type==='sidewalk'?Math.max(1,(Number(feature.width)||.58)/.12):type==='wall'?Math.max(2,(Number(feature.thickness)||.34)/.12):Math.max(1,(Number(feature.thickness)||.12)/.12);
-    const path=svgNode('polyline',{points,fill:'none',stroke:colors[type]||'#777','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
-    if(type==='fence')path.setAttribute('stroke-dasharray','3 2');
-    group.appendChild(path);
-    if(type==='road'&&feature.markings?.center==='dashed'){
-      group.appendChild(svgNode('polyline',{points,fill:'none',stroke:'#f4f1e8','stroke-width':Math.max(.8,width*.035),'stroke-dasharray':'18 20','stroke-linecap':'butt'}));
+    const colors={road:feature.color||'#686f75',sidewalk:feature.color||'#b8b7ae',wall:feature.color||'#07539a',fence:feature.color||'#252c31'};
+    if(feature.surfaceArea?.length>=3){
+      const polygon=svgNode('polygon',{points:feature.surfaceArea.map(p=>p.join(',')).join(' '),fill:colors[type],stroke:colors[type],'stroke-width':.8});
+      group.appendChild(polygon);
+    }else if(type==='wall'||type==='fence'||(type==='road'&&!feature.surfaceOnly)){
+      const width=type==='road'?Math.max(1,(Number(feature.width)||2.4)/.12):type==='wall'?Math.max(2,(Number(feature.thickness)||.34)/.12):Math.max(1,(Number(feature.thickness)||.12)/.12);
+      const path=svgNode('polyline',{points,fill:'none',stroke:colors[type]||'#777','stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
+      if(type==='fence')path.setAttribute('stroke-dasharray','3 2');
+      group.appendChild(path);
     }
-    if(type==='road'&&feature.markings?.edges&&feature.points?.length>=2){
-      const [[x1,y1],[x2,y2]]=feature.points,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
-      const offset=(Number(feature.width)||2.4)/(.12*2)-1.5,nx=-dy/len,ny=dx/len;
-      for(const sign of [-1,1]){
-        const edgePoints=feature.points.map(([x,y])=>[x+nx*offset*sign,y+ny*offset*sign].join(',')).join(' ');
-        group.appendChild(svgNode('polyline',{points:edgePoints,fill:'none',stroke:'#f4f1e8','stroke-width':.8}));
+    if(type==='road'&&feature.markings?.center==='dashed'){
+      group.appendChild(svgNode('polyline',{points,fill:'none',stroke:'#f4f1e8','stroke-width':1.2,'stroke-dasharray':'18 20','stroke-linecap':'butt'}));
+    }
+    if(type==='road'&&feature.markings?.edges){
+      const paths=Array.isArray(feature.edgePaths)&&feature.edgePaths.length?feature.edgePaths:[];
+      for(const edge of paths){
+        group.appendChild(svgNode('polyline',{points:edge.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#f4f1e8','stroke-width':1.15}));
       }
     }
     if(feature.label&&feature.name&&feature.points?.length){
       const p=feature.points[Math.floor((feature.points.length-1)/2)];
-      const label=svgNode('text',{x:p[0],y:p[1]-5,'font-size':10,'font-weight':700,'text-anchor':'middle',fill:'#fff','paint-order':'stroke','stroke':'#142536','stroke-width':2});
+      const label=svgNode('text',{x:p[0],y:p[1]-5,'font-size':18,'font-weight':800,'text-anchor':'middle',fill:'#fff','paint-order':'stroke','stroke':'#25313b','stroke-width':2.5});
       label.textContent=feature.name;group.appendChild(label);
     }
     if(feature.id===selectedId&&selectedKind==='infrastructure')group.classList.add('selected');
@@ -302,6 +310,17 @@ export function createCroquisEditor({root,initialData}) {
     const image=svg.querySelector('image');
     svg.replaceChildren();
     if(image)svg.appendChild(image);
+    const walls=working.infrastructure||[];
+    const north=walls.find(f=>f.id==='MUR-NORTE'),east=walls.find(f=>f.id==='MUR-ESTE');
+    const south=walls.find(f=>f.id==='MUR-SUR'),west=walls.find(f=>f.id==='MUR-OESTE');
+    if(north?.points?.length&&east?.points?.length&&south?.points?.length&&west?.points?.length){
+      const outer=[[-99.1667,-94.1667],[934.1667,-94.1667],[934.1667,739.1667],[-99.1667,739.1667]];
+      const boundary=[north.points[0],north.points[north.points.length-1],east.points[east.points.length-1],south.points[south.points.length-1]];
+      const pathData=ring=>ring.map((p,i)=>(i?'L':'M')+' '+p[0]+' '+p[1]).join(' ')+' Z';
+      const paved=svgNode('path',{d:pathData(outer)+' '+pathData(boundary),'fill':'#686f75','fill-rule':'evenodd',stroke:'none'});
+      paved.setAttribute('class','editor-exterior-asphalt');
+      svg.appendChild(paved);
+    }
     const objectLayer=svgNode('g',{class:'editor-object-layer'});
     for(const feature of working.infrastructure||[])addInfrastructureGroup(feature,objectLayer);
     svg.appendChild(objectLayer);

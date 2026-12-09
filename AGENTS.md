@@ -75,3 +75,10 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - No representar las avenidas como líneas estrechas: usar una superficie de calzada de anchura suficiente, demarcación central y bordes, y rótulo grande.
 - Mantener las cuatro calles exteriores independientes de los muros y de las circulaciones internas en `public/data/campus.json`.
 
+## 9. Renderizado de pavimento exterior
+
+- Las cuatro calles exteriores se representan como una superficie gris continua fuera del polígono de muros SENATI, no como cuatro líneas estrechas.
+- El pavimento exterior se calcula desde el contorno de los cuatro muros. Las aceras son polígonos independientes por dentro de la calzada y pegados al muro.
+- Las demarcaciones viales y los rótulos son objetos superpuestos a la superficie pavimentada.
+- No modificar la imagen satelital ni la posición de edificios al ajustar las vías.
+

@@ -1445,12 +1445,12 @@
       "name": "AV. PABLO DE OLAVIDE",
       "points": [
         [
-          25.5,
+          28,
           -35
         ],
         [
-          805.5,
-          -8
+          808,
+          -21.5
         ]
       ],
       "width": 14.2,
@@ -1463,7 +1463,30 @@
       "labelScale": 23,
       "labelRotation": "horizontal",
       "color": "#686f75",
-      "labelHeight": 1.7
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            28,
+            24.25
+          ],
+          [
+            808,
+            51.25
+          ]
+        ],
+        [
+          [
+            28,
+            -94.1667
+          ],
+          [
+            808,
+            -94.1667
+          ]
+        ]
+      ],
+      "surfaceOnly": true
     },
     {
       "id": "VIA-AV-INDUSTRIAL",
@@ -1472,11 +1495,11 @@
       "name": "AV. INDUSTRIAL",
       "points": [
         [
-          875.5,
+          875.46,
           60
         ],
         [
-          873.5,
+          874.46,
           642
         ]
       ],
@@ -1490,7 +1513,30 @@
       "labelScale": 22,
       "labelRotation": "vertical",
       "color": "#686f75",
-      "labelHeight": 1.7
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            816.75,
+            60
+          ],
+          [
+            814.75,
+            642
+          ]
+        ],
+        [
+          [
+            934.1667,
+            60
+          ],
+          [
+            934.1667,
+            642
+          ]
+        ]
+      ],
+      "surfaceOnly": true
     },
     {
       "id": "VIA-CA-ISIDRO",
@@ -1500,11 +1546,11 @@
       "points": [
         [
           806,
-          695
+          694.96
         ],
         [
           13,
-          673
+          683.96
         ]
       ],
       "width": 10.6,
@@ -1517,7 +1563,30 @@
       "labelScale": 23,
       "labelRotation": "horizontal",
       "color": "#686f75",
-      "labelHeight": 1.7
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            806,
+            650.75
+          ],
+          [
+            13,
+            628.75
+          ]
+        ],
+        [
+          [
+            806,
+            739.1667
+          ],
+          [
+            13,
+            739.1667
+          ]
+        ]
+      ],
+      "surfaceOnly": true
     },
     {
       "id": "VIA-AV-ALFREDO",
@@ -1526,11 +1595,11 @@
       "name": "AV. ALFREDO MENDIOLA",
       "points": [
         [
-          -47.5,
+          -47.46,
           620
         ],
         [
-          -32.5,
+          -39.96,
           33
         ]
       ],
@@ -1544,7 +1613,30 @@
       "labelScale": 22,
       "labelRotation": "vertical",
       "color": "#686f75",
-      "labelHeight": 1.7
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            4.25,
+            620
+          ],
+          [
+            19.25,
+            33
+          ]
+        ],
+        [
+          [
+            -99.1667,
+            620
+          ],
+          [
+            -99.1667,
+            33
+          ]
+        ]
+      ],
+      "surfaceOnly": true
     },
     {
       "id": "ACE-AV-PABLO",
@@ -1563,7 +1655,25 @@
       ],
       "width": 0.9,
       "surface": "concrete",
-      "color": "#b8b7ae"
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          28,
+          33
+        ],
+        [
+          808,
+          60
+        ],
+        [
+          808,
+          51.25
+        ],
+        [
+          28,
+          24.25
+        ]
+      ]
     },
     {
       "id": "ACE-AV-INDUSTRIAL",
@@ -1582,7 +1692,25 @@
       ],
       "width": 0.9,
       "surface": "concrete",
-      "color": "#b8b7ae"
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          808,
+          60
+        ],
+        [
+          806,
+          642
+        ],
+        [
+          814.75,
+          642
+        ],
+        [
+          816.75,
+          60
+        ]
+      ]
     },
     {
       "id": "ACE-CA-ISIDRO",
@@ -1601,7 +1729,25 @@
       ],
       "width": 0.9,
       "surface": "concrete",
-      "color": "#b8b7ae"
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          806,
+          642
+        ],
+        [
+          13,
+          620
+        ],
+        [
+          13,
+          628.75
+        ],
+        [
+          806,
+          650.75
+        ]
+      ]
     },
     {
       "id": "ACE-AV-ALFREDO",
@@ -1620,7 +1766,25 @@
       ],
       "width": 0.9,
       "surface": "concrete",
-      "color": "#b8b7ae"
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          13,
+          620
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          19.25,
+          33
+        ],
+        [
+          4.25,
+          620
+        ]
+      ]
     },
     {
       "id": "MUR-NORTE",
