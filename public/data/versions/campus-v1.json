@@ -1,0 +1,1946 @@
+{
+  "sourceVersion": "Croquis v1.7",
+  "coordinateReference": {
+    "viewBox": "835 645",
+    "metricScale": null,
+    "georeferenced": false
+  },
+  "elements": [
+    {
+      "id": "TOR-01",
+      "category": "tor",
+      "name": "Torre C · esquina noreste",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          761,
+          119,
+          50,
+          26
+        ]
+      ],
+      "svgBounds": {
+        "x": 761,
+        "y": 119,
+        "width": 50,
+        "height": 26,
+        "centerX": 786,
+        "centerY": 132
+      }
+    },
+    {
+      "id": "TOR-02",
+      "category": "tor",
+      "name": "Torre B · centro",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          763,
+          152,
+          48,
+          34
+        ]
+      ],
+      "svgBounds": {
+        "x": 763,
+        "y": 152,
+        "width": 48,
+        "height": 34,
+        "centerX": 787,
+        "centerY": 169
+      }
+    },
+    {
+      "id": "TOR-03",
+      "category": "tor",
+      "name": "Torre A · junto al patio este",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          763,
+          191,
+          48,
+          30
+        ]
+      ],
+      "svgBounds": {
+        "x": 763,
+        "y": 191,
+        "width": 48,
+        "height": 30,
+        "centerX": 787,
+        "centerY": 206
+      }
+    },
+    {
+      "id": "PAT-02",
+      "category": "pat",
+      "name": "Patio este · salida a Av. Industrial",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "p",
+          "738,225 805,225 805,269 742,269",
+          "patio"
+        ]
+      ],
+      "svgBounds": {
+        "x": 738,
+        "y": 225,
+        "width": 67,
+        "height": 44,
+        "centerX": 771.5,
+        "centerY": 247
+      }
+    },
+    {
+      "id": "PIR-01",
+      "category": "pir",
+      "name": "Pirámide",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          150,
+          500,
+          78,
+          46
+        ],
+        [
+          "r",
+          160,
+          512,
+          50,
+          18,
+          "pat"
+        ],
+        [
+          "r",
+          150,
+          546,
+          78,
+          10,
+          "glass"
+        ],
+        [
+          "gl",
+          150,
+          546,
+          78,
+          10
+        ]
+      ],
+      "svgBounds": {
+        "x": 150,
+        "y": 500,
+        "width": 78,
+        "height": 56,
+        "centerX": 189,
+        "centerY": 528
+      }
+    },
+    {
+      "id": "AUL-01",
+      "category": "aul",
+      "name": "Aulas prefabricadas",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          424,
+          256,
+          5,
+          130,
+          "spine"
+        ],
+        [
+          "r",
+          402,
+          258,
+          20,
+          22
+        ],
+        [
+          "r",
+          431,
+          258,
+          17,
+          22
+        ],
+        [
+          "r",
+          402,
+          283,
+          20,
+          22
+        ],
+        [
+          "r",
+          431,
+          283,
+          17,
+          22
+        ],
+        [
+          "r",
+          402,
+          308,
+          20,
+          22
+        ],
+        [
+          "r",
+          431,
+          308,
+          17,
+          22
+        ],
+        [
+          "r",
+          402,
+          333,
+          20,
+          22
+        ],
+        [
+          "r",
+          431,
+          333,
+          17,
+          22
+        ],
+        [
+          "r",
+          402,
+          358,
+          20,
+          22
+        ],
+        [
+          "r",
+          431,
+          358,
+          17,
+          22
+        ]
+      ],
+      "svgBounds": {
+        "x": 402,
+        "y": 256,
+        "width": 46,
+        "height": 130,
+        "centerX": 425,
+        "centerY": 321
+      }
+    },
+    {
+      "id": "DEP-01",
+      "category": "dep",
+      "name": "Cancha de fútbol",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          276,
+          312,
+          120,
+          160
+        ],
+        [
+          "grs",
+          276,
+          312,
+          120,
+          160
+        ]
+      ],
+      "svgBounds": {
+        "x": 276,
+        "y": 312,
+        "width": 120,
+        "height": 160,
+        "centerX": 336,
+        "centerY": 392
+      }
+    },
+    {
+      "id": "DEP-02",
+      "category": "dep",
+      "name": "Pista de loza",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          276,
+          252,
+          120,
+          60,
+          "pat"
+        ],
+        [
+          "r",
+          284,
+          262,
+          14,
+          28,
+          "court"
+        ]
+      ],
+      "svgBounds": {
+        "x": 276,
+        "y": 252,
+        "width": 120,
+        "height": 60,
+        "centerX": 336,
+        "centerY": 282
+      }
+    },
+    {
+      "id": "PAB-01",
+      "category": "pab",
+      "name": "Pabellón N1",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          232,
+          70,
+          104,
+          72
+        ],
+        [
+          "saw",
+          235,
+          73,
+          98,
+          31
+        ],
+        [
+          "r",
+          244,
+          111,
+          80,
+          13,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 232,
+        "y": 70,
+        "width": 104,
+        "height": 72,
+        "centerX": 284,
+        "centerY": 106
+      }
+    },
+    {
+      "id": "PAB-05",
+      "category": "pab",
+      "name": "Pabellón N5",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          232,
+          162,
+          104,
+          70
+        ],
+        [
+          "r",
+          246,
+          169,
+          76,
+          16,
+          "pat"
+        ],
+        [
+          "saw",
+          235,
+          198,
+          98,
+          31
+        ]
+      ],
+      "svgBounds": {
+        "x": 232,
+        "y": 162,
+        "width": 104,
+        "height": 70,
+        "centerX": 284,
+        "centerY": 197
+      }
+    },
+    {
+      "id": "PAB-02",
+      "category": "pab",
+      "name": "Pabellón N2",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          355,
+          70,
+          106,
+          72
+        ],
+        [
+          "saw",
+          358,
+          73,
+          100,
+          31
+        ],
+        [
+          "r",
+          367,
+          111,
+          82,
+          13,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 355,
+        "y": 70,
+        "width": 106,
+        "height": 72,
+        "centerX": 408,
+        "centerY": 106
+      }
+    },
+    {
+      "id": "PAB-06",
+      "category": "pab",
+      "name": "Pabellón N6",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          355,
+          162,
+          106,
+          70
+        ],
+        [
+          "r",
+          369,
+          169,
+          78,
+          16,
+          "pat"
+        ],
+        [
+          "saw",
+          358,
+          198,
+          100,
+          31
+        ]
+      ],
+      "svgBounds": {
+        "x": 355,
+        "y": 162,
+        "width": 106,
+        "height": 70,
+        "centerX": 408,
+        "centerY": 197
+      }
+    },
+    {
+      "id": "PAB-03",
+      "category": "pab",
+      "name": "Pabellón N3",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          478,
+          70,
+          105,
+          72
+        ],
+        [
+          "saw",
+          481,
+          73,
+          99,
+          31
+        ],
+        [
+          "r",
+          490,
+          111,
+          81,
+          13,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 478,
+        "y": 70,
+        "width": 105,
+        "height": 72,
+        "centerX": 530.5,
+        "centerY": 106
+      }
+    },
+    {
+      "id": "PAB-07",
+      "category": "pab",
+      "name": "Pabellón N7",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          478,
+          162,
+          105,
+          70
+        ],
+        [
+          "r",
+          492,
+          169,
+          77,
+          16,
+          "pat"
+        ],
+        [
+          "saw",
+          481,
+          198,
+          99,
+          31
+        ]
+      ],
+      "svgBounds": {
+        "x": 478,
+        "y": 162,
+        "width": 105,
+        "height": 70,
+        "centerX": 530.5,
+        "centerY": 197
+      }
+    },
+    {
+      "id": "PAB-04",
+      "category": "pab",
+      "name": "Pabellón N4",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          602,
+          70,
+          110,
+          72
+        ],
+        [
+          "saw",
+          605,
+          73,
+          104,
+          31
+        ],
+        [
+          "r",
+          614,
+          111,
+          86,
+          13,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 602,
+        "y": 70,
+        "width": 110,
+        "height": 72,
+        "centerX": 657,
+        "centerY": 106
+      }
+    },
+    {
+      "id": "PAB-08",
+      "category": "pab",
+      "name": "Pabellón N8",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          602,
+          162,
+          110,
+          70
+        ],
+        [
+          "r",
+          616,
+          169,
+          82,
+          16,
+          "pat"
+        ],
+        [
+          "saw",
+          605,
+          198,
+          104,
+          31
+        ]
+      ],
+      "svgBounds": {
+        "x": 602,
+        "y": 162,
+        "width": 110,
+        "height": 70,
+        "centerX": 657,
+        "centerY": 197
+      }
+    },
+    {
+      "id": "PAB-09",
+      "category": "pab",
+      "name": "Pabellón centro-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          574,
+          254,
+          138,
+          50
+        ],
+        [
+          "saw",
+          576,
+          256,
+          134,
+          46
+        ]
+      ],
+      "svgBounds": {
+        "x": 574,
+        "y": 254,
+        "width": 138,
+        "height": 50,
+        "centerX": 643,
+        "centerY": 279
+      }
+    },
+    {
+      "id": "INF-01",
+      "category": "edi",
+      "name": "Información General",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          62,
+          68,
+          60,
+          156,
+          "lt"
+        ],
+        [
+          "r",
+          68,
+          72,
+          54,
+          16
+        ],
+        [
+          "r",
+          68,
+          98,
+          54,
+          16
+        ],
+        [
+          "r",
+          68,
+          124,
+          54,
+          16
+        ],
+        [
+          "r",
+          68,
+          150,
+          54,
+          16
+        ],
+        [
+          "r",
+          68,
+          176,
+          54,
+          16
+        ],
+        [
+          "r",
+          68,
+          202,
+          54,
+          16
+        ]
+      ],
+      "svgBounds": {
+        "x": 62,
+        "y": 68,
+        "width": 60,
+        "height": 156,
+        "centerX": 92,
+        "centerY": 146
+      }
+    },
+    {
+      "id": "AUD-01",
+      "category": "edi",
+      "name": "Auditorio",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          146,
+          254,
+          50,
+          80
+        ]
+      ],
+      "svgBounds": {
+        "x": 146,
+        "y": 254,
+        "width": 50,
+        "height": 80,
+        "centerX": 171,
+        "centerY": 294
+      }
+    },
+    {
+      "id": "EST-02",
+      "category": "est",
+      "name": "Cubiertas de estacionamiento · 3 módulos",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "p",
+          "112.7,256.4 122.0,259.0 120.0,283.2 108.5,280.0",
+          "carport"
+        ],
+        [
+          "p",
+          "106.5,284.6 122.0,287.3 120.0,307.2 103.0,304.2",
+          "carport"
+        ],
+        [
+          "p",
+          "100.7,308.8 119.9,312.4 116.3,331.0 97.1,327.5",
+          "carport"
+        ]
+      ],
+      "svgBounds": {
+        "x": 97.1,
+        "y": 256.4,
+        "width": 24.9,
+        "height": 74.6,
+        "centerX": 109.55,
+        "centerY": 293.7
+      }
+    },
+    {
+      "id": "NO-02",
+      "category": "edi",
+      "name": "Bloque cercano al jardín norte-oeste",
+      "status": "Por verificar",
+      "shape": [],
+      "svgBounds": null
+    },
+    {
+      "id": "NO-01",
+      "category": "edi",
+      "name": "Bloques noroeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          147,
+          70,
+          76,
+          38
+        ],
+        [
+          "r",
+          150,
+          114,
+          52,
+          22
+        ]
+      ],
+      "svgBounds": {
+        "x": 147,
+        "y": 70,
+        "width": 76,
+        "height": 66,
+        "centerX": 185,
+        "centerY": 103
+      }
+    },
+    {
+      "id": "PAT-01",
+      "category": "pat",
+      "name": "Patio oeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          48,
+          248,
+          48,
+          84,
+          "lt"
+        ]
+      ],
+      "svgBounds": {
+        "x": 48,
+        "y": 248,
+        "width": 48,
+        "height": 84,
+        "centerX": 72,
+        "centerY": 290
+      }
+    },
+    {
+      "id": "ING-01",
+      "category": "cir",
+      "name": "Ingreso principal · portón peatonal",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "c",
+          48,
+          244,
+          4.4,
+          "entry"
+        ]
+      ],
+      "svgBounds": {
+        "x": 43.6,
+        "y": 239.6,
+        "width": 8.8,
+        "height": 8.8,
+        "centerX": 48,
+        "centerY": 244
+      }
+    },
+    {
+      "id": "BBVA-01",
+      "category": "edi",
+      "name": "BBVA",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          82,
+          372,
+          56,
+          56
+        ]
+      ],
+      "svgBounds": {
+        "x": 82,
+        "y": 372,
+        "width": 56,
+        "height": 56,
+        "centerX": 110,
+        "centerY": 400
+      }
+    },
+    {
+      "id": "LAR-01",
+      "category": "edi",
+      "name": "Nave de servicios",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          100,
+          437,
+          100,
+          24
+        ]
+      ],
+      "svgBounds": {
+        "x": 100,
+        "y": 437,
+        "width": 100,
+        "height": 24,
+        "centerX": 150,
+        "centerY": 449
+      }
+    },
+    {
+      "id": "IND-01",
+      "category": "edi",
+      "name": "Industria Alimentaria",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          202,
+          352,
+          56,
+          110
+        ]
+      ],
+      "svgBounds": {
+        "x": 202,
+        "y": 352,
+        "width": 56,
+        "height": 110,
+        "centerX": 230,
+        "centerY": 407
+      }
+    },
+    {
+      "id": "COM-02",
+      "category": "com",
+      "name": "Comedor central · Industria Alimentaria",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          203,
+          354,
+          54,
+          24,
+          "canteen"
+        ]
+      ],
+      "svgBounds": {
+        "x": 203,
+        "y": 354,
+        "width": 54,
+        "height": 24,
+        "centerX": 230,
+        "centerY": 366
+      }
+    },
+    {
+      "id": "COM-01",
+      "category": "com",
+      "name": "Stands de comida · 3 puestos",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          259,
+          355,
+          15,
+          28,
+          "stall"
+        ],
+        [
+          "r",
+          259,
+          394,
+          15,
+          28,
+          "stall"
+        ],
+        [
+          "r",
+          259,
+          433,
+          15,
+          28,
+          "stall"
+        ]
+      ],
+      "svgBounds": {
+        "x": 259,
+        "y": 355,
+        "width": 15,
+        "height": 106,
+        "centerX": 266.5,
+        "centerY": 408
+      }
+    },
+    {
+      "id": "TUT-01",
+      "category": "edi",
+      "name": "Tutoría",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          396,
+          388,
+          49,
+          52
+        ]
+      ],
+      "svgBounds": {
+        "x": 396,
+        "y": 388,
+        "width": 49,
+        "height": 52,
+        "centerX": 420.5,
+        "centerY": 414
+      }
+    },
+    {
+      "id": "CE-01",
+      "category": "edi",
+      "name": "Diseño Gráfico · Bloque A",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          478,
+          256,
+          75,
+          56
+        ]
+      ],
+      "svgBounds": {
+        "x": 478,
+        "y": 256,
+        "width": 75,
+        "height": 56,
+        "centerX": 515.5,
+        "centerY": 284
+      }
+    },
+    {
+      "id": "CE-02",
+      "category": "edi",
+      "name": "Diseño Gráfico · Bloque B",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          475,
+          318,
+          73,
+          65
+        ]
+      ],
+      "svgBounds": {
+        "x": 475,
+        "y": 318,
+        "width": 73,
+        "height": 65,
+        "centerX": 511.5,
+        "centerY": 350.5
+      }
+    },
+    {
+      "id": "CE-03",
+      "category": "edi",
+      "name": "Bloque centro-este C",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          472,
+          405,
+          56,
+          68
+        ]
+      ],
+      "svgBounds": {
+        "x": 472,
+        "y": 405,
+        "width": 56,
+        "height": 68,
+        "centerX": 500,
+        "centerY": 439
+      }
+    },
+    {
+      "id": "SOL-02",
+      "category": "edi",
+      "name": "Nave con techo solar",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          574,
+          405,
+          102,
+          67
+        ],
+        [
+          "sol",
+          574,
+          405,
+          102,
+          67
+        ]
+      ],
+      "svgBounds": {
+        "x": 574,
+        "y": 405,
+        "width": 102,
+        "height": 67,
+        "centerX": 625,
+        "centerY": 438.5
+      }
+    },
+    {
+      "id": "NAV-01",
+      "category": "edi",
+      "name": "Naves largas del oriente",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          733,
+          278,
+          36,
+          194
+        ],
+        [
+          "r",
+          772,
+          278,
+          26,
+          194
+        ]
+      ],
+      "svgBounds": {
+        "x": 733,
+        "y": 278,
+        "width": 65,
+        "height": 194,
+        "centerX": 765.5,
+        "centerY": 375
+      }
+    },
+    {
+      "id": "SUR-01",
+      "category": "edi",
+      "name": "Talleres del sur",
+      "status": "Por verificar",
+      "shape": [
+        [
+          "r",
+          250,
+          498,
+          52,
+          44
+        ],
+        [
+          "r",
+          320,
+          502,
+          50,
+          32
+        ],
+        [
+          "r",
+          372,
+          506,
+          28,
+          38
+        ],
+        [
+          "r",
+          310,
+          538,
+          52,
+          74
+        ],
+        [
+          "r",
+          260,
+          578,
+          42,
+          34
+        ],
+        [
+          "r",
+          402,
+          495,
+          64,
+          78
+        ],
+        [
+          "r",
+          402,
+          575,
+          64,
+          40
+        ],
+        [
+          "r",
+          120,
+          580,
+          80,
+          32
+        ]
+      ],
+      "svgBounds": {
+        "x": 120,
+        "y": 495,
+        "width": 346,
+        "height": 120,
+        "centerX": 293,
+        "centerY": 555
+      }
+    },
+    {
+      "id": "AUT-01",
+      "category": "edi",
+      "name": "Escuela Automotriz",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          468,
+          500,
+          114,
+          118
+        ],
+        [
+          "r",
+          584,
+          520,
+          34,
+          80,
+          "lt"
+        ],
+        [
+          "r",
+          620,
+          500,
+          172,
+          122
+        ],
+        [
+          "r",
+          545,
+          508,
+          38,
+          50,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 468,
+        "y": 500,
+        "width": 324,
+        "height": 122,
+        "centerX": 630,
+        "centerY": 561
+      }
+    },
+    {
+      "id": "VER-01",
+      "category": "ver",
+      "name": "Jardín norte con sendero",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "p",
+          "140,180 190,188 198,218 140,226"
+        ]
+      ],
+      "svgBounds": {
+        "x": 140,
+        "y": 180,
+        "width": 58,
+        "height": 46,
+        "centerX": 169,
+        "centerY": 203
+      }
+    },
+    {
+      "id": "VER-02",
+      "category": "ver",
+      "name": "Parque ajardinado junto al auditorio",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "p",
+          "216,253 272,253 272,334 216,334",
+          "park"
+        ],
+        [
+          "trail",
+          "M 222 258 C 224 270 233 282 245 284 C 257 286 269 277 268 265 C 268 260 264 256 260 254"
+        ],
+        [
+          "tree",
+          222,
+          298,
+          2.4
+        ],
+        [
+          "tree",
+          246,
+          311,
+          2.9
+        ],
+        [
+          "tree",
+          231,
+          327,
+          2.2
+        ]
+      ],
+      "svgBounds": {
+        "x": 216,
+        "y": 253,
+        "width": 56,
+        "height": 81,
+        "centerX": 244,
+        "centerY": 293.5
+      }
+    },
+    {
+      "id": "VER-03",
+      "category": "ver",
+      "name": "Plaza con estatua",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          150,
+          337,
+          50,
+          98,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 150,
+        "y": 337,
+        "width": 50,
+        "height": 98,
+        "centerX": 175,
+        "centerY": 386
+      }
+    },
+    {
+      "id": "MON-01",
+      "category": "ver",
+      "name": "Estatua de la plaza",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "c",
+          175,
+          388,
+          3.2,
+          "monument-head"
+        ],
+        [
+          "r",
+          172.5,
+          391,
+          5,
+          8,
+          "monument-body"
+        ],
+        [
+          "r",
+          170,
+          399,
+          10,
+          3,
+          "monument-base"
+        ]
+      ],
+      "svgBounds": {
+        "x": 170,
+        "y": 384.8,
+        "width": 10,
+        "height": 17.2,
+        "centerX": 175,
+        "centerY": 393.4
+      }
+    },
+    {
+      "id": "VER-04",
+      "category": "ver",
+      "name": "Patio verde centro-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          574,
+          306,
+          138,
+          21
+        ]
+      ],
+      "svgBounds": {
+        "x": 574,
+        "y": 306,
+        "width": 138,
+        "height": 21,
+        "centerX": 643,
+        "centerY": 316.5
+      }
+    },
+    {
+      "id": "VER-05",
+      "category": "ver",
+      "name": "Patio de equipos",
+      "status": "Por verificar",
+      "shape": [
+        [
+          "r",
+          574,
+          347,
+          121,
+          39,
+          "pat"
+        ]
+      ],
+      "svgBounds": {
+        "x": 574,
+        "y": 347,
+        "width": 121,
+        "height": 39,
+        "centerX": 634.5,
+        "centerY": 366.5
+      }
+    },
+    {
+      "id": "VER-06",
+      "category": "ver",
+      "name": "Franja verde",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          530,
+          405,
+          22,
+          70
+        ]
+      ],
+      "svgBounds": {
+        "x": 530,
+        "y": 405,
+        "width": 22,
+        "height": 70,
+        "centerX": 541,
+        "centerY": 440
+      }
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "VIA-AV-PABLO",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. PABLO DE OLAVIDE",
+      "points": [
+        [
+          28,
+          -35
+        ],
+        [
+          808,
+          -21.5
+        ]
+      ],
+      "width": 14.2,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 23,
+      "labelRotation": "horizontal",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            28,
+            24.25
+          ],
+          [
+            808,
+            51.25
+          ]
+        ],
+        [
+          [
+            28,
+            -94.1667
+          ],
+          [
+            808,
+            -94.1667
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "VIA-AV-INDUSTRIAL",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. INDUSTRIAL",
+      "points": [
+        [
+          875.46,
+          60
+        ],
+        [
+          874.46,
+          642
+        ]
+      ],
+      "width": 14.1,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 22,
+      "labelRotation": "vertical",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            816.75,
+            60
+          ],
+          [
+            814.75,
+            642
+          ]
+        ],
+        [
+          [
+            934.1667,
+            60
+          ],
+          [
+            934.1667,
+            642
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "VIA-CA-ISIDRO",
+      "type": "road",
+      "category": "avenue",
+      "name": "CALLE ISIDRO BONIFAZ",
+      "points": [
+        [
+          806,
+          694.96
+        ],
+        [
+          13,
+          683.96
+        ]
+      ],
+      "width": 10.6,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 23,
+      "labelRotation": "horizontal",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            806,
+            650.75
+          ],
+          [
+            13,
+            628.75
+          ]
+        ],
+        [
+          [
+            806,
+            739.1667
+          ],
+          [
+            13,
+            739.1667
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "VIA-AV-ALFREDO",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. ALFREDO MENDIOLA",
+      "points": [
+        [
+          -47.46,
+          620
+        ],
+        [
+          -39.96,
+          33
+        ]
+      ],
+      "width": 12.4,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 22,
+      "labelRotation": "vertical",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            4.25,
+            620
+          ],
+          [
+            19.25,
+            33
+          ]
+        ],
+        [
+          [
+            -99.1667,
+            620
+          ],
+          [
+            -99.1667,
+            33
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "ACE-AV-PABLO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Pablo de Olavide",
+      "points": [
+        [
+          28,
+          28
+        ],
+        [
+          808,
+          55
+        ]
+      ],
+      "width": 0.9,
+      "surface": "concrete",
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          28,
+          33
+        ],
+        [
+          808,
+          60
+        ],
+        [
+          808,
+          51.25
+        ],
+        [
+          28,
+          24.25
+        ]
+      ]
+    },
+    {
+      "id": "ACE-AV-INDUSTRIAL",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Industrial",
+      "points": [
+        [
+          813,
+          60
+        ],
+        [
+          811,
+          642
+        ]
+      ],
+      "width": 0.9,
+      "surface": "concrete",
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          808,
+          60
+        ],
+        [
+          806,
+          642
+        ],
+        [
+          814.75,
+          642
+        ],
+        [
+          816.75,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "ACE-CA-ISIDRO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Calle Isidro Bonifaz",
+      "points": [
+        [
+          806,
+          647
+        ],
+        [
+          13,
+          625
+        ]
+      ],
+      "width": 0.9,
+      "surface": "concrete",
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          806,
+          642
+        ],
+        [
+          13,
+          620
+        ],
+        [
+          13,
+          628.75
+        ],
+        [
+          806,
+          650.75
+        ]
+      ]
+    },
+    {
+      "id": "ACE-AV-ALFREDO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Alfredo Mendiola",
+      "points": [
+        [
+          8,
+          620
+        ],
+        [
+          23,
+          33
+        ]
+      ],
+      "width": 0.9,
+      "surface": "concrete",
+      "color": "#b8b7ae",
+      "surfaceArea": [
+        [
+          13,
+          620
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          19.25,
+          33
+        ],
+        [
+          4.25,
+          620
+        ]
+      ]
+    },
+    {
+      "id": "MUR-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro norte · SENATI",
+      "points": [
+        [
+          28,
+          33
+        ],
+        [
+          808,
+          60
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · SENATI",
+      "points": [
+        [
+          808,
+          60
+        ],
+        [
+          806,
+          642
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro sur · SENATI",
+      "points": [
+        [
+          806,
+          642
+        ],
+        [
+          13,
+          620
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-OESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · SENATI",
+      "points": [
+        [
+          13,
+          620
+        ],
+        [
+          28,
+          33
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "CIR-CENTRAL-NORTE",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación central norte",
+      "points": [
+        [
+          45,
+          244
+        ],
+        [
+          790,
+          244
+        ]
+      ],
+      "width": 1.35,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-CENTRAL-SUR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación central sur",
+      "points": [
+        [
+          45,
+          475
+        ],
+        [
+          790,
+          475
+        ]
+      ],
+      "width": 1.45,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-EJE-CENTRAL",
+      "type": "road",
+      "category": "circulation",
+      "name": "Eje de circulación central",
+      "points": [
+        [
+          465,
+          50
+        ],
+        [
+          465,
+          610
+        ]
+      ],
+      "width": 1.15,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    },
+    {
+      "id": "CIR-ESTE-INTERIOR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación interior este",
+      "points": [
+        [
+          720,
+          65
+        ],
+        [
+          720,
+          600
+        ]
+      ],
+      "width": 1.15,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#66727b"
+    }
+  ]
+}
