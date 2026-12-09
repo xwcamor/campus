@@ -173,9 +173,59 @@ if (data.elements.some(element => element?.status === 'Identificado en imagen'))
 }
 
 console.log(`Croquis: ${data.sourceVersion}`);
-console.log(`Lienzo: ${viewWidth} × ${viewHeight} | Entidades: ${data.elements.length} | IDs únicos: ${ids.size}`);
+console.log(`Lienzo: ${viewWidth} × ${viewHeight} | Edificios/espacios: ${data.elements.length} | Infraestructura: ${data.infrastructure.length} | IDs únicos: ${ids.size}`);
 for (const [status, count] of statusCounts) console.log(`- ${status}: ${count}`);
 for (const warning of warnings) console.warn(`ADVERTENCIA: ${warning}`);
+
+
+// Infraestructura: valida tramos aunque estén fuera del lienzo,
+// por ejemplo las avenidas que bordean el perímetro del campus.
+const infrastructureTypes = new Set(['road', 'sidewalk', 'wall', 'fence']);
+if (!Array.isArray(data.infrastructure)) {
+  error('infrastructure debe existir y ser un arreglo.');
+  data.infrastructure = [];
+}
+for (const [index, feature] of data.infrastructure.entries()) {
+  const context = 'infrastructure[' + index + ']';
+  if (!feature || typeof feature !== 'object' || Array.isArray(feature)) {
+    error(context + ': cada tramo debe ser un objeto.');
+    continue;
+  }
+  for (const field of ['id', 'type', 'name']) {
+    if (typeof feature[field] !== 'string' || !feature[field].trim()) {
+      error(context + ': falta el campo obligatorio ' + field + '.');
+    }
+  }
+  if (typeof feature.id === 'string' && feature.id.trim()) {
+    if (ids.has(feature.id)) error('ID duplicado entre edificios e infraestructura: ' + feature.id + '.');
+    ids.add(feature.id);
+  }
+  if (!infrastructureTypes.has(feature.type)) {
+    error(context + ' (' + (feature.id || 'sin ID') + '): tipo debe ser road, sidewalk, wall o fence.');
+  }
+  if (!Array.isArray(feature.points) || feature.points.length < 2) {
+    error(context + ' (' + (feature.id || 'sin ID') + '): points debe tener al menos dos coordenadas.');
+    continue;
+  }
+  for (const [pointIndex, point] of feature.points.entries()) {
+    if (!Array.isArray(point) || point.length !== 2 || !point.every(isFiniteNumber)) {
+      error(context + ' (' + feature.id + ').points[' + pointIndex + ']: se requiere un par x,y numérico.');
+    }
+  }
+  if (feature.type === 'road' || feature.type === 'sidewalk') {
+    if (!isFiniteNumber(feature.width) || feature.width <= 0) {
+      error(context + ' (' + feature.id + '): width debe ser un número positivo.');
+    }
+  }
+  if (feature.type === 'wall' || feature.type === 'fence') {
+    if (!isFiniteNumber(feature.height) || feature.height <= 0) {
+      error(context + ' (' + feature.id + '): height debe ser un número positivo.');
+    }
+    if (!isFiniteNumber(feature.thickness) || feature.thickness <= 0) {
+      error(context + ' (' + feature.id + '): thickness debe ser un número positivo.');
+    }
+  }
+}
 
 if (errors.length) {
   console.error(`\nValidación fallida: ${errors.length} error(es).`);

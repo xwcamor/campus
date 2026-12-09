@@ -53,3 +53,12 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Mantener créditos de los autores de los proyectos reutilizados.
 - No presentar medidas, alturas o ubicaciones aproximadas como levantamientos arquitectónicos certificados.
 - Documentar cambios estructurales y decisiones que afecten a los siguientes desarrollos.
+
+## Infraestructura editable
+
+- Las avenidas, pistas, circulaciones, aceras, muros y rejas deben vivir en `public/data/campus.json` bajo `infrastructure`, no como coordenadas fijas en `src/main.js`.
+- Los edificios permanecen en `elements`; no mover huellas de edificios para corregir infraestructura.
+- Cada tramo requiere ID único, tipo permitido, al menos dos puntos y ancho/espesor/altura positivos según corresponda.
+- Antes de incorporar un JSON editado, crear copia versionada, ejecutar `npm run validate:campus` y revisar visualmente en local.
+- No publicar en Vercel sin petición expresa.
+

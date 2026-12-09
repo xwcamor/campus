@@ -294,7 +294,6 @@ export function createCroquisEditor({root,initialData}) {
     svg.replaceChildren();
     if(image)svg.appendChild(image);
     const objectLayer=svgNode('g',{class:'editor-object-layer'});
-    for(const element of working.elements)addObjectGroup(element,objectLayer);
     for(const feature of working.infrastructure||[])addInfrastructureGroup(feature,objectLayer);
     svg.appendChild(objectLayer);
     const selectionLayer=svgNode('g',{class:'editor-selection-layer'});
@@ -303,10 +302,7 @@ export function createCroquisEditor({root,initialData}) {
   }
   function renderList() {
     list.replaceChildren();
-    const entries=[
-      ...working.elements.map(item=>({item,kind:'element'})),
-      ...(working.infrastructure||[]).map(item=>({item,kind:'infrastructure'}))
-    ];
+    const entries=(working.infrastructure||[]).map(item=>({item,kind:'infrastructure'}));
     for(const entry of entries){
       const item=entry.item,kind=entry.kind;
       const typeLabel={road:'VÍA',sidewalk:'ACERA',wall:'MURO',fence:'REJA'}[item.type]||'TRAZO';
@@ -423,8 +419,11 @@ export function createCroquisEditor({root,initialData}) {
     if(distance>=3){
       const before=clone(working),defaults=INFRA_DEFAULTS[type]||INFRA_DEFAULTS.road;
       const name=newNameInput.value.trim();
+      let newId;
+      do{newId='TRAZO-'+String(featureCounter++).padStart(3,'0');}
+      while(working.elements.some(item=>item.id===newId)||(working.infrastructure||[]).some(item=>item.id===newId));
       const feature={
-        id:'TRAZO-'+String(featureCounter++).padStart(3,'0'),
+        id:newId,
         type,
         category:type==='road'?'circulation':type==='sidewalk'?'sidewalk':'perimeter',
         name:name||({road:'Nueva pista',sidewalk:'Nueva vereda',wall:'Nuevo muro',fence:'Nueva reja'}[type]),
@@ -511,13 +510,13 @@ export function createCroquisEditor({root,initialData}) {
     const amount=Math.max(.05,Number(featureWidthInput.value)||INFRA_DEFAULTS[nextType].width);
     if(nextType==='wall'||nextType==='fence'){
       feature.thickness=amount;feature.height=Math.max(.1,Number(featureHeightInput.value)||INFRA_DEFAULTS[nextType].height);
-      feature.color=nextType==='wall'?(feature.color||'#07539a'):(feature.color||'#252c31');
+      feature.color=nextType==='wall'?'#07539a':'#252c31';
       if(nextType==='wall')delete feature.baseHeight;else feature.baseHeight=feature.baseHeight??.72;
       delete feature.width;
     }else{
       feature.width=amount;delete feature.thickness;delete feature.height;delete feature.baseHeight;
       feature.surface=nextType==='road'?'asphalt':'concrete';
-      if(nextType==='road'&&previousType!=='road')feature.color='#66727b';
+      feature.color=nextType==='road'?'#66727b':'#b8b7ae';
     }
     const marking=featureMarkingsInput.value;
     feature.markings=marking==='center-edges'?{center:'dashed',edges:true}:marking==='center'?{center:'dashed',edges:false}:{};
@@ -533,7 +532,7 @@ export function createCroquisEditor({root,initialData}) {
     setStatus('Descargado campus.json. Reemplaza public/data/campus.json y ejecuta npm run validate:campus.');
   });
   function open() {
-    isOpen=true;root.hidden=false;selectedId=null;selectedKind='element';drawingMode=false;cancelDrawingPreview();
+    isOpen=true;root.hidden=false;selectedId=null;selectedKind='infrastructure';drawingMode=false;cancelDrawingPreview();
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
     setStatus('Selecciona avenidas, circulación, muros o rejas. Los edificios están en una lista independiente. Descarga el JSON para guardar.');
     document.body.classList.add('croquis-editor-open');
