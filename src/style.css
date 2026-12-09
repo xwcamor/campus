@@ -198,3 +198,5 @@ body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:
  #walk-help{bottom:calc(174px + env(safe-area-inset-bottom));max-width:95vw;white-space:normal}
  #walk-pad #walk-camera,#walk-pad #walk-exit{min-width:124px}
 }
+#walk-pad #walk-gate,#walk-pad #walk-vehicle-gate{width:auto;min-width:124px;height:34px;font-size:11px;background:#355d7e}
+@media(max-width:900px){#walk-pad #walk-gate,#walk-pad #walk-vehicle-gate{min-width:124px}}

@@ -807,6 +807,8 @@ document.querySelector('#walk').onclick=()=>setWalking(!walking);
 document.querySelector('#m-walk').onclick=()=>setWalking(!walking);
 document.querySelector('#walk-exit').onclick=()=>setWalking(false);
 walkCameraButton.addEventListener('click',togglePlayerCamera);
+document.querySelector('#walk-gate').addEventListener('click',()=>window.toggleCampusGate?.());
+document.querySelector('#walk-vehicle-gate').addEventListener('click',()=>window.toggleCampusVehicleGate?.());
 renderer.domElement.addEventListener('pointerdown',event=>{
   if(!walking||(event.pointerType==='mouse'&&event.button!==0))return;
   lookPointer=event.pointerId;lastLookX=event.clientX;lastLookY=event.clientY;
