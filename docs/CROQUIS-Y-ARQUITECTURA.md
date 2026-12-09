@@ -118,3 +118,7 @@ Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no
 - La geometría editada sigue expresándose en coordenadas gráficas del croquis; no equivale a medidas en metros.
 - No publicar en Vercel sin solicitud expresa del usuario.
 
+### Tipos de geometría en el editor
+
+El editor incluye huellas rectangulares y poligonales, círculos, árboles, senderos y geometrías auxiliares de pabellones (`gl`, `grs`, `saw`, `sol`). Las piezas auxiliares se transforman junto con su elemento principal. Los elementos sin huella, como `NO-02` mientras siga sin geometría confirmada, aparecen en la lista pero no se pueden arrastrar hasta que se dibuje su huella.
+

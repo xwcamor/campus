@@ -144,7 +144,8 @@ function drawPrimitive(shape) {
   return null;
 }
 function listLabel(element) {
-  return (element.id ? element.id+' · ' : '')+(element.name||'Elemento sin nombre');
+  const label=(element.id ? element.id+' · ' : '')+(element.name||'Elemento sin nombre');
+  return getBounds(element) ? label : label+' · sin huella editable';
 }
 
 export function createCroquisEditor({root,initialData}) {
