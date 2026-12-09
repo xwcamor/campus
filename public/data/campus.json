@@ -1,5 +1,5 @@
 {
-  "sourceVersion": "Croquis v2.0 · mapa ilustrado 2048×1432",
+  "sourceVersion": "Croquis v2.0 · mundo virtual v2.3",
   "coordinateReference": {
     "viewBox": "2048 1432",
     "metricScale": null,
@@ -2045,11 +2045,11 @@
       "points": [
         [
           83,
-          1357
+          610
         ],
         [
           83,
-          541
+          1357
         ]
       ],
       "height": 2.55,
@@ -2148,7 +2148,7 @@
         ],
         [
           83,
-          530
+          490
         ]
       ],
       "height": 2.55,

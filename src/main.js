@@ -636,8 +636,8 @@ function renderInfrastructure(items=[]){
 }
 
 function addCampusMainGate(){
-  const center=world(83,535),x=center.x,z=center.z;
-  const gate=new THREE.Group();gate.name='Acceso principal SENATI';campus.add(gate);
+  const center=world(83,550),x=center.x,z=center.z;
+  const gate=new THREE.Group();gate.name='Acceso principal SENATI';gate.position.set(0,0,-1.15);campus.add(gate);
   const blue=new THREE.MeshStandardMaterial({color:0x07539a,roughness:.55,metalness:.18});
   const darkBlue=new THREE.MeshStandardMaterial({color:0x0c2f57,roughness:.5,metalness:.25});
   const glass=new THREE.MeshStandardMaterial({color:0x8ecbe3,transparent:true,opacity:.34,roughness:.15,metalness:.18});
@@ -683,6 +683,10 @@ function addCampusMainGate(){
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.55,.66),new THREE.MeshBasicMaterial({map:tex}));
   sign.name='Letrero INGRESO SENATI';sign.position.set(x+.3,3.22,z-.28);gate.add(sign);
   const tag=makeLabel('ACCESO PRINCIPAL · SENATI');tag.position.set(x,4.25,z-1.2);tag.scale.set(7,.7,1);gate.add(tag);labels.push(tag);
+  const pedestrianLeaf=gate.children.find(child=>child.name==='Puerta peatonal azul');
+  gate.userData.open=false;
+  gate.userData.toggle=()=>{gate.userData.open=!gate.userData.open;if(pedestrianLeaf){pedestrianLeaf.rotation.y=gate.userData.open?-Math.PI/2:0;pedestrianLeaf.position.x=gate.userData.open?x+1.28:x+1.7;}};
+  window.toggleCampusGate=gate.userData.toggle;
 }
 addCampusMainGate();
 renderInfrastructure(data.infrastructure||[]);
@@ -783,7 +787,7 @@ document.querySelector('#layers-all').onclick=()=>{
 };
 syncLayerControls();
 syncRoadLabelVisibility();
-const keys={}; addEventListener('keydown',e=>keys[e.code]=true); addEventListener('keyup',e=>keys[e.code]=false);
+const keys={}; addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyG')window.toggleCampusGate?.();}); addEventListener('keyup',e=>keys[e.code]=false);
 
 function installExteriorTraffic(){
  const root=new THREE.Group();root.name='Tráfico exterior';scene.add(root);
@@ -861,7 +865,7 @@ function createStudentPlayer(){
  avatar.userData.limbs=limbs;avatar.visible=false;scene.add(avatar);return avatar;
 }
 const studentPlayer=createStudentPlayer();
-const playerSpawn=world(120,580);studentPlayer.position.set(playerSpawn.x,.02,playerSpawn.z);
+const playerSpawn=world(105,550);studentPlayer.position.set(playerSpawn.x,.02,playerSpawn.z);
 const clock=new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),.05);
@@ -875,8 +879,11 @@ function animate(){
     const movement=new THREE.Vector3().addScaledVector(direction,forward).addScaledVector(right,side);
     if(movement.lengthSq()){
       movement.normalize();const speed=(keys.ShiftLeft||keys.ShiftRight?5.8:3.5)*dt;
-      studentPlayer.position.addScaledVector(movement,speed);
-      camera.position.addScaledVector(movement,speed);orbit.target.addScaledVector(movement,speed);
+      const next=studentPlayer.position.clone().addScaledVector(movement,speed);
+      const bounds={minX:-48.5,maxX:45.5,minZ:-30.8,maxZ:30.5};
+      if(next.x<bounds.minX||next.x>bounds.maxX||next.z<bounds.minZ||next.z>bounds.maxZ)movement.set(0,0,0);
+      else studentPlayer.position.copy(next);
+      if(movement.lengthSq()){camera.position.addScaledVector(movement,speed);orbit.target.addScaledVector(movement,speed);}
       studentPlayer.rotation.y=Math.atan2(movement.x,movement.z);
       studentPlayer.userData.limbs.forEach(({leg,arm,side})=>{
         const swing=Math.sin(performance.now()*.012)*.58;

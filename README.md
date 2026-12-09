@@ -1,4 +1,4 @@
-# SENATI Independencia · Campus 3D v2.2
+# SENATI Independencia · Campus 3D v2.3
 
 Proyecto Three.js + Vite para recorrer y revisar el modelo 3D del campus. El repositorio contiene únicamente el proyecto fuente organizado; no hay un ZIP histórico duplicado dentro del repositorio.
 
@@ -22,7 +22,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
 - `src/style.css`: estilos de la interfaz.
-- `public/data/campus.json`: 44 entidades y huellas del croquis v2 4K.
+- `public/data/campus.json`: 45 entidades y huellas del croquis v2 4K.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
@@ -64,9 +64,9 @@ El croquis v2 4K es la autoridad para la ubicación y proporciones en planta. Su
 
 ## Repositorios de referencia e integración
 
-- **Torre Tecnológica:** https://github.com/MarlonCarrasco2009/Torre-Tecnologica — referencia para avatar articulado, uniforme y vigilancia.
-- **Aulas prefabricadas:** https://github.com/cxrloz-star/trabajo-final — referencia para caseta, portones peatonales/vehiculares y plumas del ingreso.
-- **Pirámide:** https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — referencia de modelos y entorno de campus 3D.
+- **Torre Tecnológica:** https://github.com/MarlonCarrasco2009/Torre-Tecnologica — simulador Three.js con selector de personaje, modo Solitario/Espectador, recorrido WASD/flechas, vistas por plantas (pisos 1–11), elevadores y puentes entre torres. Se toma el flujo de personaje y recorrido como referencia, no su servidor ni SQLite.
+- **Aulas prefabricadas:** https://github.com/cxrloz-star/trabajo-final — visor 3D de pabellón modular con primera/tercera persona, WASD, Shift, salto, agacharse e interacción E. Su concepto de caseta, puertas, portones y plumas orienta el acceso SENATI. No se trasladan PHP, MySQL, autenticación ni Socket.IO.
+- **Pirámide:** https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — campus educativo con modo individual, avatares, NPC, interacciones, editor de escenarios, inventario y minijuegos. Se usa como guía de ambientación e interacción futura, no para trasladar PHP/MySQL ni cuentas.
 - Se integran patrones visuales, no los sistemas PHP, autenticación, bases de datos ni multijugador de los repositorios de referencia.
 
 ## Desarrollo seguro, croquis y publicación
@@ -75,7 +75,7 @@ El croquis v2 4K es la autoridad para la ubicación y proporciones en planta. Su
 - Antes de modificar el croquis ejecuta `npm run validate:campus`.
 - Para comprobar la compilación ejecuta `npm run build`.
 - El archivo activo de distribución es `public/data/campus.json`; el respaldo inmutable del croquis v2 4K está en `public/data/versions/campus-v1.7.json`.
-- El croquis usa coordenadas gráficas de 835 × 645. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
+- El croquis usa coordenadas gráficas de 2048 × 1432. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
 - El proyecto Vercel oficial es `campus`, pero **no se despliega automáticamente**. Solo se publica cuando el usuario lo solicita expresamente.
 - Los cambios locales se prueban en `http://localhost:5173` con `npm run dev`.
 
@@ -88,11 +88,10 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 - Datos anteriores: `public/data/versions/campus-v1.json`.
 
 
-## Mundo virtual v2.2
+## Mundo virtual v2.3
 
-- Modo Recorrer con avatar estudiantil SENATI y animación básica de marcha.
-- WASD/flechas para caminar y Shift para correr; cruceta táctil en móvil.
-- Tráfico exterior con coches y trailers de distintos colores en las cuatro avenidas.
+- Modo Recorrer con personaje SENATI, marcha animada, WASD/flechas, Shift y cruceta táctil.
+- Coches y trailers de varios colores circulan por las cuatro avenidas exteriores.
 - Acceso conceptual con pórtico azul, caseta acristalada, puerta peatonal, portón vehicular, pluma y letrero INGRESO SENATI.
-- Tramo oeste del muro abierto alrededor del acceso.
-- Los modelos son conceptuales; faltan colisiones completas, animación de plumas y guardias interactivos.
+- El muro oeste tiene una abertura en el ingreso; el resto del perímetro permanece cerrado.
+- Personaje, tráfico y acceso son modelos procedurales. La siguiente mejora es completar colisiones con edificios, animar la pluma y ampliar las interacciones del acceso.

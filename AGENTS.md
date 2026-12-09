@@ -99,3 +99,11 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Vehículos y trailers permanecen en las avenidas exteriores, sin cruzar muros.
 - El acceso se integra a Three.js, sin importar autenticación ni backend PHP de repositorios de alumnos.
 - No publicar en Vercel salvo solicitud expresa.
+
+## 12. Repositorios de referencia para el mundo virtual
+
+- Torre Tecnológica: https://github.com/MarlonCarrasco2009/Torre-Tecnologica — selección de personaje, modo solitario/espectador, recorrido, pisos, elevadores y puentes.
+- Pabellón modular: https://github.com/cxrloz-star/trabajo-final — pabellón educativo, recorrido en primera/tercera persona, acceso, caseta, portones y plumas.
+- Pirámide: https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — campus, avatar, NPC, interacciones, editor de escenarios e inventario.
+- No importar autenticación, credenciales, PHP, bases de datos ni Socket.IO de los repositorios de referencia sin revisión de seguridad y arquitectura.
+- Trabajar siempre en `main`; no desplegar en Vercel salvo petición expresa.
