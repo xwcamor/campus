@@ -68,3 +68,10 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Mantener en Git los archivos fuente, datos JSON versionados y documentación necesaria para desarrollar y compilar.
 - Los ZIP de descarga que GitHub genera para usuarios no se deben confundir con archivos ZIP agregados al repositorio.
 
+## 8. Regla de geometría de calles exteriores
+
+- La línea amarilla del croquis representa el lindero del terreno SENATI; el muro va sobre ella.
+- La acera va inmediatamente por fuera del muro y la calzada gris ocupa el resto de la franja exterior visible.
+- No representar las avenidas como líneas estrechas: usar una superficie de calzada de anchura suficiente, demarcación central y bordes, y rótulo grande.
+- Mantener las cuatro calles exteriores independientes de los muros y de las circulaciones internas en `public/data/campus.json`.
+

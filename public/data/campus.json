@@ -1445,24 +1445,25 @@
       "name": "AV. PABLO DE OLAVIDE",
       "points": [
         [
-          28,
-          20
+          25.5,
+          -35
         ],
         [
-          808,
-          47
+          805.5,
+          -8
         ]
       ],
-      "width": 2,
+      "width": 14.2,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 11.8,
+      "labelScale": 23,
       "labelRotation": "horizontal",
-      "color": "#686f75"
+      "color": "#686f75",
+      "labelHeight": 1.7
     },
     {
       "id": "VIA-AV-INDUSTRIAL",
@@ -1471,24 +1472,25 @@
       "name": "AV. INDUSTRIAL",
       "points": [
         [
-          821,
+          875.5,
           60
         ],
         [
-          819,
+          873.5,
           642
         ]
       ],
-      "width": 2,
+      "width": 14.1,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 11.2,
+      "labelScale": 22,
       "labelRotation": "vertical",
-      "color": "#686f75"
+      "color": "#686f75",
+      "labelHeight": 1.7
     },
     {
       "id": "VIA-CA-ISIDRO",
@@ -1498,23 +1500,24 @@
       "points": [
         [
           806,
-          655
+          695
         ],
         [
           13,
-          633
+          673
         ]
       ],
-      "width": 2,
+      "width": 10.6,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 11.8,
+      "labelScale": 23,
       "labelRotation": "horizontal",
-      "color": "#686f75"
+      "color": "#686f75",
+      "labelHeight": 1.7
     },
     {
       "id": "VIA-AV-ALFREDO",
@@ -1523,24 +1526,25 @@
       "name": "AV. ALFREDO MENDIOLA",
       "points": [
         [
-          0,
+          -47.5,
           620
         ],
         [
-          15,
+          -32.5,
           33
         ]
       ],
-      "width": 2,
+      "width": 12.4,
       "surface": "asphalt",
       "markings": {
         "center": "dashed",
         "edges": true
       },
       "label": true,
-      "labelScale": 11.2,
+      "labelScale": 22,
       "labelRotation": "vertical",
-      "color": "#686f75"
+      "color": "#686f75",
+      "labelHeight": 1.7
     },
     {
       "id": "ACE-AV-PABLO",
@@ -1550,14 +1554,14 @@
       "points": [
         [
           28,
-          30.5
+          28
         ],
         [
           808,
-          57.5
+          55
         ]
       ],
-      "width": 0.48,
+      "width": 0.9,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1568,15 +1572,15 @@
       "name": "Acera Av. Industrial",
       "points": [
         [
-          811,
+          813,
           60
         ],
         [
-          809,
+          811,
           642
         ]
       ],
-      "width": 0.48,
+      "width": 0.9,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1588,14 +1592,14 @@
       "points": [
         [
           806,
-          644.5
+          647
         ],
         [
           13,
-          622.5
+          625
         ]
       ],
-      "width": 0.48,
+      "width": 0.9,
       "surface": "concrete",
       "color": "#b8b7ae"
     },
@@ -1606,15 +1610,15 @@
       "name": "Acera Av. Alfredo Mendiola",
       "points": [
         [
-          10.5,
+          8,
           620
         ],
         [
-          25.5,
+          23,
           33
         ]
       ],
-      "width": 0.48,
+      "width": 0.9,
       "surface": "concrete",
       "color": "#b8b7ae"
     },

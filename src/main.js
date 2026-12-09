@@ -74,7 +74,7 @@ const matTrimBlue = new THREE.MeshStandardMaterial({ color: 0x1b5c91, roughness:
 const matSenatiBlue = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.82 });
 const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness: 0.95 });
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(124, 86.6), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(124, 100), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShadow = true; scene.add(ground);
 const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(112, 86.6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
@@ -554,14 +554,14 @@ function renderRoadFeature(feature){
     if(feature.markings?.center==='dashed'){
       for(let at=0;at<len;at+=52){
         const finish=Math.min(len,at+24),t0=at/len,t1=finish/len;
-        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.035,matLaneLine);
+        addRoad(x1+dx*t0,y1+dy*t0,x1+dx*t1,y1+dy*t1,.11,matLaneLine);
       }
     }
     if(feature.markings?.edges){
       const nx=-dy/len,ny=dx/len,offset=Math.max(.04,width/2-.04);
       for(const sign of [-1,1]){
         const ox=nx*offset*sign,oy=ny*offset*sign;
-        addRoad(x1+ox,y1+oy,x2+ox,y2+oy,.035,matLaneLine);
+        addRoad(x1+ox,y1+oy,x2+ox,y2+oy,.10,matLaneLine);
       }
     }
   }
@@ -569,7 +569,7 @@ function renderRoadFeature(feature){
     const idx=Math.floor((pts.length-1)/2),a=pts[idx],b=pts[idx+1]||pts[idx];
     const p=world((a[0]+b[0])/2,(a[1]+b[1])/2),label=makeLabel(feature.name||feature.id);
     label.position.set(p.x,Number(feature.labelHeight)||.95,p.z);
-    label.scale.set(Number(feature.labelScale)||6,.9,1);
+    label.scale.set(Number(feature.labelScale)||6,Number(feature.labelHeight)||1.5,1);
     if(feature.labelRotation==='vertical')label.rotation.z=Math.PI/2;
     layerGroups.roads.add(label);
   }

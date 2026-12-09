@@ -172,3 +172,16 @@ Las cuatro calles y aceras se definen en `public/data/campus.json → infrastruc
 
 El ZIP histórico `SENATI_Campus_3D_v0.5.zip` fue eliminado del repositorio porque no participa en el build ni es requerido por Vite.
 
+## Calles exteriores: calzada completa según la última vista superior
+
+La referencia del usuario confirma que la línea amarilla es el límite de SENATI, donde se sitúa el muro azul. Las calles no deben dibujarse encima del muro ni como una línea fina.
+
+- Se mantiene el muro en el contorno aproximado `(28,33) → (808,60) → (806,642) → (13,620)`.
+- En el exterior inmediato del muro se coloca una acera de `0.9` unidades Three.js.
+- A partir del borde exterior de esa acera, cada franja pavimentada gris ocupa el margen exterior visible del terreno: norte `14.2`, este `14.1`, sur `10.6` y oeste `12.4` unidades Three.js.
+- Se amplía la base del terreno en el eje vertical a `124 × 100` unidades para incluir la calzada sur completa, sin ampliar ni deformar la imagen satelital.
+- Las cuatro calzadas llevan línea central discontinua, líneas continuas de borde y nombres cartográficos grandes. Se aumentó también el grosor de las demarcaciones blancas.
+- Las anchuras de vías y aceras están expresadas en unidades Three.js; la relación con el croquis es `0.12` unidades de mundo por cada unidad gráfica.
+
+Las geometrías son una reconstrucción visual de la referencia del usuario y deben verificarse en la vista superior 3D. No equivalen a un levantamiento vial topográfico.
+
