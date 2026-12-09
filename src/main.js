@@ -796,10 +796,10 @@ function installExteriorTraffic(){
  const rubber=new THREE.MeshStandardMaterial({color:0x111417,roughness:.9});
  const alloy=new THREE.MeshStandardMaterial({color:0xaab2b8,metalness:.7,roughness:.3});
  const lanes=[
-  {a:[80,-8],b:[1960,-8],count:6},
-  {a:[1960,1440],b:[80,1440],count:6},
-  {a:[2056,110],b:[2056,1325],count:5},
-  {a:[-8,1325],b:[-8,110],count:5}
+  {a:[80,24],b:[1960,24],count:6},
+  {a:[1960,1405],b:[80,1405],count:6},
+  {a:[2012,110],b:[2012,1325],count:5},
+  {a:[28,1325],b:[28,110],count:5}
  ].map(item=>({...item,pa:world(...item.a),pb:world(...item.b)}));
  function makeVehicle(lane,i){
   const truck=i%4===0,g=new THREE.Group();g.name=truck?'Trailer':'Vehículo exterior';

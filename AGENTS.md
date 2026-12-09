@@ -107,3 +107,11 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Pirámide: https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — campus, avatar, NPC, interacciones, editor de escenarios e inventario.
 - No importar autenticación, credenciales, PHP, bases de datos ni Socket.IO de los repositorios de referencia sin revisión de seguridad y arquitectura.
 - Trabajar siempre en `main`; no desplegar en Vercel salvo petición expresa.
+
+## 12. Repositorios de referencia para el mundo virtual
+
+- Torre Tecnológica: https://github.com/MarlonCarrasco2009/Torre-Tecnologica — selector de personaje, modo solitario/espectador, recorrido WASD, plantas, elevadores y puentes.
+- Pabellón modular: https://github.com/cxrloz-star/trabajo-final — visor 3D con primera/tercera persona, acceso, caseta, portones y plumas.
+- Pirámide: https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — campus, avatar, NPC, interacciones, editor de escenarios e inventario.
+- No importar autenticación, PHP, credenciales, bases de datos ni Socket.IO de los repositorios de referencia sin una revisión de seguridad y arquitectura.
+- Trabajar siempre en `main`; no desplegar en Vercel salvo petición expresa.
