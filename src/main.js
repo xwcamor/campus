@@ -787,7 +787,7 @@ function setWalking(active){
     orbit.enabled=false;
     const target=studentPlayer.position.clone().add(new THREE.Vector3(0,1.22,0));
     camera.position.set(target.x-Math.sin(cameraYaw)*cameraDistance,target.y+1.6,target.z-Math.cos(cameraYaw)*cameraDistance);
-    camera.lookAt(target);walkPad.classList.add('active');setPanelOpen(false);
+    camera.lookAt(target);walkPad.classList.toggle('active',innerWidth<900);setPanelOpen(false);
   }else{
     walking=false;studentPlayer.visible=false;
     Object.keys(mobileMove).forEach(key=>mobileMove[key]=false);
