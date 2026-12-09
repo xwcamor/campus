@@ -44,12 +44,13 @@
   </aside>
   <section id="croquis-editor" hidden aria-label="Editor del croquis">
     <header class="editor-toolbar">
-      <div class="editor-title"><strong>Editor del croquis</strong><span>Mover · redimensionar · girar</span></div>
+      <div class="editor-title"><strong>Editor de infraestructura</strong><span>Avenidas · circulación · muros · rejas</span></div>
       <div class="editor-toolbar-actions">
         <button id="editor-undo" type="button">Deshacer</button>
         <button id="editor-redo" type="button">Rehacer</button>
         <button id="editor-flip-h" type="button">Voltear H</button>
         <button id="editor-flip-v" type="button">Voltear V</button>
+        <button id="editor-draw-toggle" type="button">Dibujar tramo</button>
         <button id="editor-download" type="button">Descargar campus.json</button>
         <button id="editor-close" type="button" class="editor-close">Volver al 3D</button>
       </div>
@@ -62,11 +63,44 @@
       </div>
       <aside class="editor-sidebar">
         <div class="editor-instructions">
-          <strong>Edición tipo Paint</strong>
-          <p>Selecciona un bloque. Arrastra el centro para moverlo, los cuadrados para cambiar su tamaño y el círculo superior para girarlo.</p>
+          <strong>Editor tipo Paint</strong>
+          <p>Selecciona una vía, acera, muro o reja. Arrastra para mover; usa los tiradores para alargar y cambiar orientación. También puedes dibujar tramos.</p>
         </div>
-        <label class="editor-search-label" for="editor-search">Buscar elemento</label>
-        <input id="editor-search" type="search" placeholder="Nombre o código…">
+        <div class="editor-add-tools">
+          <label for="editor-new-type">Dibujar nuevo tipo</label>
+          <select id="editor-new-type">
+            <option value="road">Pista / avenida</option>
+            <option value="sidewalk">Vereda</option>
+            <option value="wall">Muro</option>
+            <option value="fence">Reja</option>
+          </select>
+          <input id="editor-new-name" type="text" placeholder="Nombre del tramo (opcional)">
+        </div>
+        <div id="editor-properties" class="editor-properties" hidden>
+          <strong>Propiedades del tramo seleccionado</strong>
+          <label for="editor-feature-name">Nombre</label>
+          <input id="editor-feature-name" type="text">
+          <label for="editor-feature-type">Tipo</label>
+          <select id="editor-feature-type">
+            <option value="road">Pista / circulación</option>
+            <option value="sidewalk">Vereda</option>
+            <option value="wall">Muro</option>
+            <option value="fence">Reja</option>
+          </select>
+          <label for="editor-feature-width">Ancho / espesor</label>
+          <input id="editor-feature-width" type="number" min="0.05" step="0.05">
+          <label for="editor-feature-height">Altura de muro / reja</label>
+          <input id="editor-feature-height" type="number" min="0.1" step="0.1">
+          <label for="editor-feature-markings">Líneas de pista</label>
+          <select id="editor-feature-markings">
+            <option value="none">Sin demarcación</option>
+            <option value="center">Línea central discontinua</option>
+            <option value="center-edges">Centro y bordes</option>
+          </select>
+          <button id="editor-feature-apply" type="button">Aplicar propiedades</button>
+        </div>
+        <label class="editor-search-label" for="editor-search">Buscar tramo o edificio</label>
+        <input id="editor-search" type="search" placeholder="Avenida, circulación, muro, reja…">
         <div id="editor-elements" class="editor-elements"></div>
         <p id="editor-status" class="editor-status">Selecciona un elemento del croquis.</p>
       </aside>
