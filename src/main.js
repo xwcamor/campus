@@ -80,10 +80,19 @@ ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShado
 const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(VIEW.w*VIEW.scale, VIEW.h*VIEW.scale), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
 const mapLoader=new THREE.TextureLoader();
-function applyCampusMap(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();satPlane.material.map=tex;satPlane.material.needsUpdate=true;}
+let campusMapReady=false;
+function applyCampusMap(tex){
+  tex.colorSpace=THREE.SRGBColorSpace;
+  tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  satPlane.material.map=tex;
+  satPlane.material.needsUpdate=true;
+  campusMapReady=true;
+  satPlane.visible=satToggle?.checked ?? false;
+}
 mapLoader.load('/data/croquis-v2.webp',applyCampusMap,undefined,()=>{
   // Nunca sustituir el croquis vigente por la antigua imagen satelital:
   // ambos mapas tienen distribuciones distintas y desalinean el modelo 3D.
+  campusMapReady=false;
   satPlane.visible=false;
   console.error('Falta /data/croquis-v2.webp: agrega el croquis v2 en public/data/. No se cargará el mapa satelital antiguo.');
 });
@@ -852,8 +861,12 @@ const satToggle=document.querySelector('#sat'),comparePanel=document.querySelect
 function syncRoadLabelVisibility(){roadLabels.forEach(label=>{label.visible=!satPlane.visible;});}
 function updateReferenceOpacity(){const value=Number(opacitySlider.value);satPlane.material.opacity=value/100;opacityValue.value=value+'%';opacityValue.textContent=value+'%';}
 opacitySlider.addEventListener('input',updateReferenceOpacity);updateReferenceOpacity();
-satPlane.visible=satToggle.checked;comparePanel.classList.toggle('visible',satToggle.checked);
-satToggle.onchange=e=>{satPlane.visible=e.target.checked;comparePanel.classList.toggle('visible',e.target.checked);syncRoadLabelVisibility();};
+satPlane.visible=campusMapReady&&satToggle.checked;comparePanel.classList.toggle('visible',satToggle.checked);
+satToggle.onchange=e=>{
+  satPlane.visible=campusMapReady&&e.target.checked;
+  comparePanel.classList.toggle('visible',e.target.checked);
+  syncRoadLabelVisibility();
+};
 const layerControls=[
  ['layer-buildings','buildings'],['layer-green','green'],['layer-sports','sports'],
  ['layer-roads-exterior','roadsExterior'],['layer-roads-interior','roadsInterior'],['layer-sidewalks','sidewalks'],
