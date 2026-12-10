@@ -132,3 +132,10 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - El paquete `campus-croquis-assets-v2.zip` se extrae en la raíz y crea el mapa CAD activo, la referencia v1 y la imagen fuente v2.
 - Tras copiarlo, añadir los tres WebP a Git sobre `main`; el visor usa el mapa antiguo como fallback hasta que exista `croquis-v2.webp`.
 - No publicar en Vercel hasta que el asset binario esté incluido en GitHub y se haya validado el build.
+
+
+## Herramienta de postes de luz del croquis
+- Los postes de luz se agregan únicamente cuando el usuario selecciona la herramienta "Poste de luz" en el editor y hace clic en su ubicación.
+- Guardar cada marcador como elemento `category: "lamp"`, primitiva circular `c` e ID con prefijo `POSTE`.
+- No inventar ni distribuir ubicaciones de postes automáticamente.
+- Los marcadores `lamp` son datos del croquis y no deben crear mallas ni luces en el mundo 3D hasta que el usuario solicite expresamente esa integración.
