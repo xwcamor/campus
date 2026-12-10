@@ -1054,6 +1054,37 @@ document.querySelector('#layers-all').onclick=()=>{
 syncLayerControls();
 syncRoadLabelVisibility();
 
+function showWholeCampus3D(){
+  if(walking)setWalking(false);
+  for(const [id,key] of layerControls){
+    document.querySelector('#'+id).checked=true;
+    layerGroups[key].visible=true;
+  }
+  syncLayerControls();
+  document.querySelector('#labels').checked=true;
+  labels.forEach(label=>{label.visible=true;});
+  satToggle.checked=false;
+  satPlane.visible=false;
+  comparePanel.classList.remove('visible');
+  syncRoadLabelVisibility();
+
+  campus.updateWorldMatrix(true,true);
+  const bounds=new THREE.Box3().setFromObject(campus);
+  const sphere=new THREE.Sphere();
+  bounds.getBoundingSphere(sphere);
+  const halfVertical=THREE.MathUtils.degToRad(camera.fov)/2;
+  const halfHorizontal=Math.atan(Math.tan(halfVertical)*camera.aspect);
+  const limitingHalfFov=Math.max(0.08,Math.min(halfVertical,halfHorizontal));
+  const distance=(sphere.radius+5)/Math.sin(limitingHalfFov)*1.12;
+  const direction=new THREE.Vector3(1,0.9,1.08).normalize();
+  orbit.target.copy(sphere.center);
+  camera.position.copy(sphere.center).addScaledVector(direction,distance);
+  camera.lookAt(sphere.center);
+  orbit.maxDistance=Math.max(260,distance*1.25);
+  orbit.update();
+}
+document.querySelector('#world-overview').addEventListener('click',showWholeCampus3D);
+
 
 function installExteriorTraffic(){
  const root=new THREE.Group();root.name='Tráfico exterior';scene.add(root);
