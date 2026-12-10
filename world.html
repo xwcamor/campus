@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#081526">
+  <title>SENATI · Mundo virtual 3D</title>
+</head>
+<body class="world-page">
+  <main id="world-scene" aria-label="Mundo virtual 3D del campus SENATI"></main>
+  <header class="world-toolbar">
+    <a class="world-brand" href="/" aria-label="Volver al editor del croquis">
+      <span class="world-brand-mark">S</span>
+      <span><strong>SENATI</strong><small>Mundo virtual · Independencia</small></span>
+    </a>
+    <div class="world-actions">
+      <span id="network-status" class="network-status">Iniciando modo local…</span>
+      <button id="night-toggle" type="button">Activar noche</button>
+      <button id="camera-toggle" type="button">Cámara: 3ª persona</button>
+      <button id="reset-player" type="button">Volver al ingreso</button>
+      <button id="fullscreen-toggle" type="button" title="Pantalla completa">⛶</button>
+      <a class="back-link" href="/">Editor del croquis</a>
+    </div>
+  </header>
+  <div class="world-status" id="world-status">Preparando el campus…</div>
+  <div class="world-loading" id="world-loading">Construyendo el mundo 3D del campus…</div>
+  <pre class="world-error" id="world-error" hidden></pre>
+  <div class="world-help">
+    <strong>Explora el campus</strong>
+    <span>WASD / flechas: caminar · Shift: correr · arrastra: mirar · rueda: acercar · V: primera/tercera persona</span>
+    <small>Versión inicial local · Las posiciones y alturas aún requieren calibración métrica y revisión visual.</small>
+  </div>
+  <nav class="world-touch" aria-label="Controles táctiles">
+    <div class="world-touch-grid">
+      <button data-move="forward" aria-label="Avanzar">▲</button>
+      <button data-move="left" aria-label="Izquierda">◀</button>
+      <button data-move="back" aria-label="Retroceder">▼</button>
+      <button data-move="right" aria-label="Derecha">▶</button>
+    </div>
+  </nav>
+  <script type="module" src="/src/world/main.js"></script>
+</body>
+</html>
