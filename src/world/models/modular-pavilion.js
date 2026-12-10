@@ -198,8 +198,53 @@ export function createModularPavilion(THREE, options = {}) {
   (() => {
     for(const m of lists)for(const key of Object.keys(m))for(const b of m[key]){b[0]=L-b[0];b[2]=-b[2];}
     for(const group of floors)for(const o of group.children)if(o.isMesh){o.position.x=L-o.position.x;o.position.z=-o.position.z;o.rotation.y+=Math.PI;}
+    // Las colisiones y zonas de navegación deben reflejarse igual que la geometría.
+    for(const c of colliders){
+      const minX=c.minX,maxX=c.maxX,minZ=c.minZ,maxZ=c.maxZ;
+      c.minX=L-maxX;c.maxX=L-minX;c.minZ=-maxZ;c.maxZ=-minZ;
+    }
+    for(const zone of zones){
+      const minX=zone[0],maxX=zone[1];
+      zone[0]=L-maxX;zone[1]=L-minX;zone[2]=-zone[2];
+    }
     for(const r of rooms){const oldX=r.X,oldZ=r.Z;r.X=u=>L-oldX(u);r.Z=v=>-oldZ(v);r.s=-r.s;}
   })();
+
+  // Señalización y equipamiento del pabellón trasladados del proyecto del alumno.
+  const extinguisherRed=material(0xc92722,.38,.18);
+  const equipmentDark=material(0x27313a,.62,.18);
+  const recyclingColors=[0x8a512f,0x19744b,0xe8e5d9,0x174d91,0x333a42]
+    .map(color=>material(color,.58,.08));
+  for(const r of rooms){
+    const doorZ=r.Z(0);
+    label(r.f,'SALIDA',r.X(.86),2.42,doorZ,r.s>0?Math.PI:0,.82,.23,'#176b45');
+    label(r.f,'ZONA SEGURA',r.X(1.82),1.55,doorZ,r.s>0?Math.PI:0,.92,.22,'#f0eee5','#1d3d4c');
+  }
+  for(const f of [0,1]){
+    const group=floors[f];
+    for(const x of [8,25,40,58]){
+      const body=new THREE.Mesh(new THREE.CylinderGeometry(.095,.105,.50,12),extinguisherRed);
+      body.position.set(L-x,1.05,-1.98);body.castShadow=true;group.add(body);
+      const band=new THREE.Mesh(new THREE.BoxGeometry(.19,.12,.035),new THREE.MeshStandardMaterial({color:0xf5f3e8,roughness:.55}));
+      band.position.set(L-x,1.05,-1.80);group.add(band);
+      const top=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.09,8),equipmentDark);
+      top.position.set(L-x,1.34,-1.98);group.add(top);
+    }
+    ['ORGÁNICO','VIDRIO','PLÁSTICO','PAPEL','GENERAL'].forEach((name,index)=>{
+      const x=L-(17.46+index*.44);
+      const bin=new THREE.Mesh(new THREE.BoxGeometry(.34,.66,.26),recyclingColors[index]);
+      bin.position.set(x,.345,-1.82);bin.castShadow=true;bin.receiveShadow=true;group.add(bin);
+      const lid=new THREE.Mesh(new THREE.BoxGeometry(.36,.055,.28),equipmentDark);
+      lid.position.set(x,.70,-1.82);group.add(lid);
+      const signCanvas=document.createElement('canvas');signCanvas.width=256;signCanvas.height=128;
+      const ctx=signCanvas.getContext('2d');ctx.fillStyle='#f5f5ee';ctx.fillRect(0,0,256,128);
+      ctx.fillStyle='#172b39';ctx.font='bold 27px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(name,128,70);
+      const map=new THREE.CanvasTexture(signCanvas);map.colorSpace=THREE.SRGBColorSpace;
+      const face=new THREE.Mesh(new THREE.PlaneGeometry(.29,.15),new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide}));
+      face.position.set(x,.39,-1.682);group.add(face);
+    });
+  }
 
   // Escaleras exteriores del modelo fuente: dos en los extremos y dos
   // descansos/escaleras intermedias del segundo nivel.
@@ -300,5 +345,13 @@ export function createModularPavilion(THREE, options = {}) {
   root.userData.localBounds={width:70.8,depth:16.8,height:2*H};
   root.userData.colliders=colliders;
   root.userData.rooms=rooms;
+  root.userData.stairZones=zones;
+  root.userData.floorTwoAreas=[
+    [-.3,11,-D-.3,D+.3],[17,28,-D-.3,D+.3],[34,45,-D-.3,D+.3],[55,L+.3,-D-.3,D+.3],
+    [11,17,-CW,CW],[28,34,-CW,CW],[45,55,-CW,D+.3],[48,55,-D-.3,-CW],
+    [32,38,CW,D-5.4],[49,55,CW,D-5.4],
+    [-2.4,0,-CW,CW],[L,L+2.4,-CW,CW]
+  ].map(([x0,x1,z0,z1])=>[L-x1,L-x0,-z1,-z0]);
+  root.userData.floorHeight=H+.15;
   return root;
 }
