@@ -726,6 +726,17 @@ function playerBlocked(position, floorLevel = 0) {
   });
   if (blockedByCampusBuilding) return true;
 
+  // Los objetos que el usuario construye en el editor 3D también pueden
+  // bloquear el recorrido si su propiedad "Bloquear el recorrido" está activa.
+  const blockedByUserScene = editableSceneRoot.children.some(object => {
+    if (object.userData.collidable === false) return false;
+    const box = new THREE.Box3().setFromObject(object);
+    if (box.max.y < 0.05 || box.min.y > 1.85) return false;
+    return map.x > box.min.x - 0.35 && map.x < box.max.x + 0.35
+      && map.y > box.min.z - 0.35 && map.y < box.max.z + 0.35;
+  });
+  if (blockedByUserScene) return true;
+
   if (prefabModel) {
     const local = prefabLocalPosition(position);
     const scale = prefabModel.scale.x || 1;
