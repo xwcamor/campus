@@ -200,7 +200,7 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 
 ## Croquis ilustrado final del usuario (2048 × 1462)
 
-- Mapa maestro: `public/data/croquis-v2.webp`; la imagen anterior se conserva en `public/data/versions/croquis-v1.webp`.
+- Mapa maestro: `public/data/croquis-v2.webp`, única imagen activa. No se mantiene una imagen anterior del campus en el repositorio.
 - La distribución previa se respalda en `public/data/versions/campus-v1.json`.
 - Sistema gráfico: `2048 × 1462`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
 - Se conservan los 44 IDs y nombres de entidades y se asignan a siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
