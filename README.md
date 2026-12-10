@@ -54,7 +54,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 - Torres representadas con diez niveles visuales, bandas, montantes, vidrio y puentes de conexión.
 - **DEP-01** es la cancha grande de fútbol con césped verde; **DEP-02** conserva su superficie de loza.
 - **PAT-01 Patio Oeste** y **PAT-02 Patio Este** son explanadas abiertas, no edificios.
-- El perímetro distingue zócalos/muros bajos, malla metálica, postes y pasos de acceso. Los tramos no confirmados son aproximaciones.
+- El perímetro se modela como muro sólido azul alineado con el trazo azul de `croquis-v2.webp`, dividido en nueve tramos para conservar cinco accesos morados. Las dimensiones son gráficas y aproximadas.
 - **PIR-01** tiene basamento, frente triangular acristalado, cubierta a dos aguas, nervios, escalinata y coronación escalonada.
 - El arbolado se representa con 225 copas instanciadas agrupadas en ocho sectores; las geometrías comparten materiales y mallas para limitar el número de llamadas de dibujo.
 - Las cubiertas solares se muestran en `SOL-02` y `SUR-03`; los arcos de `DEP-01` utilizan las coordenadas de la cancha en el lienzo actual.
