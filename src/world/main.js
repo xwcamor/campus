@@ -866,7 +866,9 @@ const clock = new THREE.Clock();
 function updatePlayer(delta) {
   if (!walking) return;
   const forward = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
-  const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  // Derecha de pantalla: perpendicular al avance y coherente con camera.lookAt().
+  // El vector anterior estaba invertido: A / flecha izquierda movían hacia la derecha.
+  const right = new THREE.Vector3(-Math.cos(yaw), 0, Math.sin(yaw));
   const forwardInput = (keyState.KeyW || keyState.ArrowUp || touchState.forward ? 1 : 0)
     - (keyState.KeyS || keyState.ArrowDown || touchState.back ? 1 : 0);
   const sideInput = (keyState.KeyD || keyState.ArrowRight || touchState.right ? 1 : 0)
