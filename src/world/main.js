@@ -728,16 +728,18 @@ function playerBlocked(position, floorLevel = 0) {
     const footprint = [-2.7, 68.7, -8.55, 8.55];
     const insidePrefab = local.x >= footprint[0] - radiusLocal && local.x <= footprint[1] + radiusLocal
       && local.z >= footprint[2] - radiusLocal && local.z <= footprint[3] + radiusLocal;
+    const stairZones = prefabModel.userData.stairZones || [];
+    const floorTwoAreas = prefabModel.userData.floorTwoAreas || [];
+    const onStair = stairZones.some(([x0, x1, direction, endZ]) => {
+      const directedZ = local.z * direction;
+      return local.x > x0 - radiusLocal && local.x < x1 + radiusLocal
+        && directedZ > 2.1 - radiusLocal && directedZ < endZ + 0.9;
+    });
+    // En el segundo nivel solo se permite caminar sobre losas o escaleras:
+    // no se puede salir de la pasarela y quedar suspendido fuera del pabellón.
+    if (floorLevel === 1 && !onStair
+      && !floorTwoAreas.some(rect => isInsideLocalRect(local, rect, -radiusLocal))) return true;
     if (insidePrefab) {
-      const stairZones = prefabModel.userData.stairZones || [];
-      const floorTwoAreas = prefabModel.userData.floorTwoAreas || [];
-      const onStair = stairZones.some(([x0, x1, direction, endZ]) => {
-        const directedZ = local.z * direction;
-        return local.x > x0 - radiusLocal && local.x < x1 + radiusLocal
-          && directedZ > 2.1 - radiusLocal && directedZ < endZ + 0.9;
-      });
-      if (floorLevel === 1 && !onStair
-        && !floorTwoAreas.some(rect => isInsideLocalRect(local, rect, -radiusLocal))) return true;
       const colliders = prefabModel.userData.colliders || [];
       const radiusSquared = radiusLocal * radiusLocal;
       for (const collider of colliders) {
