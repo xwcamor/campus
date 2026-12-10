@@ -24,6 +24,15 @@ Los respaldos de `public/data/versions/` son archivos JSON históricos, no mapas
 | `public/data/versions/` | Copias históricas inmutables de distribuciones aprobadas |
 
 
+## Alineación del pabellón prefabricado AUL-01
+
+- La referencia arquitectónica es el pabellón de dos niveles de `cxrloz-star/trabajo-final`, adaptado en `src/world/models/modular-pavilion.js`.
+- La huella del croquis AUL-01 pasó de cuatro rectángulos separados a un único polígono continuo con dos extensiones centradas para las escaleras de los extremos.
+- La geometría fuente tiene un cuerpo de 66.6 unidades locales de largo por 16.8 de fondo; con las escaleras de extremos, la envolvente es 70.8 × 16.8. Son unidades internas del modelo académico, no metros verificados.
+- Se activaron también las escaleras de extremo e intermedias del segundo piso que están definidas en el proyecto fuente.
+- La ubicación se centra en la huella AUL-01 y se aplica escala uniforme. El croquis mantiene sus coordenadas gráficas; los demás sectores y sus IDs no se alteraron.
+- La apariencia del pabellón se toma como referencia del alumno; su dimensión física definitiva debe contrastarse con fotografías o mediciones del campus.
+
 ## Detalle vegetal y objetos digitalizados
 
 La actualización de detalle conserva los 51 registros base y agrega ocho agrupaciones vegetales, para un total de 59 registros y 225 copas circulares aproximadas. Los árboles se distribuyen en los linderos norte, oeste, este y sur, los pabellones del norte, el sector deportivo, la plaza este y los patios/talleres del sur.
