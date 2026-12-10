@@ -952,32 +952,33 @@ function addStudentModularPavilion(data) {
   const element = (data.elements || []).find(item => item.id === 'AUL-01');
   if (!element?.svgBounds) return;
 
-  // La huella AUL-01 es más larga en el eje vertical del croquis.
-  // El modelo fuente mide 66 x 16.2 unidades; se gira y ajusta en planta
-  // al rectángulo existente, sin desplazar ni alterar las coordenadas del croquis.
+  // El croquis AUL-01 ahora representa el pabellón y las dos extensiones
+  // de escaleras. Se aplica una escala uniforme usando la huella completa
+  // del modelo fuente (70.8 × 16.8 unidades locales).
   const bounds = element.svgBounds;
   const position = toWorld(bounds.centerX, bounds.centerY);
-  const sourceLength = 66;
-  const sourceDepth = 16.2;
-  const scaleAlongLength = (bounds.height * MAP.scale) / sourceLength;
-  const scaleAlongDepth = (bounds.width * MAP.scale) / sourceDepth;
+  const sourceOverallLength = 70.8;
+  const sourceOverallDepth = 16.8;
+  const modelScale = (bounds.height * MAP.scale) / sourceOverallLength;
   const model = createModularPavilion(THREE, {
     position,
     rotation: Math.PI / 2,
-    scale: 1
+    scale: modelScale
   });
-  // El origen del modelo del alumno está en un extremo. Compensamos el
-  // pivote para centrarlo exactamente en el centro de AUL-01.
-  model.scale.set(scaleAlongLength, 1, scaleAlongDepth);
-  model.position.z += sourceLength * scaleAlongLength / 2;
-  model.name = 'AUL-01 · Pabellón modular · modelo académico ajustado a huella';
+  // En coordenadas locales, las extensiones de escalera van de x=-2.4 a
+  // x=68.4; su centro geométrico está en x=33. Este ajuste centra la planta.
+  model.position.z += 33 * modelScale;
+  model.name = 'AUL-01 · Pabellón prefabricado de dos niveles';
   model.userData.campusElementId = element.id;
-  model.userData.sourceStatus = 'Geometría importada; ubicación alineada al croquis; dimensiones reales por contrastar';
+  model.userData.sourceStatus = 'Modelo académico alineado con croquis; dimensiones físicas por contrastar';
   model.userData.planFit = {
     width: bounds.width,
     height: bounds.height,
-    scaleAlongLength,
-    scaleAlongDepth
+    sourceOverallLength,
+    sourceOverallDepth,
+    uniformScale: modelScale,
+    expectedWidth: sourceOverallDepth * modelScale,
+    expectedLength: sourceOverallLength * modelScale
   };
   worldRoot.add(model);
 
