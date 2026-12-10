@@ -1,3 +1,5 @@
+import { writeCampusPreview } from './campus-preview.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const VIEW_WIDTH = 2048;
 const VIEW_HEIGHT = 1462;
@@ -805,9 +807,19 @@ export function createCroquisEditor({root,initialData}) {
     svg.focus();
   }
   function close() {
+    // El JSON editado queda como previsualización de esta pestaña.
+    // Al volver al 3D recargamos la escena completa usando esos datos,
+    // sin sobrescribir public/data/campus.json ni publicar cambios.
+    const saved = writeCampusPreview(working);
     isOpen=false;
     root.hidden=true;
     document.body.classList.remove('croquis-editor-open');
+    if (saved) {
+      setStatus('JSON aplicado a la previsualización 3D. El archivo publicado no se ha modificado.');
+      window.location.reload();
+    } else {
+      setStatus('No se pudo guardar la previsualización. Descarga campus.json para conservar tus cambios.');
+    }
   }
   closeButton.addEventListener('click',close);
   root.addEventListener('keydown',event=>{
