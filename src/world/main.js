@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './world.css';
+import { createModularPavilion } from './models/modular-pavilion.js';
 
 // Mundo virtual independiente del editor del croquis.
 // Las coordenadas de campus.json son píxeles gráficos, no metros.
@@ -910,11 +911,37 @@ function installControls() {
   });
 }
 
+function addStudentModularPavilion(data) {
+  const element = (data.elements || []).find(item => item.id === 'AUL-01');
+  if (!element?.svgBounds) return;
+
+  // Se posiciona usando el centro y la huella existentes en el croquis.
+  // La escala se obtiene de la huella, NO se modifica el croquis para adaptarlo.
+  const bounds = element.svgBounds;
+  const position = toWorld(bounds.centerX, bounds.centerY);
+  const model = createModularPavilion(THREE, {
+    position,
+    rotation: 0,
+    scale: 1
+  });
+  model.name = 'AUL-01 · Pabellón modular (referencia académica)';
+  model.userData.campusElementId = element.id;
+  model.userData.sourceStatus = 'Modelo importado de repositorio académico; contraste visual pendiente';
+  worldRoot.add(model);
+
+  // Se conserva la colisión de la huella del croquis como referencia.
+  // Las piezas interiores del modelo no cambian las coordenadas fuente.
+}
+
 function buildWorld(data) {
   campusWalkBounds = getCampusPerimeterBounds(data.infrastructure || []);
   if (!campusWalkBounds) throw new Error('No se encontró el perímetro SENATI para limitar el recorrido del jugador.');
   buildGround(data);
-  for (const element of data.elements || []) createElement(element);
+  for (const element of data.elements || []) {
+    if (element.id === 'AUL-01') continue;
+    createElement(element);
+  }
+  addStudentModularPavilion(data);
   addTreeClusters(data.elements || []);
   (data.elements || []).filter(element => ['DEP-01','DEP-02'].includes(element.id)).forEach(addCourtMarkings);
   addMainGate();
