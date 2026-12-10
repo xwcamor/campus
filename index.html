@@ -53,14 +53,16 @@
         <button id="editor-flip-h" type="button">Voltear H</button>
         <button id="editor-flip-v" type="button">Voltear V</button>
         <button id="editor-draw-toggle" type="button">Dibujar tramo</button>
+        <button id="editor-import-button" type="button">Importar JSON</button>
+        <input id="editor-import-file" type="file" accept=".json,application/json" hidden>
         <button id="editor-download" type="button">Descargar campus.json</button>
         <button id="editor-close" type="button" class="editor-close">Volver al 3D</button>
       </div>
     </header>
     <div class="editor-workspace">
       <div class="editor-canvas-wrap">
-        <svg id="croquis-svg" viewBox="-60 -55 2168 1542" role="application" tabindex="0" aria-label="Editor de avenidas, circulación, muros y rejas del campus">
-          <image href="/data/croquis-v2.webp" x="0" y="0" width="2048" height="1462" preserveAspectRatio="none"></image>
+        <svg id="croquis-svg" viewBox="0 0 2048 1462" preserveAspectRatio="xMidYMid meet" role="application" tabindex="0" aria-label="Editor del croquis completo SENATI, 2048 por 1462 píxeles">
+          <image id="croquis-reference-image" href="/data/croquis-v2.webp" x="0" y="0" width="2048" height="1462" preserveAspectRatio="xMidYMid meet"></image>
         </svg>
       </div>
       <aside class="editor-sidebar">
@@ -77,6 +79,23 @@
             <option value="fence">Reja</option>
           </select>
           <input id="editor-new-name" type="text" placeholder="Nombre del tramo (opcional)">
+        </div>
+        <div id="editor-element-properties" class="editor-properties" hidden>
+          <strong>Propiedades del elemento seleccionado</strong>
+          <label for="editor-element-id">Código</label>
+          <input id="editor-element-id" type="text" readonly>
+          <label for="editor-element-name">Nombre</label>
+          <input id="editor-element-name" type="text">
+          <label for="editor-element-category">Categoría</label>
+          <input id="editor-element-category" type="text" readonly>
+          <label for="editor-element-status">Estado</label>
+          <select id="editor-element-status">
+            <option value="Confirmado por usuario">Confirmado por usuario</option>
+            <option value="Identificado en imagen">Identificado en imagen</option>
+            <option value="Por verificar">Por verificar</option>
+          </select>
+          <div id="editor-element-bounds" class="editor-element-bounds"></div>
+          <button id="editor-element-apply" type="button">Aplicar cambios</button>
         </div>
         <div id="editor-properties" class="editor-properties" hidden>
           <strong>Propiedades del tramo seleccionado</strong>
