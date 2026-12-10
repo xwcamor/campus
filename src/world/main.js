@@ -1271,6 +1271,7 @@ function createSceneObject(record = {}) {
     side: THREE.DoubleSide
   });
   const darkMaterial = new THREE.MeshStandardMaterial({ color: 0x303840, roughness: 0.82, metalness: 0.12 });
+  darkMaterial.userData.keepEditorTint = true;
   const group = new THREE.Group();
   group.name = String(record.name || (preset.label + ' ' + worldObjectSequence));
   const addPart = (width, height, depth, x, y, z, material = baseMaterial) => {
@@ -1386,13 +1387,13 @@ function loadWorldSceneData(value) {
   if (!value || typeof value !== 'object' || !Array.isArray(value.objects)) {
     throw new Error('El archivo debe contener una colección objects.');
   }
-  clearWorldSceneObjects();
   for (const item of value.objects) {
     if (!item || typeof item !== 'object' || !SCENE_OBJECT_PRESETS[item.type]) {
       throw new Error('Hay un objeto con tipo no reconocido.');
     }
-    createSceneObject(item);
   }
+  clearWorldSceneObjects();
+  for (const item of value.objects) createSceneObject(item);
   updateWorldEditorList();
   persistWorldScene();
 }
@@ -1554,8 +1555,12 @@ function installWorldEditor() {
   editorGrid = new THREE.GridHelper(100, 200, 0x4b7b98, 0x29465d);
   editorGrid.position.y = 0.015;
   editorGrid.visible = false;
-  editorGrid.material.transparent = true;
-  editorGrid.material.opacity = 0.42;
+  const gridMaterials = Array.isArray(editorGrid.material) ? editorGrid.material : [editorGrid.material];
+  gridMaterials.forEach(material => {
+    material.transparent = true;
+    material.opacity = 0.42;
+    material.depthWrite = false;
+  });
   worldRoot.add(editorGrid);
 
   transformControls = new TransformControls(camera, renderer.domElement);
@@ -1610,7 +1615,7 @@ function installWorldEditor() {
     const color = event.target.value;
     selectedWorldObject.userData.worldObjectColor = color;
     selectedWorldObject.traverse(child => {
-      if (child.isMesh && child.material && child.material.color && child.material !== sceneEditorDarkMaterial) {
+      if (child.isMesh && child.material && child.material.color && !child.material.userData.keepEditorTint) {
         child.material.color.set(color);
       }
     });
@@ -1653,7 +1658,6 @@ function clearInputs() {
   lookPointer = null;
 }
 
-const sceneEditorDarkMaterial = new THREE.MeshStandardMaterial({ color: 0x303840, roughness: 0.82, metalness: 0.12 });
 
 async function start() {
   try {
