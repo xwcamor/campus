@@ -612,40 +612,6 @@ function buildGround(data) {
   addInfrastructure(data.infrastructure || []);
 }
 
-function addDecorativeCampusItems() {
-  // Señales básicas de orientación; los puntos se revisarán con fotos del campus.
-  const signMaterial = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.7 });
-  const signBase = new THREE.MeshStandardMaterial({ color: 0x27343d, metalness: 0.45, roughness: 0.55 });
-  const signPositions = [[400, 590, 'SERVICIOS'], [1100, 590, 'ZONA CENTRAL'], [1710, 590, 'TALLERES']];
-  for (const [x, y, label] of signPositions) {
-    const p = toWorld(x, y);
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 0.12), signBase);
-    post.position.set(p.x, 1.05, p.z);
-    post.castShadow = true;
-    worldRoot.add(post);
-    const board = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.55, 0.12), signMaterial);
-    board.position.set(p.x, 2.0, p.z);
-    board.castShadow = true;
-    worldRoot.add(board);
-    const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 128;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#07539a';
-    ctx.fillRect(0, 0, 512, 128);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 48px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(label, 256, 66);
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 0.48), new THREE.MeshBasicMaterial({ map: texture }));
-    face.position.set(p.x, 2.0, p.z + 0.07);
-    worldRoot.add(face);
-  }
-}
-
 function createPlayer() {
   const avatar = new THREE.Group();
   avatar.name = 'Jugador local SENATI';
@@ -950,7 +916,7 @@ function buildWorld(data) {
   addTreeClusters(data.elements || []);
   (data.elements || []).filter(element => ['DEP-01','DEP-02'].includes(element.id)).forEach(addCourtMarkings);
   addMainGate();
-  addDecorativeCampusItems();
+  // La señalética ambiental se añadirá cuando el usuario confirme sus ubicaciones.
   createInstancedDetails();
   collectCollisionFootprints(data.elements || []);
   createStreetLights(data.infrastructure || []);
