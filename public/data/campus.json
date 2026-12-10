@@ -3276,25 +3276,9 @@
       ],
       "width": 0.58,
       "surface": "concrete",
-      "color": "#f39a23",
-      "surfaceArea": [
-        [
-          83,
-          54
-        ],
-        [
-          1945,
-          54
-        ],
-        [
-          1945,
-          78
-        ],
-        [
-          83,
-          78
-        ]
-      ]
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
     },
     {
       "id": "ACE-AV-INDUSTRIAL",
@@ -3313,25 +3297,9 @@
       ],
       "width": 0.58,
       "surface": "concrete",
-      "color": "#f39a23",
-      "surfaceArea": [
-        [
-          1945,
-          78
-        ],
-        [
-          1974,
-          78
-        ],
-        [
-          1974,
-          1357
-        ],
-        [
-          1945,
-          1357
-        ]
-      ]
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
     },
     {
       "id": "ACE-CA-ISIDRO",
@@ -3350,25 +3318,9 @@
       ],
       "width": 0.58,
       "surface": "concrete",
-      "color": "#f39a23",
-      "surfaceArea": [
-        [
-          83,
-          1357
-        ],
-        [
-          1945,
-          1357
-        ],
-        [
-          1945,
-          1383
-        ],
-        [
-          83,
-          1383
-        ]
-      ]
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
     },
     {
       "id": "ACE-AV-ALFREDO",
@@ -3387,25 +3339,9 @@
       ],
       "width": 0.58,
       "surface": "concrete",
-      "color": "#f39a23",
-      "surfaceArea": [
-        [
-          56,
-          78
-        ],
-        [
-          83,
-          78
-        ],
-        [
-          83,
-          1357
-        ],
-        [
-          56,
-          1357
-        ]
-      ]
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
     },
     {
       "id": "MUR-NORTE",
