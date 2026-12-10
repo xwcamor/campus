@@ -98,6 +98,16 @@ El acceso principal 3D existente se centró en la apertura oeste superior (X≈1
 
 El perfil visual del muro (azul SENATI, altura y espesor modelados existentes) se mantiene; este ajuste corrige ubicación y continuidad de los tramos, no afirma dimensiones físicas en metros.
 
+
+## Editor del croquis: imagen, selección e importación
+
+- El lienzo SVG del editor utiliza el `viewBox` exacto `0 0 2048 1462`, igual a las dimensiones de `croquis-v2.webp`; la imagen se escala manteniendo su proporción (`xMidYMid meet`).
+- El editor no cubre la referencia con una máscara gris exterior ni calcula un contorno a partir de cuatro segmentos parciales del muro. La imagen contiene las avenidas, flechas, cruces, veredas y rótulos, y se conserva íntegra como fondo.
+- Las huellas de `elements` y los tramos de `infrastructure` se dibujan en capas seleccionables. La lista permite seleccionar ambos tipos.
+- Las propiedades de un edificio o área se muestran solo después de seleccionarlo. Las propiedades de infraestructura se muestran solo después de seleccionar un tramo.
+- La importación acepta un `campus.json` con `elements` e `infrastructure`; valida IDs, puntos y la referencia de lienzo 2048 × 1462. Si el JSON referencia otra imagen o dimensiones, se rechaza para evitar desalineaciones.
+- Importar reemplaza la distribución de trabajo dentro del editor; no modifica GitHub ni el archivo de la aplicación hasta exportar el JSON. La acción se puede deshacer.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
