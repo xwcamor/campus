@@ -4,23 +4,46 @@
 
 - Fuente visual vigente: imagen final suministrada por el usuario, con lienzo **2048 × 1462 píxeles**.
 - Ruta única esperada para el recurso del visor: `public/data/croquis-v2.webp`.
-- Inventario de esta rama: **51 elementos** y **19 tramos de infraestructura**.
-- Estados: 17 confirmados por el usuario, 32 identificados en la imagen y 2 por verificar.
+- Inventario de esta rama: **59 registros de elementos** y **19 tramos de infraestructura**.
+- Estados: 17 confirmados por el usuario, 40 identificados en la imagen y 2 por verificar.
+- El detalle vegetal contiene **225 copas aproximadas**, agrupadas en ocho registros para facilitar su edición por sector.
 - Escala métrica: no definida (`metricScale: null`).
 - Georreferenciación: no realizada (`georeferenced: false`).
 
-Los respaldos de `public/data/versions/` son archivos JSON históricos, no mapas alternativos. Las imágenes anteriores del campus se retiraron y no hay fallback a otro mapa. El binario de la imagen final todavía debe incorporarse a `public/data/croquis-v2.webp` para que el visor la muestre.
+Los respaldos de `public/data/versions/` son archivos JSON históricos, no mapas alternativos. La imagen `public/data/croquis-v2.webp` ya está incorporada a `main` y es la referencia visual activa. Es un croquis ilustrado de vista superior, no una fotografía satelital ni un levantamiento topográfico.
 
 ## Archivos y responsabilidades
 
 | Ruta | Responsabilidad |
 | --- | --- |
-| `public/data/campus.json` | Inventario, nombres, categorías, huellas y estados de los espacios |
-| `public/data/croquis-v2.webp` | Ruta del croquis final 2048 × 1462; binario pendiente de incorporar a esta rama |
+| `public/data/campus.json` | Inventario, nombres, categorías, huellas, árboles y estados de los espacios |
+| `public/data/croquis-v2.webp` | Croquis ilustrado activo de 2048 × 1462 píxeles, incorporado a `main` |
 | `src/main.js` | Escena Three.js, construcción de volúmenes y controles |
 | `src/style.css` | Interfaz y adaptación a pantallas |
 | `scripts/validate-campus-data.mjs` | Validación estática del archivo de distribución |
 | `public/data/versions/` | Copias históricas inmutables de distribuciones aprobadas |
+
+
+## Detalle vegetal y objetos digitalizados
+
+La actualización de detalle conserva los 51 registros base y agrega ocho agrupaciones vegetales, para un total de 59 registros y 225 copas circulares aproximadas. Los árboles se distribuyen en los linderos norte, oeste, este y sur, los pabellones del norte, el sector deportivo, la plaza este y los patios/talleres del sur.
+
+Cada copa usa una geometría circular con radio gráfico de aproximadamente **7–10 píxeles** (diámetro gráfico de 14–20 píxeles). Las posiciones X/Y y radios proceden de lectura visual de la ilustración y permanecen marcadas como **Identificado en imagen**. No se deben interpretar como conteo botánico certificado ni como diámetros reales de árboles.
+
+| Agrupación | Copas | Extensión de la agrupación (px) |
+| --- | ---: | ---: |
+| ARB-NORTE | 29 | 1832 × 57 |
+| ARB-OESTE | 19 | 20 × 1157 |
+| ARB-ESTE | 23 | 20 × 1156 |
+| ARB-SUR | 36 | 1825 × 16 |
+| ARB-PABELLONES | 60 | 761 × 392 |
+| ARB-DEPORTES | 18 | 463 × 294 |
+| ARB-PLAZA-ESTE | 17 | 286 × 144 |
+| ARB-SUR-INTERIOR | 23 | 1717 × 25 |
+
+Las agrupaciones son objetos editables en el editor 2D; en Three.js las copas y troncos se dibujan mediante instancias compartidas para reducir llamadas de renderizado. También se habilitó la representación de paneles solares en SOL-02 y SUR-03 y se reubicaron los arcos de fútbol de DEP-01 según la huella actual de la cancha.
+
+Se conservó el estado anterior en public/data/versions/campus-v2.0-before-detail-pass.json antes de actualizar la distribución activa.
 
 ## Regla de coordenadas
 
