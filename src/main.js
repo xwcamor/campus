@@ -72,10 +72,6 @@ const mats = {
   cir: new THREE.MeshStandardMaterial({ color: 0x477eaa, roughness: 0.75 })
 };
 const matGreen = new THREE.MeshStandardMaterial({ color: 0x70a66b, roughness: 1 });
-const matTreeCanopy = new THREE.MeshStandardMaterial({ color: 0x3d813d, roughness: 1 });
-const matTreeTrunk = new THREE.MeshStandardMaterial({ color: 0x755039, roughness: 1 });
-const treeTrunkGeometry = new THREE.CylinderGeometry(0.055, 0.085, 0.52, 7);
-const treeCrownGeometry = new THREE.SphereGeometry(1, 10, 8);
 const matTurf = new THREE.MeshStandardMaterial({ color: 0x318d4f, roughness: 1 });
 const matCourt = new THREE.MeshStandardMaterial({ color: 0x969d9f, roughness: 0.96 });
 const matPaving = new THREE.MeshStandardMaterial({ color: 0xe7d5b3, roughness: 0.96 });
@@ -462,41 +458,17 @@ function addEditorCarElement(el){
   }
   layerGroups.roadsInterior.add(vehicle);
 }
-function addEditorDoorElement(el){
-  const b=editorElementBounds(el);if(!b)return;
-  const p=world(b.centerX,b.centerY),mapW=Math.max(.42,b.width*VIEW.scale),mapH=Math.max(.42,b.height*VIEW.scale);
-  const length=Math.max(.75,Math.max(mapW,mapH));
-  const door=new THREE.Group();door.name=el.name||el.id;
-  door.position.set(p.x,0,p.z);door.rotation.y=orientationYaw(el.orientation||'west');
-  const blue=new THREE.MeshStandardMaterial({color:0x07539a,roughness:.56,metalness:.12});
-  const dark=new THREE.MeshStandardMaterial({color:0x173b5d,roughness:.56});
-  const glass=new THREE.MeshStandardMaterial({color:0x95cce3,transparent:true,opacity:.6});
-  const leaf=new THREE.Mesh(new THREE.BoxGeometry(length,2.12,.12),blue);
-  leaf.position.y=1.06;leaf.castShadow=true;leaf.userData.element=el;pickables.push(leaf);door.add(leaf);
-  for(const x of [-length/2,length/2]){
-    const post=new THREE.Mesh(new THREE.BoxGeometry(.10,2.28,.18),dark);
-    post.position.set(x,1.14,0);door.add(post);
-  }
-  const header=new THREE.Mesh(new THREE.BoxGeometry(length+.16,.12,.2),dark);
-  header.position.y=2.28;door.add(header);
-  const windowPane=new THREE.Mesh(new THREE.BoxGeometry(length*.38,.55,.025),glass);
-  windowPane.position.set(0,1.48,-.073);door.add(windowPane);
-  layerGroups.buildings.add(door);
-}
-
 function addElement(el) {
   if (el.id === 'COM-02' || el.id === 'MON-01' || el.category === 'lamp') return; // Marcador del croquis; no es geometría del mundo 3D. // sub-área dentro de IND-01 / punto ornamental
   if(el.category==='car'){addEditorCarElement(el);return;}
-  if(el.category==='access'){addEditorDoorElement(el);return;}
-  const isTree = el.category === 'tree';
-  const isGreen = el.category === 'ver' || isTree;
+  const isGreen = el.category === 'ver';
   const isSports = el.category === 'dep';
   const isCourtyard = el.category === 'pat' || ['PAT-01','PAT-02'].includes(el.id);
   const isParking = el.id === 'EST-02';
   const isSoccer = el.id === 'DEP-01';
   const group = isParking ? layerGroups.roadsInterior : isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
   const h = (isCourtyard || isParking) ? 0.12 : heightFor(el);
-  const material = isParking ? matRoad : isCourtyard ? matPaving : isSoccer ? matTurf : isTree ? matTreeCanopy : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
+  const material = isParking ? matRoad : isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
 
   if(el.id==='PIR-01'){
     addPyramidBuilding(el,group);
@@ -505,7 +477,6 @@ function addElement(el) {
     return;
   }
   const primitives = (el.shape || []).filter(s => ['r','p','c'].includes(s[0]));
-  if(isTree)return; // Las copas se dibujan como instancias compartidas para mantener el rendimiento.
   if(el.id!=='COM-01'){
     for (const s of primitives) {
       let sh;
@@ -616,27 +587,6 @@ const croquisEditor = createCroquisEditor({
 });
 document.querySelector('#edit-croquis').onclick = () => croquisEditor.open();
 data.elements.forEach(addElement);
-function addTreeClusters(elements){
-  const trees=elements.filter(el=>el.category==='tree').flatMap(el=>(el.shape||[]).filter(shape=>shape[0]==='c'));
-  if(!trees.length)return;
-  const trunks=new THREE.InstancedMesh(treeTrunkGeometry,matTreeTrunk,trees.length);
-  const crowns=new THREE.InstancedMesh(treeCrownGeometry,matTreeCanopy,trees.length);
-  const marker=new THREE.Object3D();
-  trees.forEach((shape,index)=>{
-    const p=world(Number(shape[1]),Number(shape[2]));
-    const radius=Math.max(.18,Number(shape[3])*VIEW.scale);
-    marker.position.set(p.x,.26,p.z);marker.rotation.set(0,0,0);marker.scale.set(1,1,1);marker.updateMatrix();
-    trunks.setMatrixAt(index,marker.matrix);
-    marker.position.set(p.x,.72,p.z);marker.scale.set(radius,radius*.78,radius);marker.updateMatrix();
-    crowns.setMatrixAt(index,marker.matrix);
-  });
-  trunks.instanceMatrix.needsUpdate=true;crowns.instanceMatrix.needsUpdate=true;
-  trunks.castShadow=true;trunks.receiveShadow=true;crowns.castShadow=true;crowns.receiveShadow=true;
-  trunks.computeBoundingSphere();crowns.computeBoundingSphere();
-  trunks.name='Troncos · árboles del campus';crowns.name='Copas · árboles del campus';
-  layerGroups.green.add(trunks,crowns);
-}
-addTreeClusters(data.elements);
 addTowerConnections();
 // COM-02 se identifica dentro de IND-01: no se levanta como edificio separado.
 const comedor = data.elements.find(e => e.id === 'COM-02');
@@ -817,71 +767,8 @@ function renderInfrastructure(items=[]){
   }
   renderRoadJunctions(items);
   renderWallJunctions(items);
-  const p=world(134,568),entry=makeLabel('INGRESO PRINCIPAL');
-  entry.position.set(p.x+1.2,3.3,p.z);layerGroups.details.add(entry);labels.push(entry);
 }
 
-function addCampusMainGate(){
-  const center=world(134,568),gate=new THREE.Group();
-  gate.name='Acceso principal SENATI · alineado con puerta oeste del croquis';
-  gate.position.set(center.x,0,center.z);gate.rotation.y=Math.PI/2;gate.scale.set(.5,1,1);campus.add(gate);
-  const blue=new THREE.MeshStandardMaterial({color:0x07539a,roughness:.55,metalness:.18});
-  const darkBlue=new THREE.MeshStandardMaterial({color:0x0c2f57,roughness:.5,metalness:.25});
-  const glass=new THREE.MeshStandardMaterial({color:0x9fd4eb,transparent:true,opacity:.34,roughness:.14,metalness:.16});
-  const steel=new THREE.MeshStandardMaterial({color:0x202a33,roughness:.5,metalness:.55});
-  const white=new THREE.MeshStandardMaterial({color:0xf1f4f7,roughness:.7});
-  const yellow=new THREE.MeshStandardMaterial({color:0xf2c230,roughness:.6});
-  const red=new THREE.MeshStandardMaterial({color:0xd62f37,roughness:.55});
-  const box=(name,material,w,h,d,x,y,z,parent=gate)=>{
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
-    mesh.name=name;mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
-  };
-  const half=2.72;
-  for(const x of [-half,half]){
-    box('Columna azul de ingreso',blue,.34,3.35,.42,x,1.675,0);
-    box('Remate de columna SENATI',darkBlue,.46,.14,.54,x,3.42,0);
-  }
-  box('Viga superior pórtico SENATI',blue,half*2+.3,.34,.46,0,3.25,0);
-  box('Franja dorada del pórtico',yellow,half*2+.18,.055,.48,0,3.04,0);
-  const booth=new THREE.Group();booth.name='Caseta de vigilancia';booth.position.set(-3.72,0,1.72);gate.add(booth);
-  box('Piso caseta',white,1.62,.12,1.95,0,.06,0,booth);
-  box('Techo caseta azul',blue,1.76,.18,2.08,0,2.55,0,booth);
-  for(const [x,z] of [[-.76,-.92],[.76,-.92],[-.76,.92],[.76,.92]])box('Pilar caseta',blue,.13,2.42,.13,x,1.29,z,booth);
-  box('Vidrio frontal caseta',glass,1.42,1.18,.045,0,1.76,-.92,booth);
-  box('Vidrio lateral caseta',glass,.045,1.18,1.62,.76,1.76,0,booth);
-  box('Mostrador de vigilancia',darkBlue,1.38,.12,.42,0,1.04,-.60,booth);
-  box('Monitor de cámaras',steel,.36,.26,.025,.47,1.65,-.88,booth);
-  const doorPivot=new THREE.Group();doorPivot.name='Bisagra puerta peatonal';doorPivot.position.set(-1.72,0,-.16);gate.add(doorPivot);
-  box('Puerta peatonal azul',blue,1.02,2.08,.10,.51,1.04,0,doorPivot);
-  box('Visor puerta peatonal',glass,.62,.72,.018,.51,1.38,-.058,doorPivot);
-  box('Manija puerta peatonal',yellow,.045,.22,.035,.91,1.08,-.07,doorPivot);
-  box('Marco puerta peatonal',darkBlue,.11,2.22,.12,-1.77,1.11,-.16);
-  box('Dintel puerta peatonal',darkBlue,1.16,.12,.14,-1.19,2.22,-.16);
-  const carGate=new THREE.Group();carGate.name='Portón vehicular corredizo';carGate.position.set(.12,0,-.12);gate.add(carGate);
-  box('Marco portón vehicular superior',blue,2.34,.12,.13,1.17,2.2,0,carGate);
-  box('Marco portón vehicular inferior',blue,2.34,.12,.13,1.17,.12,0,carGate);
-  box('Marco portón lateral',blue,.12,2.08,.13,2.32,1.12,0,carGate);
-  for(let i=0;i<=12;i++)box('Barrote portón vehicular',steel,.045,1.94,.055,.08+i*.18,1.12,-.02,carGate);
-  const boomPivot=new THREE.Group();boomPivot.name='Bisagra pluma vehicular';boomPivot.position.set(2.55,.14,-.72);gate.add(boomPivot);
-  box('Base de pluma',yellow,.38,.25,.38,0,0,0,boomPivot);
-  box('Poste pluma',steel,.12,.86,.12,0,.52,0,boomPivot);
-  box('Brazo pluma',white,2.1,.10,.11,-1.02,.98,0,boomPivot);
-  for(let i=0;i<5;i++)box('Franja roja de pluma',red,.19,.105,.12,-1.82+i*.4,.98,0,boomPivot);
-  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=190;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#07539a';ctx.fillRect(0,0,1200,190);
-  ctx.strokeStyle='#f2c230';ctx.lineWidth=8;ctx.strokeRect(6,6,1188,178);
-  ctx.fillStyle='#fff';ctx.font='900 106px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('INGRESO SENATI',600,96);
-  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.6,.72),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
-  sign.name='Letrero INGRESO SENATI';sign.position.set(0,3.43,-.31);sign.rotation.y=Math.PI;gate.add(sign);
-  const tag=makeLabel('ACCESO PRINCIPAL · SENATI');tag.position.set(0,4.45,-.55);tag.scale.set(5.4,.62,1);gate.add(tag);labels.push(tag);
-  gate.userData.open=false;gate.userData.vehicleOpen=false;
-  gate.userData.toggle=()=>{gate.userData.open=!gate.userData.open;doorPivot.rotation.y=gate.userData.open?Math.PI/2:0;};
-  gate.userData.toggleVehicle=()=>{gate.userData.vehicleOpen=!gate.userData.vehicleOpen;carGate.position.x=gate.userData.vehicleOpen?2.45:.12;boomPivot.rotation.z=gate.userData.vehicleOpen?-Math.PI/2:0;};
-  window.toggleCampusGate=gate.userData.toggle;window.toggleCampusVehicleGate=gate.userData.toggleVehicle;
-}
-
-addCampusMainGate();
 renderInfrastructure(data.infrastructure||[]);
 
 // El arbolado vigente procede exclusivamente de las ocho agrupaciones del inventario y su render instanciado.
@@ -989,8 +876,6 @@ document.querySelector('#walk').onclick=()=>setWalking(!walking);
 document.querySelector('#m-walk').onclick=()=>setWalking(!walking);
 document.querySelector('#walk-exit').onclick=()=>setWalking(false);
 walkCameraButton.addEventListener('click',togglePlayerCamera);
-document.querySelector('#walk-gate').addEventListener('click',()=>window.toggleCampusGate?.());
-document.querySelector('#walk-vehicle-gate').addEventListener('click',()=>window.toggleCampusVehicleGate?.());
 renderer.domElement.addEventListener('pointerdown',event=>{
   if(!walking||(event.pointerType==='mouse'&&event.button!==0))return;
   lookPointer=event.pointerId;lastLookX=event.clientX;lastLookY=event.clientY;
@@ -1019,8 +904,6 @@ for(const btn of moveButtons){
 const keys={};
 const movementKeys=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']);
 addEventListener('keydown',event=>{
-  if(event.code==='KeyG'){window.toggleCampusGate?.();return;}
-  if(event.code==='KeyH'){window.toggleCampusVehicleGate?.();return;}
   if(event.code==='KeyV'&&walking){togglePlayerCamera();event.preventDefault();return;}
   if(movementKeys.has(event.code)){keys[event.code]=true;if(walking&&event.code.startsWith('Arrow'))event.preventDefault();}
 });
@@ -1232,6 +1115,15 @@ const playerObstacles=data.elements.filter(element=>solidCategories.has(element.
   .flatMap(element=>(element.shape||[]).filter(shape=>['r','gl','grs','saw','sol'].includes(shape[0]))
     .map(shape=>({x:Number(shape[1]),y:Number(shape[2]),width:Number(shape[3]),height:Number(shape[4])})))
   .filter(rect=>[rect.x,rect.y,rect.width,rect.height].every(Number.isFinite));
+const playerStreetSegments=(data.infrastructure||[])
+  .filter(feature=>feature.type==='road'&&Array.isArray(feature.points)&&feature.points.length>=2)
+  .flatMap(feature=>{
+    const halfWidthPx=(Number(feature.width)||.85)/(VIEW.scale*2);
+    return feature.points.slice(1).map((point,index)=>({
+      ax:Number(feature.points[index][0]),ay:Number(feature.points[index][1]),
+      bx:Number(point[0]),by:Number(point[1]),halfWidthPx
+    })).filter(segment=>[segment.ax,segment.ay,segment.bx,segment.by].every(Number.isFinite));
+  });
 function playerBlocked(position){
   const mapX=position.x/VIEW.scale+VIEW.cx,mapY=position.z/VIEW.scale+VIEW.cy;
   // Límites físicos visuales del perímetro azul actualizado en el croquis.
@@ -1245,7 +1137,16 @@ function playerBlocked(position){
   if(mapY>1330&&!southGate)return true;
 
   const margin=7;
-  return playerObstacles.some(rect=>mapX>rect.x-margin&&mapX<rect.x+rect.width+margin&&mapY>rect.y-margin&&mapY<rect.y+rect.height+margin);
+  if(playerObstacles.some(rect=>mapX>rect.x-margin&&mapX<rect.x+rect.width+margin&&mapY>rect.y-margin&&mapY<rect.y+rect.height+margin))return true;
+  const playerRadiusPx=5;
+  return playerStreetSegments.some(segment=>{
+    const dx=segment.bx-segment.ax,dy=segment.by-segment.ay;
+    const lengthSquared=dx*dx+dy*dy;
+    const t=lengthSquared>0?Math.max(0,Math.min(1,((mapX-segment.ax)*dx+(mapY-segment.ay)*dy)/lengthSquared)):0;
+    const ox=mapX-(segment.ax+dx*t),oy=mapY-(segment.ay+dy*t);
+    const limit=segment.halfWidthPx+playerRadiusPx;
+    return ox*ox+oy*oy<=limit*limit;
+  });
 }
 const clock=new THREE.Clock();
 function animate(){
