@@ -23,6 +23,7 @@ Estas reglas se aplican a cualquier asistente de IA, agente de programación o c
 - Conservar los estados `Confirmado por usuario`, `Identificado en imagen` y `Por verificar`; no convertir una inferencia visual en un dato confirmado.
 - Separar la ubicación/transformación de cada edificio de su geometría 3D. Un ajuste de ubicación no debe obligar a remodelar el edificio.
 - No copiar aplicaciones completas de los repositorios de alumnos dentro de este proyecto. Reutilizar componentes o modelos aislados, documentar su origen y adaptar sus coordenadas, materiales y controles a la escena principal.
+- `AUL-01` usa el modelo modular de dos niveles adaptado desde `cxrloz-star/trabajo-final`. Su huella en `campus.json` debe representar el cuerpo continuo y las salidas de escalera de sus extremos; el modelo 3D se escala uniformemente desde esa huella. No generar a la vez un bloque genérico duplicado para `AUL-01`.
 
 ## 3. Validación obligatoria antes de publicar
 
