@@ -94,7 +94,7 @@ Se midió directamente `croquis_q78.webp` (2048 × 1462), que es la imagen activ
 
 Se alinearon los muros con ese trazo y se conservaron los cinco accesos morados como interrupciones: dos en el oeste (Y≈539–597 y 1064–1122), dos en el este (los mismos intervalos) y uno en el sur (X≈590–648). El muro este se dividió en tres elementos para respetar sus dos accesos.
 
-El acceso principal 3D existente se centró en la apertura oeste superior (X≈134, Y≈568) y se redujo a la mitad en su eje longitudinal para ajustarlo al vano ilustrado. Los límites de colisión del modo Recorrer también siguen el nuevo perímetro y dejan libres los pasos.
+El acceso principal 3D existente se centró en la apertura oeste superior (X≈134, Y≈568) y se redujo a la mitad en su eje longitudinal para ajustarlo al vano ilustrado. El modo Recorrer limita el centro del jugador al interior del perímetro completo; las aberturas dibujadas de los portones no permiten salir a las avenidas exteriores.
 
 El perfil visual del muro (azul SENATI, altura y espesor modelados existentes) se mantiene; este ajuste corrige ubicación y continuidad de los tramos, no afirma dimensiones físicas en metros.
 
@@ -306,7 +306,7 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - El modo Recorrer ya no depende de Pointer Lock. Inicia en tercera persona, centra la cámara detrás del avatar y sigue su desplazamiento.
 - Escritorio: WASD/flechas para moverse, Shift para correr, arrastrar con el mouse para girar la cámara y V para alternar primera/tercera persona.
 - Móvil: cruceta táctil para moverse, arrastrar sobre el escenario para mirar y botón de cámara para cambiar perspectiva.
-- El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados. Los límites de colisión del perímetro corresponden al muro azul actual y permiten atravesar los cinco pasos morados.
+- El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados y permanece dentro de los límites calculados desde el muro azul actual. Los cinco pasos morados se conservan visualmente, pero no permiten salir caminando hacia las avenidas.
 - El ingreso principal 3D se centra en la abertura oeste superior (X≈134, Y≈568), perpendicular al muro. Incluye caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H); su anchura se ajustó al marcador morado.
 - Las cuatro circulaciones interiores comparten ancho `0.82` en unidades de escena; el validador comprueba que ese valor sea uniforme.
 - La imagen final del usuario debe agregarse en `public/data/croquis-v2.webp`; los mapas antiguos no deben restaurarse ni configurarse como fallback.
