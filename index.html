@@ -56,6 +56,7 @@
         <button id="editor-import-button" type="button">Importar JSON</button>
         <input id="editor-import-file" type="file" accept=".json,application/json" hidden>
         <button id="editor-download" type="button">Descargar campus.json</button>
+        <button id="editor-discard-preview" type="button" title="Descartar la vista previa y volver al JSON publicado">Restaurar JSON publicado</button>
         <button id="editor-close" type="button" class="editor-close">Volver al 3D</button>
       </div>
     </header>
@@ -69,6 +70,7 @@
         <div class="editor-instructions">
           <strong>Editor de campus</strong>
           <p>Selecciona cualquier objeto. Arrastra para mover; usa los tiradores para redimensionar o girar. Flechas: mover 1 px; Shift + flechas: 10 px; Alt: ajuste fino. Los extremos de pistas, muros y rejas se ajustan a uniones cercanas.</p>
+          <p>Al pulsar «Volver al 3D», la escena se reconstruye con este JSON como previsualización temporal. No se modifica el archivo publicado. Usa «Descargar campus.json» para conservarlo o «Restaurar JSON publicado» para descartarlo.</p>
         </div>
         <div class="editor-add-tools">
           <label for="editor-new-type">Dibujar objeto</label>
