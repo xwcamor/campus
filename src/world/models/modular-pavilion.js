@@ -62,7 +62,7 @@ export function createModularPavilion(THREE, options = {}) {
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));
     mesh.position.set(x,y,z);mesh.rotation.y=ry;floors[f].add(mesh);
   }
-  const rooms=[],zones=[];
+  const rooms=[],zones=[],doors=[];
   function room(f,i,s,lab){
     const x0=sx(i),x1=x0+W,X=u=>s>0?x1-u:x0+u,Z=v=>s*(CW+v);
     const Q=(m,u0,u1,y0,y1,v0,v1)=>R(f,m,X(u0),X(u1),y0,y1,Z(v0),Z(v1));
@@ -219,6 +219,27 @@ export function createModularPavilion(THREE, options = {}) {
     const doorZ=r.Z(0);
     label(r.f,'SALIDA',r.X(.86),2.42,doorZ,r.s>0?Math.PI:0,.82,.23,'#176b45');
     label(r.f,'ZONA SEGURA',r.X(1.82),1.55,doorZ,r.s>0?Math.PI:0,.92,.22,'#f0eee5','#1d3d4c');
+
+    // Puerta de aula abatible: arranca abierta como en el proyecto del alumno.
+    const direction=Math.sign(r.X(1)-r.X(0))||1;
+    const hinge=new THREE.Group();
+    const hingeX=r.X(.4),hingeZ=r.s*CW,width=.9;
+    hinge.position.set(hingeX,0,hingeZ);
+    const closedAngle=direction>0?0:Math.PI;
+    const openAngle=Math.atan2(-r.s,0);
+    const panel=new THREE.Group();
+    const leaf=new THREE.Mesh(new THREE.BoxGeometry(width,2.12,.065),material(0x315f9e,.52,.2));
+    leaf.position.set(width/2,1.06,0);leaf.castShadow=true;panel.add(leaf);
+    const glassPane=new THREE.Mesh(new THREE.BoxGeometry(width*.56,.66,.018),material(0xbfe4f7,.18,.24));
+    glassPane.position.set(width/2,1.49,.042);panel.add(glassPane);
+    const handle=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),material(0xd9dde2,.25,.9));
+    handle.position.set(width-.14,1.02,.07);panel.add(handle);
+    hinge.add(panel);hinge.rotation.y=openAngle;floors[r.f].add(hinge);
+    doors.push({
+      floor:r.f,x:hingeX,z:hingeZ,direction,width,hinge,panel,
+      closedAngle,openAngle,progress:1,open:true,
+      collider:{floor:r.f,minX:Math.min(hingeX,hingeX+direction*width),maxX:Math.max(hingeX,hingeX+direction*width),minZ:hingeZ-.075,maxZ:hingeZ+.075,door:true}
+    });
   }
   for(const f of [0,1]){
     const group=floors[f];
@@ -346,6 +367,7 @@ export function createModularPavilion(THREE, options = {}) {
   root.userData.colliders=colliders;
   root.userData.rooms=rooms;
   root.userData.stairZones=zones;
+  root.userData.doors=doors;
   root.userData.floorTwoAreas=[
     [-.3,11,-D-.3,D+.3],[17,28,-D-.3,D+.3],[34,45,-D-.3,D+.3],[55,L+.3,-D-.3,D+.3],
     [11,17,-CW,CW],[28,34,-CW,CW],[45,55,-CW,D+.3],[48,55,-D-.3,-CW],
