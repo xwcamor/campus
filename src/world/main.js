@@ -1,3 +1,4 @@
+import { readCampusPreview } from '../campus-preview.js';
 import * as THREE from 'three';
 import './world.css';
 import { createModularPavilion } from './models/modular-pavilion.js';
@@ -1171,7 +1172,8 @@ async function start() {
   try {
     const response = await fetch('/data/campus.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('No se pudo cargar public/data/campus.json (' + response.status + ').');
-    campusData = await response.json();
+    const publishedCampusData = await response.json();
+    campusData = readCampusPreview(publishedCampusData);
     if (!Array.isArray(campusData.elements) || !Array.isArray(campusData.infrastructure)) {
       throw new Error('El inventario del campus no contiene elements e infrastructure.');
     }
