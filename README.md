@@ -85,7 +85,7 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 
 - Única referencia activa: `public/data/croquis-v2.webp` (2048 × 1462), croquis ilustrado final del usuario.
 - Las versiones JSON de `public/data/versions/` son respaldos de datos, no mapas alternativos.
-- Fuente original v2: `public/data/versions/croquis-v2-original.webp`.
+- No se conserva una copia visual alternativa del croquis en `public/data/versions/`.
 - Datos anteriores: `public/data/versions/campus-v1.json`.
 - Las cuatro pistas interiores mantienen ancho uniforme de 0.82 unidades de escena.
 
