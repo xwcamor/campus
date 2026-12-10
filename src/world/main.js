@@ -52,7 +52,7 @@ const mats = {
   campus: new THREE.MeshStandardMaterial({ color: 0xe4d3b1, roughness: 1 }),
   road: new THREE.MeshStandardMaterial({ color: 0x424a51, roughness: 0.98 }),
   roadLine: new THREE.MeshStandardMaterial({ color: 0xecece5, roughness: 0.9 }),
-  sidewalk: new THREE.MeshStandardMaterial({ color: 0xc6c4bb, roughness: 1 }),
+  sidewalk: new THREE.MeshStandardMaterial({ color: 0xf2b51f, roughness: 0.96 }),
   green: new THREE.MeshStandardMaterial({ color: 0x5c9953, roughness: 1 }),
   court: new THREE.MeshStandardMaterial({ color: 0x898f91, roughness: 0.96 }),
   turf: new THREE.MeshStandardMaterial({ color: 0x287b42, roughness: 1 }),
