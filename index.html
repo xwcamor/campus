@@ -46,7 +46,7 @@
   </aside>
   <section id="croquis-editor" hidden aria-label="Editor del croquis">
     <header class="editor-toolbar">
-      <div class="editor-title"><strong>Editor de infraestructura</strong><span>Avenidas · circulación · muros · rejas</span></div>
+      <div class="editor-title"><strong>Editor de croquis</strong><span>Edificaciones · espacios · vialidad · perímetro</span></div>
       <div class="editor-toolbar-actions">
         <div class="editor-zoom-controls" role="group" aria-label="Controles de zoom del croquis">
           <button id="editor-zoom-out" type="button" title="Alejar">−</button>
@@ -58,7 +58,7 @@
         <button id="editor-redo" type="button">Rehacer</button>
         <button id="editor-rotate-left" type="button" title="Girar 90 grados a la izquierda" hidden>Girar −90°</button>
         <button id="editor-rotate-right" type="button" title="Girar 90 grados a la derecha" hidden>Girar +90°</button>
-        <button id="editor-draw-toggle" type="button">Dibujar</button>
+        <button id="editor-draw-toggle" type="button">Dibujar objeto</button>
         <button id="editor-import-button" type="button">Importar JSON</button>
         <input id="editor-import-file" type="file" accept=".json,application/json" hidden>
         <button id="editor-download" type="button">Descargar campus.json</button>
@@ -73,72 +73,105 @@
         </svg>
       </div>
       <aside class="editor-sidebar">
-        <div class="editor-instructions">
-          <strong>Editor de campus</strong>
-          <p>Rueda del mouse para acercar o alejar (hasta 800 %). Usa + / − o Ajustar. Mantén Espacio y arrastra, o usa el botón central, para desplazarte. Selecciona cualquier objeto y arrástralo; usa los tiradores para redimensionar o girar. Flechas: mover 1 px; Shift + flechas: 10 px; Alt: ajuste fino.</p>
-          <p>Al pulsar «Volver al 3D», la escena se reconstruye con este JSON como previsualización temporal. No se modifica el archivo publicado. Usa «Descargar campus.json» para conservarlo o «Restaurar JSON publicado» para descartarlo.</p>
-        </div>
-        <div class="editor-add-tools">
-          <label for="editor-new-type">Dibujar objeto</label>
-          <select id="editor-new-type">
-            <option value="car">Carro</option>
-            <option value="road-exterior">Pista exterior</option>
-            <option value="road-interior" selected>Pista interior</option>
-            <option value="wall">Pared / muro</option>
-            <option value="door">Puerta</option>
-            <option value="fence">Reja</option>
-            <option value="building">Edificio</option>
-            <option value="sidewalk">Vereda</option>
-            <option value="lamp">Poste de luz</option>
-          </select>
-          <input id="editor-new-name" type="text" placeholder="Nombre del tramo (opcional)">
-        </div>
-        <div id="editor-element-properties" class="editor-properties" hidden>
-          <strong>Propiedades del elemento seleccionado</strong>
-          <label for="editor-element-id">Código</label>
-          <input id="editor-element-id" type="text" readonly>
-          <label for="editor-element-name">Nombre</label>
-          <input id="editor-element-name" type="text">
-          <label for="editor-element-category">Categoría</label>
-          <input id="editor-element-category" type="text" readonly>
-          <label for="editor-element-status">Estado</label>
-          <select id="editor-element-status">
-            <option value="Confirmado por usuario">Confirmado por usuario</option>
-            <option value="Identificado en imagen">Identificado en imagen</option>
-            <option value="Por verificar">Por verificar</option>
-          </select>
-          <div id="editor-element-bounds" class="editor-element-bounds"></div>
-          <button id="editor-element-apply" type="button">Aplicar cambios</button>
-          <button id="editor-element-delete" class="editor-danger" type="button">Eliminar objeto</button>
-        </div>
-        <div id="editor-properties" class="editor-properties" hidden>
-          <strong>Propiedades del tramo seleccionado</strong>
-          <label for="editor-feature-name">Nombre</label>
-          <input id="editor-feature-name" type="text">
-          <label for="editor-feature-type">Tipo</label>
-          <select id="editor-feature-type">
-            <option value="road">Pista / circulación</option>
-            <option value="sidewalk">Vereda</option>
-            <option value="wall">Muro</option>
-            <option value="fence">Reja</option>
-          </select>
-          <label for="editor-feature-width">Ancho / espesor</label>
-          <input id="editor-feature-width" type="number" min="0.05" step="0.05">
-          <label for="editor-feature-height">Altura de muro / reja</label>
-          <input id="editor-feature-height" type="number" min="0.1" step="0.1">
-          <label for="editor-feature-markings">Líneas de pista</label>
-          <select id="editor-feature-markings">
-            <option value="none">Sin demarcación</option>
-            <option value="center">Línea central discontinua</option>
-            <option value="center-edges">Centro y bordes</option>
-          </select>
-          <button id="editor-feature-apply" type="button">Aplicar propiedades</button>
-          <button id="editor-feature-delete" class="editor-danger" type="button">Eliminar tramo</button>
-        </div>
-        <label class="editor-search-label" for="editor-search">Buscar tramo o edificio</label>
-        <input id="editor-search" type="search" placeholder="Avenida, circulación, muro, reja…">
-        <div id="editor-elements" class="editor-elements"></div>
-        <p id="editor-status" class="editor-status">Selecciona un elemento del croquis.</p>
+        <details class="editor-sidebar-section editor-help-section">
+          <summary>Guía rápida</summary>
+          <div class="editor-instructions">
+            <p>Rueda para acercar hasta 800 %. Usa + / − o Ajustar. Mantén Espacio y arrastra, o usa el botón central, para desplazarte.</p>
+            <p>Selecciona un objeto para moverlo, redimensionarlo o girarlo. Flechas: 1 px; Shift + flechas: 10 px; Alt: ajuste fino.</p>
+            <p>Al volver al 3D se usa una previsualización temporal. Descarga campus.json para conservar los cambios; no se modifica el archivo publicado.</p>
+          </div>
+        </details>
+        <details class="editor-sidebar-section editor-create-section" id="editor-create-section" open>
+          <summary>Crear objeto</summary>
+          <div class="editor-add-tools">
+            <label for="editor-new-type">Tipo de objeto</label>
+            <select id="editor-new-type">
+              <optgroup label="Edificaciones">
+                <option value="tower">Torre</option>
+                <option value="pavilion">Pabellón</option>
+                <option value="prefab">Aula prefabricada</option>
+                <option value="building" selected>Edificio / taller</option>
+                <option value="singular">Edificio singular</option>
+              </optgroup>
+              <optgroup label="Espacios">
+                <option value="sports">Cancha / losa deportiva</option>
+                <option value="green">Área verde / jardín</option>
+                <option value="courtyard">Patio / plaza</option>
+                <option value="parking">Estacionamiento</option>
+                <option value="services">Comedor / servicios</option>
+              </optgroup>
+              <optgroup label="Vialidad y perímetro">
+                <option value="road-exterior">Avenida / calle exterior</option>
+                <option value="road-interior">Circulación interna</option>
+                <option value="sidewalk">Vereda / acera</option>
+                <option value="wall">Muro perimetral</option>
+                <option value="fence">Reja perimetral</option>
+              </optgroup>
+              <optgroup label="Otros marcadores">
+                <option value="car">Vehículo / carro</option>
+                <option value="lamp">Poste de luz (solo marcador)</option>
+              </optgroup>
+            </select>
+            <label for="editor-new-name">Nombre (opcional)</label>
+            <input id="editor-new-name" type="text" placeholder="Ej. Taller de mecánica">
+            <p class="editor-field-note">La etiqueta del selector corresponde a la categoría guardada en campus.json. No se crea una puerta genérica ni árboles automáticos.</p>
+          </div>
+        </details>
+        <details class="editor-sidebar-section editor-inventory-section" id="editor-inventory-section" open>
+          <summary>Inventario del croquis <span id="editor-elements-count">0 objetos</span></summary>
+          <div class="editor-inventory-content">
+            <label class="editor-search-label" for="editor-search">Buscar por código, nombre o tipo</label>
+            <input id="editor-search" type="search" placeholder="Ej. TOR-01, vereda, pabellón…">
+            <div id="editor-elements" class="editor-elements"></div>
+          </div>
+        </details>
+        <details class="editor-sidebar-section editor-selected-section" id="editor-properties-section" hidden>
+          <summary>Propiedades del objeto seleccionado</summary>
+          <div id="editor-element-properties" class="editor-properties" hidden>
+            <strong>Elemento del campus</strong>
+            <label for="editor-element-id">Código</label>
+            <input id="editor-element-id" type="text" readonly>
+            <label for="editor-element-name">Nombre</label>
+            <input id="editor-element-name" type="text">
+            <label for="editor-element-category">Tipo de elemento</label>
+            <input id="editor-element-category" type="text" readonly>
+            <label for="editor-element-status">Estado</label>
+            <select id="editor-element-status">
+              <option value="Confirmado por usuario">Confirmado por usuario</option>
+              <option value="Identificado en imagen">Identificado en imagen</option>
+              <option value="Por verificar">Por verificar</option>
+            </select>
+            <div id="editor-element-bounds" class="editor-element-bounds"></div>
+            <button id="editor-element-apply" type="button">Aplicar cambios</button>
+            <button id="editor-element-delete" class="editor-danger" type="button">Eliminar objeto</button>
+          </div>
+          <div id="editor-properties" class="editor-properties" hidden>
+            <strong>Tramo de infraestructura</strong>
+            <label for="editor-feature-name">Nombre</label>
+            <input id="editor-feature-name" type="text">
+            <label for="editor-feature-type">Tipo de infraestructura</label>
+            <select id="editor-feature-type">
+              <option value="road-exterior">Avenida / calle exterior</option>
+              <option value="road-interior">Circulación interna</option>
+              <option value="sidewalk">Vereda / acera</option>
+              <option value="wall">Muro perimetral</option>
+              <option value="fence">Reja perimetral</option>
+            </select>
+            <label for="editor-feature-width">Ancho / espesor</label>
+            <input id="editor-feature-width" type="number" min="0.05" step="0.05">
+            <label for="editor-feature-height">Altura de muro / reja</label>
+            <input id="editor-feature-height" type="number" min="0.1" step="0.1">
+            <label for="editor-feature-markings">Demarcación vial</label>
+            <select id="editor-feature-markings">
+              <option value="none">Sin demarcación</option>
+              <option value="center">Línea central discontinua</option>
+              <option value="center-edges">Centro y bordes</option>
+            </select>
+            <button id="editor-feature-apply" type="button">Aplicar propiedades</button>
+            <button id="editor-feature-delete" class="editor-danger" type="button">Eliminar tramo</button>
+          </div>
+        </details>
+        <p id="editor-status" class="editor-status">Selecciona un objeto del croquis.</p>
       </aside>
     </div>
   </section>
@@ -147,13 +180,11 @@
   <nav id="mobile-controls" aria-label="Controles del campus">
     <button id="m-menu" aria-label="Abrir menú">☰<span>Menú</span></button><button id="m-top" aria-label="Vista superior">▦<span>Arriba</span></button><button id="m-reset" aria-label="Vista inicial">⌂<span>Inicio</span></button><button id="m-walk" aria-label="Recorrer campus">➤<span>Recorrer</span></button><button id="m-light" aria-label="Cambiar iluminación">☼<span>Día/Noche</span></button><button id="m-dark" aria-label="Alternar mapa oscuro">◐<span>Oscuro</span></button>
   </nav>
-  <div id="walk-help">3ª persona · WASD/flechas · arrastra para mirar · Shift correr · V cámara · G puerta · H portón/pluma · botones táctiles en móvil</div>
+  <div id="walk-help">3ª persona · WASD/flechas · arrastra para mirar · Shift correr · V cámara · botones táctiles en móvil</div>
   <div id="walk-pad" aria-label="Controles para caminar por el campus">
     <button data-move="forward" aria-label="Avanzar">▲</button>
     <div><button data-move="left" aria-label="Izquierda">◀</button><button data-move="back" aria-label="Retroceder">▼</button><button data-move="right" aria-label="Derecha">▶</button></div>
     <button id="walk-camera" aria-pressed="true">3ª persona</button>
-    <button id="walk-gate">Puerta peatonal</button>
-    <button id="walk-vehicle-gate">Portón y pluma</button>
     <button id="walk-exit">Salir de recorrido</button>
   </div>
 </div>
