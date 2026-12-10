@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
 import { createCroquisEditor } from './croquis-editor.js';
 
-const VIEW = { w: 2048, h: 1432, scale: 0.05, cx: 1024, cy: 716 };
+const VIEW = { w: 2048, h: 1462, scale: 0.05, cx: 1024, cy: 731 };
 const world = (x, y) => ({ x: (x - VIEW.cx) * VIEW.scale, z: (y - VIEW.cy) * VIEW.scale });
 const scene = new THREE.Scene();
 const dayColor = new THREE.Color(0xdbe5ec), nightColor = new THREE.Color(0x101c2c);
@@ -56,6 +56,7 @@ const matGreen = new THREE.MeshStandardMaterial({ color: 0x70a66b, roughness: 1 
 const matTurf = new THREE.MeshStandardMaterial({ color: 0x318d4f, roughness: 1 });
 const matCourt = new THREE.MeshStandardMaterial({ color: 0x969d9f, roughness: 0.96 });
 const matPaving = new THREE.MeshStandardMaterial({ color: 0xb8b7ae, roughness: 0.96 });
+const matSidewalkExterior = new THREE.MeshStandardMaterial({ color: 0xf39a23, roughness: 0.96 });
 const matStone = new THREE.MeshStandardMaterial({ color: 0x76756f, roughness: 0.98 });
 const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: true, opacity: 0.96 });
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
@@ -401,10 +402,11 @@ function addElement(el) {
   const isGreen = el.category === 'ver';
   const isSports = el.category === 'dep';
   const isCourtyard = el.category === 'pat' || ['PAT-01','PAT-02'].includes(el.id);
+  const isParking = el.id === 'EST-02';
   const isSoccer = el.id === 'DEP-01';
-  const group = isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
-  const h = isCourtyard ? 0.12 : heightFor(el);
-  const material = isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
+  const group = isParking ? layerGroups.roadsInterior : isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
+  const h = (isCourtyard || isParking) ? 0.12 : heightFor(el);
+  const material = isParking ? matRoad : isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
 
   if(el.id==='PIR-01'){
     addPyramidBuilding(el,group);
@@ -497,7 +499,7 @@ function addExteriorAsphaltRing(items=[]){
 function addSidewalk(x1,y1,x2,y2,width=0.58) {
   const a=world(x1,y1), b=world(x2,y2), dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
   if(len<0.1)return;
-  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(width,0.06,len),matPaving);
+  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(width,0.06,len),matSidewalkExterior);
   sidewalk.name='Acera exterior · Av. Pablo de Olavide';
   sidewalk.position.set((a.x+b.x)/2,0.045,(a.z+b.z)/2);
   sidewalk.rotation.y=Math.atan2(dx,dz);
@@ -973,9 +975,9 @@ const playerObstacles=data.elements.filter(element=>solidCategories.has(element.
   .filter(rect=>[rect.x,rect.y,rect.width,rect.height].every(Number.isFinite));
 function playerBlocked(position){
   const mapX=position.x/VIEW.scale+VIEW.cx,mapY=position.z/VIEW.scale+VIEW.cy;
-  if(mapX<60||mapX>1980||mapY<60||mapY>1380)return true;
-  if(mapX<91&&!(mapY>=480&&mapY<=620))return true;
-  if(mapX>1937||mapY<88||mapY>1347)return true;
+  if(mapX<104||mapX>1943||mapY<102||mapY>1355)return true;
+  if(mapX<108&&!((mapY>=550&&mapY<=600)||(mapY>=1070&&mapY<=1120)))return true;
+  
   const margin=7;
   return playerObstacles.some(rect=>mapX>rect.x-margin&&mapX<rect.x+rect.width+margin&&mapY>rect.y-margin&&mapY<rect.y+rect.height+margin);
 }

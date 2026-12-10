@@ -2,24 +2,21 @@
 
 ## Estado de referencia
 
-- Croquis activo: **v2 4K** (`public/data/croquis-v2.webp`).
-- La imagen satelital v1.7 es solo histórica; no debe cargarse como fallback ni usarse para ubicar edificios.
+- Fuente visual vigente: imagen final suministrada por el usuario, con lienzo **2048 × 1462 píxeles**.
+- Ruta única esperada para el recurso del visor: `public/data/croquis-v2.webp`.
+- Inventario de esta rama: **51 elementos** y **19 tramos de infraestructura**.
+- Estados: 17 confirmados por el usuario, 32 identificados en la imagen y 2 por verificar.
+- Escala métrica: no definida (`metricScale: null`).
+- Georreferenciación: no realizada (`georeferenced: false`).
 
-- Croquis activo: **v1.7**.
-- Entidades registradas: **44**.
-- Estado actual: 20 confirmadas por el usuario, 21 identificadas en imágenes y 3 por verificar.
-- Lienzo del croquis: **835 × 645 unidades gráficas**.
-- Escala métrica: no definida.
-- Georreferenciación: no realizada.
-
-El archivo `public/data/versions/campus-v1.7.json` conserva una copia exacta del archivo activo recibido en el commit anterior a la implantación de estas reglas. Es un respaldo de referencia, no un archivo que deba cargar la aplicación.
+Los respaldos de `public/data/versions/` son archivos JSON históricos, no mapas alternativos. Las imágenes anteriores del campus se retiraron y no hay fallback a otro mapa. El binario de la imagen final todavía debe incorporarse a `public/data/croquis-v2.webp` para que el visor la muestre.
 
 ## Archivos y responsabilidades
 
 | Ruta | Responsabilidad |
 | --- | --- |
 | `public/data/campus.json` | Inventario, nombres, categorías, huellas y estados de los espacios |
-| `public/data/croquis-v2.webp` | Nuevo croquis 4K; referencia visual alineada con las coordenadas activas |
+| `public/data/croquis-v2.webp` | Ruta del croquis final 2048 × 1462; binario pendiente de incorporar a esta rama |
 | `src/main.js` | Escena Three.js, construcción de volúmenes y controles |
 | `src/style.css` | Interfaz y adaptación a pantallas |
 | `scripts/validate-campus-data.mjs` | Validación estática del archivo de distribución |
@@ -27,7 +24,7 @@ El archivo `public/data/versions/campus-v1.7.json` conserva una copia exacta del
 
 ## Regla de coordenadas
 
-El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1432 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
+El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
 
 Hasta contar con una medida real de referencia:
 
@@ -85,7 +82,7 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - El plano base coincide con las dimensiones del plano de referencia satelital (112 × 86.6 unidades Three.js) para evitar un borde de terreno desalineado.
 - La Avenida Pablo de Olavide se mantiene fuera del muro norte, con calzada asfaltada, línea central discontinua, líneas continuas de borde, rótulo y acera estrecha junto al muro.
 - Las dimensiones son proporciones gráficas y visuales, no mediciones topográficas ni metros verificados.
-- Estos cambios solo afectan la escena y el entorno. No mueven ni alteran las 44 entidades del croquis v1.7.
+- Nota histórica: este apartado describe la iteración v1.7. La distribución vigente se rige por la imagen final 2048 × 1462 y el inventario de 51 elementos.
 
 No publicar en Vercel salvo petición expresa del usuario.
 
@@ -99,7 +96,7 @@ La línea amarilla de la referencia del usuario representa el límite de la prop
 - Se conserva el ingreso peatonal occidental. No se crea ni se supone una salida oriental en este límite.
 - El espacio entre la antigua pared azul y la línea amarilla pasa a quedar dentro del recinto SENATI.
 
-Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no metros ni levantamiento topográfico. No se modifica la posición de edificios ni se publica en Vercel sin petición expresa.
+Nota histórica de v1.7: las coordenadas citadas en este apartado pertenecen al lienzo anterior 835 × 645. No deben reutilizarse para ubicar edificios en el croquis final 2048 × 1462. No son metros ni un levantamiento topográfico.
 
 ## Ajuste del frente este y alineación de torres
 
@@ -139,7 +136,7 @@ Antes de iniciar los ajustes visuales se guardó una copia completa de la distri
 
 ## Perímetro y calles exteriores según la referencia marcada por el usuario
 
-La nueva referencia visual del 9 de diciembre de 2026 establece que el rectángulo azul es el límite de SENATI y que la franja exterior amarilla corresponde a la circulación vial. Las coordenadas siguientes son aproximaciones en el lienzo gráfico, no levantamientos topográficos.
+La referencia visual vigente suministrada por el usuario establece que el rectángulo azul es el límite de SENATI y que la franja exterior amarilla corresponde a la circulación vial. Las coordenadas siguientes son aproximaciones en el lienzo gráfico, no levantamientos topográficos.
 
 - El muro azul se alinea con el rectángulo interior señalado: oeste `x=63`, este `x=807`, norte `y=43`, sur `y=614`. Se mantiene la abertura peatonal oeste entre `y=242` y `y=274`.
 - La pista exterior se representa como calzada asfaltada continua con eje central discontinuo y líneas de borde.
@@ -198,12 +195,12 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - Las cuatro avenidas mantienen sus ejes de circulación, bordes pintados y rótulos grandes.
 - El editor 2D muestra la calzada gris exterior y permite seleccionar aceras, muros y líneas viales. La geometría exterior se mantiene dentro del terreno base ampliado a `124 × 100` unidades.
 
-## Croquis v2 · mapa ilustrado 4K (2048 × 1432)
+## Croquis ilustrado final del usuario (2048 × 1462)
 
-- Mapa maestro: `public/data/croquis-v2.webp`; la imagen anterior se conserva en `public/data/versions/croquis-v1.webp`.
+- Mapa maestro: `public/data/croquis-v2.webp`, única imagen activa. No se mantiene una imagen anterior del campus en el repositorio.
 - La distribución previa se respalda en `public/data/versions/campus-v1.json`.
-- Sistema gráfico: `2048 × 1432`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
-- Se conservan los 44 IDs y nombres de entidades y se asignan a siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
+- Sistema gráfico: `2048 × 1462`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
+- El inventario contiene 51 IDs y nombres de entidades distribuidos en siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
 - Se actualizan las cuatro paredes perimetrales, las calles exteriores y sus aceras; se mantienen cuatro recorridos internos.
 - Las capas de pista exterior, pista interior y aceras tienen visibilidad independiente.
 - El modo Recorrer mueve cámara y objetivo de OrbitControls juntos para que el desplazamiento funcione en navegador de escritorio y móvil.
@@ -217,4 +214,13 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados. La abertura del muro oeste queda libre como punto de acceso.
 - El ingreso se reorienta sobre la abertura del muro oeste, perpendicular a la pared, con caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H). Su diseño toma como referencia el proyecto de aulas modulares de cxrloz-star.
 - Las cuatro circulaciones interiores comparten ancho `0.82` en unidades de escena; el validador comprueba que ese valor sea uniforme.
-- El mapa CAD y las referencias v1/v2 se distribuyen en el paquete binario aparte; deben añadirse a Git antes de compilar para producción.
+- La imagen final del usuario debe agregarse en `public/data/croquis-v2.webp`; los mapas antiguos no deben restaurarse ni configurarse como fallback.
+
+
+## Referencia visual única y coordenadas finales
+
+La imagen final suministrada por el usuario es la única referencia visual del campus. Su lienzo es de **2048 × 1462 píxeles**. El inventario `public/data/campus.json` usa coordenadas gráficas en ese mismo lienzo; `metricScale` permanece en `null` y `georeferenced` en `false`. Por tanto, las coordenadas no son metros ni equivalen a un levantamiento topográfico.
+
+La leyenda visual define: gris oscuro para vías exteriores, naranja para vereda exterior, azul para muro perimetral, morado para puertas, gris para pistas internas, beige para caminos peatonales, verde para jardines y cancha de fútbol, beige/marrón para edificaciones, gris para losa deportiva y gris con vehículos para estacionamiento.
+
+Los bloques que no cuentan con identificación nominal confirmada se describen por sector o posición y mantienen el estado `Identificado en imagen` o `Por verificar`. Los respaldos JSON de `public/data/versions/` se conservan únicamente como historial de datos. Las imágenes antiguas del campus no se usan como textura ni como respaldo automático.

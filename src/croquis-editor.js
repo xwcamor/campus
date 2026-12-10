@@ -1,6 +1,6 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const VIEW_WIDTH = 2048;
-const VIEW_HEIGHT = 1432;
+const VIEW_HEIGHT = 1462;
 const HANDLE_SIZE = 8;
 const ROTATE_OFFSET = 24;
 const INFRA_DEFAULTS = {
@@ -314,7 +314,7 @@ export function createCroquisEditor({root,initialData}) {
     const north=walls.find(f=>f.id==='MUR-NORTE'),east=walls.find(f=>f.id==='MUR-ESTE');
     const south=walls.find(f=>f.id==='MUR-SUR'),west=walls.find(f=>f.id==='MUR-OESTE');
     if(north?.points?.length&&east?.points?.length&&south?.points?.length&&west?.points?.length){
-      const outer=[[0,0],[2048,0],[2048,1432],[0,1432]];
+      const outer=[[0,0],[2048,0],[2048,1462],[0,1462]];
       const boundary=[north.points[0],north.points[north.points.length-1],east.points[east.points.length-1],south.points[south.points.length-1]];
       const pathData=ring=>ring.map((p,i)=>(i?'L':'M')+' '+p[0]+' '+p[1]).join(' ')+' Z';
       const paved=svgNode('path',{d:pathData(outer)+' '+pathData(boundary),'fill':'#686f75','fill-rule':'evenodd',stroke:'none'});

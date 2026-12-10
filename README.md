@@ -22,7 +22,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
 - `src/style.css`: estilos de la interfaz.
-- `public/data/campus.json`: 45 entidades y huellas del croquis v2 4K.
+- `public/data/campus.json`: 51 entidades y huellas gráficas del croquis final.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
@@ -30,8 +30,8 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 ## Correcciones de v1.1
 
 - La comparación del modelo debe utilizar exclusivamente `public/data/croquis-v2.webp`, derivado del nuevo croquis 4K.
-- `satellite_v17_clean.webp` queda como referencia histórica y nunca como sustituto automático del croquis vigente.
-- El plano de referencia se alinea con las coordenadas gráficas 2048 × 1432 del inventario `campus.json`.
+- No se conserva ninguna imagen anterior del campus en `public/data/`; el croquis final suministrado por el usuario es la única referencia visual vigente.
+- El plano de referencia se alinea con las coordenadas gráficas 2048 × 1462 del inventario `campus.json`.
 
 ## Correcciones de v1.0
 
@@ -75,7 +75,7 @@ El nuevo croquis 4K es la autoridad para la ubicación y proporciones en planta.
 - Antes de modificar el croquis ejecuta `npm run validate:campus`.
 - Para comprobar la compilación ejecuta `npm run build`.
 - El archivo activo de distribución es `public/data/campus.json`; el respaldo inmutable del croquis v2 4K está en `public/data/versions/campus-v1.7.json`.
-- El croquis usa coordenadas gráficas de 2048 × 1432. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
+- El croquis usa coordenadas gráficas de 2048 × 1462. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
 - El proyecto Vercel oficial es `campus`, pero **no se despliega automáticamente**. Solo se publica cuando el usuario lo solicita expresamente.
 - Los cambios locales se prueban en `http://localhost:5173` con `npm run dev`.
 
@@ -83,9 +83,9 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 
 ## Croquis de referencia
 
-- Actual: `public/data/croquis-v2.webp` (2048 × 1432), plano CAD.
-- Anterior: `public/data/versions/croquis-v1.webp`.
-- Fuente original v2: `public/data/versions/croquis-v2-original.webp`.
+- Única referencia activa: `public/data/croquis-v2.webp` (2048 × 1462), croquis ilustrado final del usuario.
+- Las versiones JSON de `public/data/versions/` son respaldos de datos, no mapas alternativos.
+- No se conserva una copia visual alternativa del croquis en `public/data/versions/`.
 - Datos anteriores: `public/data/versions/campus-v1.json`.
 - Las cuatro pistas interiores mantienen ancho uniforme de 0.82 unidades de escena.
 
@@ -99,20 +99,11 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 - Personaje, tráfico y acceso son modelos procedurales. La siguiente mejora es completar colisiones con edificios, animar la pluma y ampliar las interacciones del acceso.
 
 
-## Instalar el plano CAD v2 y conservar v1
+## Instalar el croquis ilustrado v2 y conservar v1
 
-Descarga el paquete `campus-croquis-assets-v2.zip` entregado con esta actualización y extráelo **en la raíz del repositorio** (por ejemplo, `C:\\laragon\\www\\campus`). Debe conservar la estructura de carpetas:
+El único recurso de imagen que debe existir para el visor es el archivo final del usuario. Debe guardarse con esta ruta exacta dentro del proyecto (por ejemplo, en `C:\\laragon\\www\\campus`):
 
-- `public/data/croquis-v2.webp`: plano CAD activo 2048 × 1432.
-- `public/data/versions/croquis-v1.webp`: mapa anterior preservado como v1.
-- `public/data/versions/croquis-v2-original.webp`: imagen fuente v2 con las flechas de circulación.
+- `public/data/croquis-v2.webp`: imagen final de 2048 × 1462. Es el recurso único que carga el visor.
+- `public/data/versions/`: únicamente respaldos JSON del inventario; no almacena mapas alternativos.
 
-Después de extraerlo, sube esos binarios a `main` para que también estén disponibles en GitHub y Vercel:
-
-```bash
-git add public/data/croquis-v2.webp public/data/versions/croquis-v1.webp public/data/versions/croquis-v2-original.webp
-git commit -m "Add CAD croquis v2 and preserve v1 reference"
-git push origin main
-```
-
-Mientras el archivo CAD no esté en `public/data`, el visor usa temporalmente el mapa antiguo como respaldo.
+**Estado de esta rama:** la imagen final está recibida y se usa como fuente para las coordenadas, pero el binario todavía no se ha incorporado a GitHub. Por eso la compilación valida el modelo de datos, aunque el plano superpuesto no aparecerá hasta agregar ese archivo. No hay fallback a imágenes antiguas.
