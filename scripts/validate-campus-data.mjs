@@ -228,9 +228,8 @@ for (const [index, feature] of data.infrastructure.entries()) {
 }
 
 
-const internalRoads = (data.infrastructure || []).filter(feature => feature.type === 'road' && feature.category === 'circulation');
-const internalWidths = new Set(internalRoads.map(feature => Number(feature.width).toFixed(3)));
-if (internalRoads.length && internalWidths.size !== 1) error('Todas las pistas interiores deben mantener exactamente el mismo ancho.');
+// Cada vía valida individualmente que su ancho sea positivo y finito.
+// No todas las circulaciones del croquis deben tener idéntica sección.
 if (Array.isArray(data.sections)) {
   const knownElementIds = new Set((data.elements || []).map(element => element.id));
   for (const section of data.sections) {
