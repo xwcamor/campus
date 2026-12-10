@@ -75,6 +75,18 @@ Las cuatro aceras exteriores usan el mismo material amarillo-naranja tanto en su
 - Las carrocerías tienen el frente modelado hacia su eje local X negativo: cabina y faros delante, remolque y luces traseras detrás. La rotación alinea ese frente con la dirección de desplazamiento, sin invertir la trayectoria.
 - Las rutas y separaciones se interpretan como trazados visuales del croquis, no como una simulación de tráfico real ni como medidas físicas.
 
+
+## Ajuste geométrico de aceras perimetrales
+
+Las cuatro aceras exteriores se dibujan ahora como franjas lineales centradas en los puntos de referencia ya registrados en `campus.json`, usando su ancho de **0.58 unidades Three.js** (aproximadamente 11.6 píxeles gráficos en el lienzo 2048 × 1462). Se eliminaron los polígonos rectangulares heredados que se extendían sobre la calzada y sobre la línea azul del muro.
+
+- `ACE-AV-PABLO`: eje en Y=83, desde X=110 hasta X=1935.
+- `ACE-AV-INDUSTRIAL`: eje en X=1967, desde Y=106 hasta Y=1308.
+- `ACE-CA-ISIDRO`: eje en Y=1334, desde X=110 hasta X=1935.
+- `ACE-AV-ALFREDO`: eje en X=82, desde Y=106 hasta Y=1308.
+
+El color de acera queda definido como amarillo-naranja `#f2b51f`, separado del gris de las avenidas y del azul del muro SENATI. En el editor, las aceras también se muestran como líneas con el mismo ancho, en lugar de polígonos amplios.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
