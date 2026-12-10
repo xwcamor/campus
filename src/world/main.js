@@ -609,6 +609,7 @@ function pointInPolygon(x, y, polygon) {
 
 const solidFootprints = [];
 const PLAYER_COLLISION_RADIUS_PX = 4.5;
+let campusWalkBounds = null;
 
 function collectCollisionFootprints(elements) {
   const solid = new Set(['tor', 'pab', 'edi', 'aul', 'pir', 'com']);
@@ -647,15 +648,18 @@ function pointNearPolygon(x, y, points, radius) {
 
 function playerBlocked(position) {
   const map = fromWorld(position);
-  const westOpening = (map.y >= 539 && map.y <= 597) || (map.y >= 1064 && map.y <= 1122);
-  const eastOpening = westOpening;
-  const southOpening = map.x >= 590 && map.x <= 648;
-  if (map.x < 134 + PLAYER_COLLISION_RADIUS_PX && !westOpening) return true;
-  if (map.x > 1937 - PLAYER_COLLISION_RADIUS_PX && !eastOpening) return true;
-  if (map.y < 122 + PLAYER_COLLISION_RADIUS_PX) return true;
-  if (map.y > 1330 - PLAYER_COLLISION_RADIUS_PX && !southOpening) return true;
-
   const radius = PLAYER_COLLISION_RADIUS_PX;
+  const boundary = campusWalkBounds || { minX: 134, maxX: 1937, minY: 122, maxY: 1330 };
+
+  // El jugador debe permanecer dentro del perímetro SENATI en todo momento.
+  // Las aberturas de los portones son visuales/interactivas, pero no habilitan
+  // caminar sobre las avenidas exteriores ni sobre el fondo celeste del croquis.
+  if (
+    map.x < boundary.minX + radius ||
+    map.x > boundary.maxX - radius ||
+    map.y < boundary.minY + radius ||
+    map.y > boundary.maxY - radius
+  ) return true;
   return solidFootprints.some(({ points, bounds }) => {
     if (!bounds ||
       map.x < bounds.minX - radius || map.x > bounds.maxX + radius ||
@@ -907,6 +911,8 @@ function installControls() {
 }
 
 function buildWorld(data) {
+  campusWalkBounds = getCampusPerimeterBounds(data.infrastructure || []);
+  if (!campusWalkBounds) throw new Error('No se encontró el perímetro SENATI para limitar el recorrido del jugador.');
   buildGround(data);
   for (const element of data.elements || []) createElement(element);
   addTreeClusters(data.elements || []);
