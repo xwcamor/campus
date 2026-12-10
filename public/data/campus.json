@@ -16,33 +16,19 @@
       "shape": [
         [
           "r",
-          1760,
-          263,
-          51,
-          75
-        ],
-        [
-          "r",
-          1818,
-          263,
-          51,
-          75
-        ],
-        [
-          "r",
-          1875,
-          263,
-          54,
-          75
+          1762,
+          258,
+          49,
+          262
         ]
       ],
       "svgBounds": {
-        "x": 1760,
-        "y": 263,
-        "width": 169,
-        "height": 75,
-        "centerX": 1844.5,
-        "centerY": 300.5
+        "x": 1762,
+        "y": 258,
+        "width": 49,
+        "height": 262,
+        "centerX": 1786.5,
+        "centerY": 389
       },
       "sections": [
         "SEC-NORESTE"
@@ -57,33 +43,19 @@
       "shape": [
         [
           "r",
-          1760,
-          345,
-          51,
-          76
-        ],
-        [
-          "r",
-          1818,
-          345,
-          51,
-          76
-        ],
-        [
-          "r",
-          1875,
-          345,
-          54,
-          76
+          1819,
+          258,
+          49,
+          262
         ]
       ],
       "svgBounds": {
-        "x": 1760,
-        "y": 345,
-        "width": 169,
-        "height": 76,
-        "centerX": 1844.5,
-        "centerY": 383
+        "x": 1819,
+        "y": 258,
+        "width": 49,
+        "height": 262,
+        "centerX": 1843.5,
+        "centerY": 389
       },
       "sections": [
         "SEC-NORESTE"
@@ -98,33 +70,19 @@
       "shape": [
         [
           "r",
-          1760,
-          428,
-          51,
-          82
-        ],
-        [
-          "r",
-          1818,
-          428,
-          51,
-          82
-        ],
-        [
-          "r",
           1875,
-          428,
-          54,
-          82
+          258,
+          55,
+          262
         ]
       ],
       "svgBounds": {
-        "x": 1760,
-        "y": 428,
-        "width": 169,
-        "height": 82,
-        "centerX": 1844.5,
-        "centerY": 469
+        "x": 1875,
+        "y": 258,
+        "width": 55,
+        "height": 262,
+        "centerX": 1902.5,
+        "centerY": 389
       },
       "sections": [
         "SEC-NORESTE"
@@ -646,26 +604,40 @@
       "shape": [
         [
           "r",
-          482,
-          610,
-          95,
-          200
+          486,
+          612,
+          89,
+          45
         ],
         [
           "r",
-          487,
-          616,
-          85,
-          178
+          486,
+          665,
+          89,
+          45
+        ],
+        [
+          "r",
+          486,
+          718,
+          89,
+          45
+        ],
+        [
+          "r",
+          486,
+          771,
+          89,
+          45
         ]
       ],
       "svgBounds": {
-        "x": 482,
-        "y": 610,
-        "width": 95,
-        "height": 200,
-        "centerX": 529.5,
-        "centerY": 710
+        "x": 486,
+        "y": 612,
+        "width": 89,
+        "height": 204,
+        "centerX": 530.5,
+        "centerY": 714
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -927,33 +899,33 @@
       "shape": [
         [
           "r",
-          714,
-          860,
-          25,
-          38
+          1417,
+          760,
+          26,
+          27
         ],
         [
           "r",
-          714,
-          915,
-          25,
-          38
+          1480,
+          780,
+          27,
+          27
         ],
         [
           "r",
-          714,
-          970,
-          25,
-          38
+          1562,
+          760,
+          27,
+          27
         ]
       ],
       "svgBounds": {
-        "x": 714,
-        "y": 860,
-        "width": 25,
-        "height": 148,
-        "centerX": 726.5,
-        "centerY": 934
+        "x": 1417,
+        "y": 760,
+        "width": 172,
+        "height": 47,
+        "centerX": 1503,
+        "centerY": 783.5
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -1178,18 +1150,18 @@
       "shape": [
         [
           "r",
-          1450,
+          1467,
           1150,
-          475,
+          458,
           153
         ]
       ],
       "svgBounds": {
-        "x": 1450,
+        "x": 1467,
         "y": 1150,
-        "width": 475,
+        "width": 458,
         "height": 153,
-        "centerX": 1687.5,
+        "centerX": 1696,
         "centerY": 1226.5
       },
       "sections": [
@@ -1257,7 +1229,7 @@
     },
     {
       "id": "VER-03",
-      "category": "ver",
+      "category": "pat",
       "name": "Plaza central-este con elementos ornamentales",
       "status": "Identificado en imagen",
       "shape": [
@@ -1337,23 +1309,8 @@
       "category": "ver",
       "name": "Patio de equipos del sector este",
       "status": "Por verificar",
-      "shape": [
-        [
-          "r",
-          1390,
-          883,
-          304,
-          172
-        ]
-      ],
-      "svgBounds": {
-        "x": 1390,
-        "y": 883,
-        "width": 304,
-        "height": 172,
-        "centerX": 1542,
-        "centerY": 969
-      },
+      "shape": [],
+      "svgBounds": null,
       "sections": [
         "SEC-VERDE-PATIOS"
       ],
