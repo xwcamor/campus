@@ -792,6 +792,55 @@ function movePlayerWithCollision(movement, distance) {
   return moved;
 }
 
+function toggleNearestPrefabDoor() {
+  if (!prefabModel) return false;
+  const doors = prefabModel.userData.doors || [];
+  const local = prefabLocalPosition(player.position);
+  const floorLevel = playerGroundHeight > (PREFAB_FLOOR_LOCAL_HEIGHT * (prefabModel.scale.x || 1)) * 0.5 ? 1 : 0;
+  let nearest = null;
+  let nearestDistance = 1.9;
+  for (const door of doors) {
+    if (door.floor !== floorLevel) continue;
+    const centerX = door.x + door.direction * door.width * 0.5;
+    const distance = Math.hypot(local.x - centerX, local.z - door.z);
+    if (distance < nearestDistance) {
+      nearest = door;
+      nearestDistance = distance;
+    }
+  }
+  if (!nearest) return false;
+  if (nearest.open) {
+    // No cerrar la hoja encima del jugador.
+    const centerX = nearest.x + nearest.direction * nearest.width * 0.5;
+    if (Math.hypot(local.x - centerX, local.z - nearest.z) < 0.72) {
+      document.querySelector('#world-status').textContent = 'Aléjate un paso para cerrar la puerta.';
+      return true;
+    }
+    nearest.open = false;
+    prefabModel.userData.colliders.push(nearest.collider);
+  } else {
+    nearest.open = true;
+    const index = prefabModel.userData.colliders.indexOf(nearest.collider);
+    if (index >= 0) prefabModel.userData.colliders.splice(index, 1);
+  }
+  document.querySelector('#world-status').textContent =
+    (nearest.open ? 'Puerta abierta · ' : 'Puerta cerrada · ') + (nearest.name || 'Aula');
+  return true;
+}
+
+function updatePrefabDoors(delta) {
+  if (!prefabModel) return;
+  for (const door of prefabModel.userData.doors || []) {
+    const target = door.open ? 1 : 0;
+    const step = Math.min(Math.abs(target - door.progress), delta * 2.2);
+    door.progress += Math.sign(target - door.progress) * step;
+    const t = door.progress * door.progress * (3 - 2 * door.progress);
+    let difference = door.openAngle - door.closedAngle;
+    difference = Math.atan2(Math.sin(difference), Math.cos(difference));
+    door.hinge.rotation.y = door.closedAngle + difference * t;
+  }
+}
+
 function setNightMode(enabled) {
   isNight = enabled;
   const sky = enabled ? nightSky : daySky;
@@ -910,6 +959,7 @@ function animate() {
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(), 0.05);
   updatePlayer(delta);
+  updatePrefabDoors(delta);
   updateCamera(delta);
   renderer.render(scene, camera);
 }
@@ -959,6 +1009,11 @@ function installControls() {
     }
     if (event.code === 'Space') {
       if (!event.repeat && jumpHeight < 0.01) jumpVelocity = 4.6;
+      event.preventDefault();
+      return;
+    }
+    if (event.code === 'KeyF') {
+      if (!event.repeat) toggleNearestPrefabDoor();
       event.preventDefault();
       return;
     }
