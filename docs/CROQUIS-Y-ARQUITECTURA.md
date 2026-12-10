@@ -55,6 +55,26 @@ Se conservó el estado anterior en public/data/versions/campus-v2.0-before-detai
 - Los vehículos se redujeron ligeramente para mantenerlos dentro de la anchura visual de los carriles. Las trayectorias son aproximaciones gráficas del plano, no datos de tránsito real.
 - Se retiró el pequeño conjunto de árboles heredado de coordenadas del croquis anterior; el arbolado activo procede únicamente de las ocho agrupaciones registradas en `campus.json`.
 
+
+## Convención cromática y circulación revisada
+
+| Zona | Color de referencia | Material / capa 3D |
+| --- | --- | --- |
+| Avenidas y calles exteriores | Gris asfalto | `matPabloOlavide` / `roadsExterior` |
+| Aceras exteriores | Amarillo-naranja | `matSidewalkExterior` (`#f2b51f`), incluidas las superficies poligonales `surfaceArea` |
+| Muros perimetrales | Azul SENATI | `matSenatiBlue` / `perimeter` |
+| Superficies peatonales interiores y patios | Beige | `matCampusGround` y `matPaving` (`#e7d5b3`) |
+| Circulación vehicular interior | Gris | `matRoad` / `roadsInterior` |
+
+Las cuatro aceras exteriores usan el mismo material amarillo-naranja tanto en sus tramos lineales como en sus polígonos de superficie. Las pistas internas conservan su gris y las superficies peatonales interiores y patios se distinguen en beige.
+
+## Tráfico y orientación de vehículos
+
+- Se mantienen ocho trayectorias independientes, dos por avenida, con sentido definido por las flechas del croquis.
+- Los 24 vehículos se distribuyen en grupos de tres por carril. Cada vehículo de un mismo carril usa la misma velocidad y un desfase inicial regular de un tercio de vuelta; así conservan la separación y no se adelantan ni se alcanzan entre sí.
+- Las carrocerías tienen el frente modelado hacia su eje local X negativo: cabina y faros delante, remolque y luces traseras detrás. La rotación alinea ese frente con la dirección de desplazamiento, sin invertir la trayectoria.
+- Las rutas y separaciones se interpretan como trazados visuales del croquis, no como una simulación de tráfico real ni como medidas físicas.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
