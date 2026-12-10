@@ -587,7 +587,7 @@ export function createCroquisEditor({root,initialData}) {
         working.infrastructure.push(feature);selectedId=id;selectedKind='infrastructure';
       }
       undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];
-      setStatus('Creado: '+(name||tool.label)+'. Sus extremos se ajustaron a conexiones cercanas si había alguna.');
+      setStatus(pointTool?'Creado: '+(name||tool.label)+' en el croquis.':'Creado: '+(name||tool.label)+'. Sus extremos se ajustaron a conexiones cercanas si había alguna.');
     }else setStatus(area?'Dibujo cancelado: define un ancho y alto mayores a 5 px.':'Dibujo cancelado: traza un tramo más largo.');
     cancelDrawingPreview();drawingMode=false;drawToggle.textContent='Dibujar';drawToggle.classList.remove('active');
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
