@@ -343,65 +343,64 @@ export function createModularPavilion(THREE, options = {}) {
   rail(0,-2.4,0,-CW);
   rail(0,L,L+2.4,-CW);
 
-  // Aires acondicionados adaptados de js/04e-aires.js del proyecto alumno.
-  // Se instancian por piso: dos unidades interiores y dos condensadoras por aula.
-  const indoorBodyMat=material(0xf4f6f7,.35,.08);
-  const indoorOutletMat=material(0x35414a,.55);
-  const outdoorBodyMat=material(0xdde2e7,.48,.3);
-  const outdoorGrilleMat=material(0x555e67,.62,.28);
-  const outdoorRingMat=material(0xe0e4e8,.5,.35);
-  const ledMat=new THREE.MeshBasicMaterial({color:0x39dca0});
-  const movedBox=(w,h,d,x=0,y=0,z=0)=>{
-    const geometry=new THREE.BoxGeometry(w,h,d);
-    geometry.translate(x,y,z);
-    return geometry;
-  };
-  const fanDisc=new THREE.CircleGeometry(.19,18);
-  fanDisc.rotateY(Math.PI/2);fanDisc.translate(.146,0,0);
-  const fanRing=new THREE.TorusGeometry(.22,.012,6,20);
-  fanRing.rotateY(Math.PI/2);fanRing.translate(.148,0,0);
-  const fanSpokeA=movedBox(.012,.40,.018,.151,0,0);
-  const fanSpokeB=movedBox(.012,.018,.40,.151,0,0);
-  const outdoorFront=new THREE.PlaneGeometry(.8,.52);
-  outdoorFront.rotateY(Math.PI/2);outdoorFront.translate(.143,0,0);
-  const indoorBody=movedBox(.92,.27,.2);
-  const indoorOutlet=movedBox(.82,.026,.018,0,-.105,.11);
-  const indoorLed=movedBox(.035,.018,.012,.31,.035,.111);
-  const outdoorCase=movedBox(.27,.56,.84);
-  const outdoorFootA=movedBox(.30,.045,.055,0,-.305,-.27);
-  const outdoorFootB=movedBox(.30,.045,.055,0,-.305,.27);
-  const addInstances=(parent,geometry,mat,placements,name)=>{
-    if(!placements.length)return;
-    const mesh=new THREE.InstancedMesh(geometry,mat,placements.length);
-    const dummy=new THREE.Object3D();
-    placements.forEach(([x,y,z,ry],index)=>{
-      dummy.position.set(x,y,z);dummy.rotation.set(0,ry,0);dummy.updateMatrix();
-      mesh.setMatrixAt(index,dummy.matrix);
+  // Equipos split trasladados del módulo 04e del alumno: carcasa curvada, display, aleta y condensadora con ventilador.
+  {
+    const shape=new THREE.Shape();shape.moveTo(0,-.17);shape.lineTo(.13,-.17);shape.quadraticCurveTo(.25,-.13,.265,0);
+    shape.lineTo(.255,.13);shape.quadraticCurveTo(.245,.17,.2,.17);shape.lineTo(0,.17);shape.closePath();
+    const profile=(width,bevel)=>{const g=new THREE.ExtrudeGeometry(shape,{depth:width,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:2,curveSegments:10});g.translate(0,0,-width/2);return g;};
+    const boxGeometry=(w,h,d,x,y,z,rz=0)=>{const g=new THREE.BoxGeometry(w,h,d);if(rz)g.rotateZ(rz);g.translate(x,y,z);return g;};
+    const planeGeometry=(w,h,x,y,z)=>{const g=new THREE.PlaneGeometry(w,h);g.rotateY(Math.PI/2);g.translate(x,y,z);return g;};
+    const unitMat=(color,roughness,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
+    const display=makeTexture(128,64,(ctx,w,h)=>{ctx.fillStyle='#07131c';ctx.fillRect(0,0,w,h);ctx.fillStyle='#4ff0ff';ctx.font='bold 40px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('18°C',w/2,h/2+2);});
+    const airflow=makeTexture(128,128,(ctx,w,h)=>{
+      ctx.clearRect(0,0,w,h);ctx.lineWidth=3;ctx.lineCap='round';
+      for(let i=0;i<7;i++){const x=10+i*18,gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'rgba(80,185,255,.95)');gradient.addColorStop(1,'rgba(80,185,255,0)');ctx.strokeStyle=gradient;ctx.beginPath();ctx.moveTo(x,4);ctx.bezierCurveTo(x+12,40,x-12,70,x+4,h-8);ctx.stroke();}
     });
-    mesh.instanceMatrix.needsUpdate=true;
-    mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
-    mesh.name=name;parent.add(mesh);
-  };
-  for(const f of[0,1]){
-    const indoor=[],outdoor=[];
-    for(const r of rooms.filter(item=>item.f===f)){
-      const dir=Math.sign(r.X(1)-r.X(0));
-      for(const v of[1.8,4.2])indoor.push([r.X(.062),2.31,r.Z(v),dir>0?0:Math.PI]);
-      for(const u of[1.7,3.8])outdoor.push([r.X(u),2.45,r.s*(D+.07),-r.s*Math.PI/2]);
+    const breeze=new THREE.PlaneGeometry(.95,.55);breeze.rotateY(Math.PI/2);breeze.translate(0,-.275,0);breeze.rotateZ(.62);breeze.translate(.2,-.19,0);
+    const interior=[
+      [boxGeometry(.025,.43,1.12,.012,0,0),unitMat(0xd5dbe2,.6)],
+      [profile(1.02,.012),unitMat(0xfbfcfd,.28,{metalness:.12,envMapIntensity:.8})],
+      [boxGeometry(.012,.018,1.0,.272,-.025,0),unitMat(0xaeb8c4,.2,{metalness:.9,envMapIntensity:1.3})],
+      [boxGeometry(.012,.045,.9,.222,-.122,0,.62),unitMat(0x1a2028,.7)],
+      [boxGeometry(.095,.012,.9,.235,-.178,0,-.32),unitMat(0xdfe8f2,.3,{metalness:.2})],
+      [planeGeometry(.17,.075,.279,.045,.31),new THREE.MeshBasicMaterial({map:display})],
+      [boxGeometry(.008,.018,.12,.274,.075,-.36),unitMat(0x1646a0,.35,{metalness:.5})],
+      [boxGeometry(.012,.014,.014,.278,-.002,.42),new THREE.MeshBasicMaterial({color:0x35ff77})],
+      [boxGeometry(.07,.36,.1,.045,.35,-.47),unitMat(0xe9edf1,.55)],
+      [breeze,new THREE.MeshBasicMaterial({map:airflow,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide})]
+    ];
+    const fanTexture=makeTexture(256,192,(ctx,w,h)=>{
+      ctx.fillStyle='#e4e8ec';ctx.fillRect(0,0,w,h);ctx.fillStyle='#20262e';ctx.beginPath();ctx.arc(96,96,78,0,7);ctx.fill();
+      ctx.fillStyle='#4b545f';for(let k=0;k<5;k++){ctx.beginPath();ctx.moveTo(96,96);ctx.arc(96,96,68,k*1.256,k*1.256+.75);ctx.closePath();ctx.fill();}
+      ctx.strokeStyle='#cfd6de';ctx.lineWidth=3;for(let r=18;r<=78;r+=12){ctx.beginPath();ctx.arc(96,96,r,0,7);ctx.stroke();}
+      for(let k=0;k<8;k++){ctx.beginPath();ctx.moveTo(96,96);ctx.lineTo(96+78*Math.cos(k*.785),96+78*Math.sin(k*.785));ctx.stroke();}
+      ctx.fillStyle='#aab3bd';ctx.fillRect(84,84,24,24);for(let y=24;y<150;y+=12){ctx.fillStyle='#8d97a3';ctx.fillRect(190,y,50,5);}ctx.fillStyle='#1646a0';ctx.fillRect(190,164,50,12);
+    });
+    const exterior=[
+      [boxGeometry(.27,.56,.84,.145,0,0),unitMat(0xdde2e7,.45,{metalness:.4,envMapIntensity:.7})],
+      [planeGeometry(.8,.52,.282,0,0),new THREE.MeshStandardMaterial({map:fanTexture,roughness:.5,metalness:.35})],
+      [boxGeometry(.31,.035,.88,.155,.296,0),unitMat(0x9aa4af,.4,{metalness:.6})],
+      [boxGeometry(.3,.035,.05,.15,-.31,-.3),unitMat(0x2b3038,.5,{metalness:.7})],
+      [boxGeometry(.3,.035,.05,.15,-.31,.3),unitMat(0x2b3038,.5,{metalness:.7})],
+      [boxGeometry(.035,.34,.035,.05,-.43,.47),unitMat(0xf3f4f5,.7)],
+      [boxGeometry(.035,.035,.09,.05,-.26,.445),unitMat(0xb8733f,.35,{metalness:.9})]
+    ];
+    for(const floorIndex of [0,1]){
+      const inside=[],outside=[];
+      for(const room of rooms.filter(item=>item.f===floorIndex)){
+        const direction=Math.sign(room.X(1)-room.X(0));
+        for(const v of [1.8,4.2])inside.push([room.X(.062),2.31,room.Z(v),direction>0?0:Math.PI]);
+        for(const u of [1.7,3.8])outside.push([room.X(u),2.45,room.s*(D+.07),-room.s*Math.PI/2]);
+      }
+      for(const [parts,placements] of [[interior,inside],[exterior,outside]]){
+        for(const [geometry,mat] of parts){
+          const mesh=new THREE.InstancedMesh(geometry,mat,placements.length),dummy=new THREE.Object3D();
+          placements.forEach(([x,y,z,rotation],index)=>{dummy.position.set(x,y,z);dummy.rotation.set(0,rotation,0);dummy.updateMatrix();mesh.setMatrixAt(index,dummy.matrix);});
+          mesh.instanceMatrix.needsUpdate=true;mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;floors[floorIndex].add(mesh);
+        }
+      }
     }
-    addInstances(floors[f],indoorBody,indoorBodyMat,indoor,'Aires split interiores · '+(f+1));
-    addInstances(floors[f],indoorOutlet,indoorOutletMat,indoor,'Salidas de aire · '+(f+1));
-    addInstances(floors[f],indoorLed,ledMat,indoor,'Indicadores de aire · '+(f+1));
-    addInstances(floors[f],outdoorCase,outdoorBodyMat,outdoor,'Condensadoras de aire · '+(f+1));
-    addInstances(floors[f],outdoorFront,outdoorGrilleMat,outdoor,'Rejillas de condensadoras · '+(f+1));
-    addInstances(floors[f],fanDisc,outdoorGrilleMat,outdoor,'Ventiladores de condensadoras · '+(f+1));
-    addInstances(floors[f],fanRing,outdoorRingMat,outdoor,'Aros de ventiladores · '+(f+1));
-    addInstances(floors[f],fanSpokeA,outdoorRingMat,outdoor,'Aspas verticales · '+(f+1));
-    addInstances(floors[f],fanSpokeB,outdoorRingMat,outdoor,'Aspas horizontales · '+(f+1));
-    addInstances(floors[f],outdoorFootA,outdoorRingMat,outdoor,'Soportes de condensadoras · '+(f+1));
-    addInstances(floors[f],outdoorFootB,outdoorRingMat,outdoor,'Soportes de condensadoras · '+(f+1));
   }
-
   // Rótulo SENATI en la fachada, inspirado en el letrero que usa el alumno.
   const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;
   const signCtx=signCanvas.getContext('2d');
@@ -429,8 +428,8 @@ export function createModularPavilion(THREE, options = {}) {
   root.rotation.y=rotation;
   root.scale.setScalar(scale);
   root.userData.sourceRepository='cxrloz-star/trabajo-final';
-  root.userData.sourceModel='js/03-edificio.js + js/02-materiales.js';
-  root.userData.localBounds={width:70.8,depth:16.8,height:2*H};
+  root.userData.sourceModel='js/02-materiales.js + js/03-edificio.js + js/04e-aires.js + js/04f-senales.js + js/04g-equipos.js';
+  root.userData.localBounds={width:70.8,depth:16.8,structuralLength:L,structuralDepth:2*D,floorToFloor:3,wallHeight:2*H,roofTop:3+H+.2};
   root.userData.colliders=colliders;
   root.userData.rooms=rooms;
   root.userData.stairZones=zones;
