@@ -1,4 +1,4 @@
-import { writeCampusPreview } from './campus-preview.js';
+import { writeCampusPreview, clearCampusPreview } from './campus-preview.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const VIEW_WIDTH = 2048;
@@ -204,6 +204,7 @@ export function createCroquisEditor({root,initialData}) {
   const redoButton=root.querySelector('#editor-redo');
   const closeButton=root.querySelector('#editor-close');
   const downloadButton=root.querySelector('#editor-download');
+  const discardPreviewButton=root.querySelector('#editor-discard-preview');
   const importButton=root.querySelector('#editor-import-button');
   const importFileInput=root.querySelector('#editor-import-file');
   const elementProperties=root.querySelector('#editor-element-properties');
@@ -757,6 +758,10 @@ export function createCroquisEditor({root,initialData}) {
     return {...clone(value),sections:Array.isArray(value.sections)?value.sections:[]};
   }
 
+  discardPreviewButton.addEventListener('click',()=>{
+    clearCampusPreview();
+    window.location.reload();
+  });
   importButton.addEventListener('click',()=>importFileInput.click());
   importFileInput.addEventListener('change',async()=>{
     const file=importFileInput.files?.[0];
