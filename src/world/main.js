@@ -1,5 +1,6 @@
 import { readCampusPreview } from '../campus-preview.js';
 import * as THREE from 'three';
+import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import './world.css';
 import { createModularPavilion } from './models/modular-pavilion.js';
 
@@ -50,6 +51,9 @@ scene.add(sun);
 const worldRoot = new THREE.Group();
 worldRoot.name = 'SENATI · Mundo virtual';
 scene.add(worldRoot);
+const editableSceneRoot = new THREE.Group();
+editableSceneRoot.name = 'Construcciones editables del usuario';
+worldRoot.add(editableSceneRoot);
 
 const mats = {
   campus: new THREE.MeshStandardMaterial({ color: 0xe4d3b1, roughness: 1 }),
