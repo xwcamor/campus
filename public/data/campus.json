@@ -3350,12 +3350,12 @@
       "name": "Muro norte · SENATI",
       "points": [
         [
-          95,
-          95
+          135,
+          122
         ],
         [
-          1952,
-          95
+          1937,
+          122
         ]
       ],
       "height": 2.55,
@@ -3366,15 +3366,53 @@
       "id": "MUR-ESTE",
       "type": "wall",
       "category": "perimeter",
-      "name": "Muro este · SENATI",
+      "name": "Muro este · tramo norte",
       "points": [
         [
-          1952,
-          95
+          1937,
+          122
         ],
         [
-          1952,
-          1318
+          1937,
+          539
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE-CENTRAL",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · tramo central",
+      "points": [
+        [
+          1937,
+          597
+        ],
+        [
+          1937,
+          1064
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · tramo sur",
+      "points": [
+        [
+          1937,
+          1122
+        ],
+        [
+          1937,
+          1330
         ]
       ],
       "height": 2.55,
@@ -3388,12 +3426,12 @@
       "name": "Muro sur · SENATI",
       "points": [
         [
-          95,
-          1318
+          134,
+          1330
         ],
         [
-          610,
-          1318
+          590,
+          1330
         ]
       ],
       "height": 2.55,
@@ -3407,12 +3445,12 @@
       "name": "Muro oeste · SENATI",
       "points": [
         [
-          95,
-          600
+          134,
+          597
         ],
         [
-          95,
-          1070
+          134,
+          1064
         ]
       ],
       "height": 2.55,
@@ -3506,12 +3544,12 @@
       "name": "Muro oeste · tramo norte",
       "points": [
         [
-          95,
-          95
+          134,
+          122
         ],
         [
-          95,
-          550
+          134,
+          539
         ]
       ],
       "height": 2.55,
@@ -3525,12 +3563,12 @@
       "name": "Muro oeste · tramo sur",
       "points": [
         [
-          95,
-          1120
+          134,
+          1122
         ],
         [
-          95,
-          1318
+          134,
+          1330
         ]
       ],
       "thickness": 0.34,
@@ -3544,12 +3582,12 @@
       "name": "Muro sur · tramo este",
       "points": [
         [
-          670,
-          1318
+          648,
+          1330
         ],
         [
-          1952,
-          1318
+          1937,
+          1330
         ]
       ],
       "thickness": 0.34,
