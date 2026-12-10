@@ -109,3 +109,10 @@ El único recurso de imagen que debe existir para el visor es el archivo final d
 - `public/data/versions/`: únicamente respaldos JSON del inventario; no almacena mapas alternativos.
 
 **Estado de esta rama:** `public/data/croquis-v2.webp` está incorporado en `main` y es la referencia visual activa. El inventario contiene 59 registros, de los cuales ocho representan agrupaciones vegetales con 225 copas estimadas visualmente. Las ubicaciones y radios de las copas están expresados en píxeles; son aproximaciones de lectura visual, no un inventario botánico. No se asignan metros ni georreferenciación.
+
+
+## Colores y tráfico exterior
+
+- Avenidas y calles exteriores: gris asfalto. Aceras exteriores: amarillo-naranja `#f2b51f`, también en las cuatro superficies poligonales.
+- Muros perimetrales: azul SENATI. Superficies peatonales interiores y patios: beige. Circulación vehicular interior: gris.
+- El tráfico exterior usa ocho trayectorias (dos por avenida) y 24 vehículos, en grupos de tres por carril con velocidad uniforme y separación estable. El frente de cada vehículo se orienta según la dirección de avance.
