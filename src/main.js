@@ -1,3 +1,4 @@
+import { readCampusPreview } from './campus-preview.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
@@ -604,7 +605,8 @@ function addSidewalk(x1,y1,x2,y2,width=0.58) {
   sidewalk.receiveShadow=true;
   layerGroups.sidewalks.add(sidewalk);
 }
-const data = await (await fetch('/data/campus.json')).json();
+const publishedCampusData = await (await fetch('/data/campus.json', { cache: 'no-store' })).json();
+const data = readCampusPreview(publishedCampusData);
 // Superficie interior beige: representa los espacios peatonales abiertos del croquis.
 // Se mantiene debajo de la imagen de referencia para que la comparación no quede tapada.
 addInfrastructureArea([[95,95],[1952,95],[1952,1318],[95,1318]],matCampusGround,-0.14,'Base peatonal beige · interior SENATI',layerGroups.sidewalks);
