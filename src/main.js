@@ -136,6 +136,8 @@ function extrudedShape(shape, height, material, group, element, center) {
 }
 function rectShape(x, y, w, h) { return shapePolygon([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]); }
 function heightFor(el) {
+  if (el.category === 'car') return 0.85;
+  if (el.category === 'access') return 2.2;
   if (el.category === 'tor') return 27;
   if (el.id === 'PIR-01') return 23;
   if (el.category === 'pab') return 5.8;
@@ -420,8 +422,70 @@ function addTowerConnections() {
   }
 }
 
+function orientationYaw(direction='west'){
+  return ({west:0,east:Math.PI,north:-Math.PI/2,south:Math.PI/2})[direction]??0;
+}
+function editorElementBounds(el){
+  if(el.svgBounds)return el.svgBounds;
+  const shape=(el.shape||[]).find(s=>s[0]==='r');
+  if(!shape)return null;
+  return {x:Number(shape[1]),y:Number(shape[2]),width:Number(shape[3]),height:Number(shape[4]),centerX:Number(shape[1])+Number(shape[3])/2,centerY:Number(shape[2])+Number(shape[4])/2};
+}
+function addEditorCarElement(el){
+  const b=editorElementBounds(el);if(!b)return;
+  const p=world(b.centerX,b.centerY),mapW=Math.max(.6,b.width*VIEW.scale),mapH=Math.max(.45,b.height*VIEW.scale);
+  const length=Math.max(.85,Math.max(mapW,mapH)),width=Math.max(.5,Math.min(mapW,mapH));
+  const vehicle=new THREE.Group();vehicle.name=el.name||el.id;
+  vehicle.position.set(p.x,0,p.z);vehicle.rotation.y=orientationYaw(el.orientation||'west');
+  const paint=new THREE.MeshStandardMaterial({color:0x315f85,roughness:.55,metalness:.16});
+  const glass=new THREE.MeshStandardMaterial({color:0x9dd1e6,roughness:.18,metalness:.15,transparent:true,opacity:.84});
+  const rubber=new THREE.MeshStandardMaterial({color:0x15191d,roughness:.92});
+  const lampFront=new THREE.MeshStandardMaterial({color:0xffefbd,emissive:0x51411c});
+  const lampRear=new THREE.MeshStandardMaterial({color:0xd52d36,emissive:0x3b0509});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(length,.48,width*.94),paint);
+  body.position.y=.48;body.castShadow=true;body.receiveShadow=true;body.userData.element=el;pickables.push(body);vehicle.add(body);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(length*.43,.38,width*.78),glass);
+  cabin.position.set(-length*.04,.88,0);vehicle.add(cabin);
+  const hood=new THREE.Mesh(new THREE.BoxGeometry(length*.22,.15,width*.9),paint);
+  hood.position.set(-length*.34,.78,0);vehicle.add(hood);
+  for(const side of [-1,1]){
+    const front=new THREE.Mesh(new THREE.BoxGeometry(.045,.11,.16),lampFront);
+    front.position.set(-length*.48,.55,side*width*.31);vehicle.add(front);
+    const rear=new THREE.Mesh(new THREE.BoxGeometry(.045,.11,.16),lampRear);
+    rear.position.set(length*.48,.55,side*width*.31);vehicle.add(rear);
+    for(const x of [-length*.30,length*.30]){
+      const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.12,12),rubber);
+      wheel.rotation.x=Math.PI/2;wheel.position.set(x,.23,side*width*.48);vehicle.add(wheel);
+    }
+  }
+  layerGroups.roadsInterior.add(vehicle);
+}
+function addEditorDoorElement(el){
+  const b=editorElementBounds(el);if(!b)return;
+  const p=world(b.centerX,b.centerY),mapW=Math.max(.42,b.width*VIEW.scale),mapH=Math.max(.42,b.height*VIEW.scale);
+  const length=Math.max(.75,Math.max(mapW,mapH));
+  const door=new THREE.Group();door.name=el.name||el.id;
+  door.position.set(p.x,0,p.z);door.rotation.y=orientationYaw(el.orientation||'west');
+  const blue=new THREE.MeshStandardMaterial({color:0x07539a,roughness:.56,metalness:.12});
+  const dark=new THREE.MeshStandardMaterial({color:0x173b5d,roughness:.56});
+  const glass=new THREE.MeshStandardMaterial({color:0x95cce3,transparent:true,opacity:.6});
+  const leaf=new THREE.Mesh(new THREE.BoxGeometry(length,2.12,.12),blue);
+  leaf.position.y=1.06;leaf.castShadow=true;leaf.userData.element=el;pickables.push(leaf);door.add(leaf);
+  for(const x of [-length/2,length/2]){
+    const post=new THREE.Mesh(new THREE.BoxGeometry(.10,2.28,.18),dark);
+    post.position.set(x,1.14,0);door.add(post);
+  }
+  const header=new THREE.Mesh(new THREE.BoxGeometry(length+.16,.12,.2),dark);
+  header.position.y=2.28;door.add(header);
+  const windowPane=new THREE.Mesh(new THREE.BoxGeometry(length*.38,.55,.025),glass);
+  windowPane.position.set(0,1.48,-.073);door.add(windowPane);
+  layerGroups.buildings.add(door);
+}
+
 function addElement(el) {
   if (el.id === 'COM-02' || el.id === 'MON-01') return; // sub-área dentro de IND-01 / punto ornamental
+  if(el.category==='car'){addEditorCarElement(el);return;}
+  if(el.category==='access'){addEditorDoorElement(el);return;}
   const isTree = el.category === 'tree';
   const isGreen = el.category === 'ver' || isTree;
   const isSports = el.category === 'dep';
@@ -684,6 +748,46 @@ function renderRoadFeature(feature){
     layerGroups.roadsExterior.add(label);roadLabels.push(label);
   }
 }
+function addRoadJoinCap(point,width,material,group,height=.025){
+  const p=world(Number(point[0]),Number(point[1])),radius=Math.max(.04,Number(width)/2);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.035,20),material);
+  cap.position.set(p.x,height,p.z);cap.receiveShadow=true;cap.name='Unión curva de pista';group.add(cap);
+}
+function renderRoadJunctions(items=[]){
+  const endpoints=new Map(),internal=[];
+  for(const feature of items){
+    if(feature.type!=='road'||feature.surfaceOnly||!Array.isArray(feature.points)||feature.points.length<2)continue;
+    const exterior=feature.category==='avenue',width=Number(feature.width)||2;
+    const group=exterior?layerGroups.roadsExterior:layerGroups.roadsInterior,material=exterior?matPabloOlavide:matRoad;
+    for(let i=1;i<feature.points.length-1;i++)internal.push({point:feature.points[i],width,material,group});
+    for(const point of [feature.points[0],feature.points[feature.points.length-1]]){
+      const key=(exterior?'ext':'int')+':'+Number(point[0]).toFixed(2)+':'+Number(point[1]).toFixed(2);
+      const entry=endpoints.get(key)||{count:0,point,width,material,group};
+      entry.count++;entry.width=Math.max(entry.width,width);endpoints.set(key,entry);
+    }
+  }
+  for(const item of internal)addRoadJoinCap(item.point,item.width,item.material,item.group);
+  for(const item of endpoints.values())if(item.count>1)addRoadJoinCap(item.point,item.width,item.material,item.group);
+}
+function renderWallJunctions(items=[]){
+  const joints=new Map();
+  for(const feature of items){
+    if(feature.type!=='wall'||feature.category!=='perimeter'||!Array.isArray(feature.points)||feature.points.length<2)continue;
+    const height=Number(feature.height)||2.55,thickness=Number(feature.thickness)||.34;
+    const material=(feature.color||'#07539a')==='#07539a'?matSenatiBlue:matConcrete;
+    for(const point of [feature.points[0],feature.points[feature.points.length-1]]){
+      const key=Number(point[0]).toFixed(2)+':'+Number(point[1]).toFixed(2);
+      const entry=joints.get(key)||{count:0,point,height,thickness,material};
+      entry.count++;entry.height=Math.max(entry.height,height);entry.thickness=Math.max(entry.thickness,thickness);joints.set(key,entry);
+    }
+  }
+  for(const item of joints.values()){
+    if(item.count<2)continue;
+    const p=world(Number(item.point[0]),Number(item.point[1])),radius=item.thickness/2;
+    const joint=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,item.height,16),item.material);
+    joint.position.set(p.x,item.height/2,p.z);joint.castShadow=true;joint.receiveShadow=true;joint.name='Unión redondeada de muro';layerGroups.perimeter.add(joint);
+  }
+}
 function renderInfrastructure(items=[]){
   addExteriorAsphaltRing(items);
   for(const feature of items){
@@ -708,6 +812,8 @@ function renderInfrastructure(items=[]){
       if(feature.capEnd)addGatePillar(pts[pts.length-1][0],pts[pts.length-1][1],Number(feature.height)||2.55);
     }
   }
+  renderRoadJunctions(items);
+  renderWallJunctions(items);
   const p=world(134,568),entry=makeLabel('INGRESO PRINCIPAL');
   entry.position.set(p.x+1.2,3.3,p.z);layerGroups.details.add(entry);labels.push(entry);
 }
