@@ -22,7 +22,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
 - `src/style.css`: estilos de la interfaz.
-- `public/data/campus.json`: 59 registros de elementos y 19 tramos de infraestructura; incluye 225 copas de árboles agrupadas por sector.
+- `public/data/campus.json`: 59 registros de elementos y 21 tramos de infraestructura; incluye 225 copas de árboles agrupadas por sector.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
@@ -122,3 +122,29 @@ El único recurso de imagen que debe existir para el visor es el archivo final d
 - La referencia del editor es la imagen completa `public/data/croquis-v2.webp` en un lienzo exacto de 2048 × 1462, sin máscaras que tapen las avenidas exteriores.
 - El editor muestra las huellas de edificios/áreas y la infraestructura; al seleccionar una entidad aparecen sus propiedades.
 - Se puede importar un `campus.json` local. Se valida la dimensión de referencia y los identificadores; el archivo importado queda en la sesión del editor hasta exportarlo.
+
+
+## Mundo virtual 3D independiente · Fase 1
+
+El editor del croquis y el mundo virtual son dos experiencias separadas:
+
+- **Editor:** `/` — mantiene el lienzo, el inventario y las herramientas para corregir la distribución.
+- **Mundo virtual:** `/world.html` — carga el mismo `public/data/campus.json`, pero no muestra la imagen del croquis. Construye terreno, circulación, volúmenes de edificios, fachadas, ventanas, puertas, árboles y acceso.
+- La escala de visualización del mundo es **0.10 unidades de escena por píxel gráfico**. No equivale a metros: `metricScale` sigue siendo `null` hasta medir una distancia real del campus.
+- Se añadieron postes de iluminación en tramos de circulación interior. Sus posiciones se calculan a intervalos desde los ejes de circulación y deben revisarse contra fotografías o indicaciones del usuario. El modo noche enciende sus luminarias y activa las luces locales más cercanas para limitar el coste de renderizado.
+- Esta fase es **local y de un solo jugador**. El estado de red muestra que multiplayer está pendiente; todavía no hay servidor ni sincronización entre usuarios.
+
+### Desarrollo
+
+El único comando para levantar el cliente es:
+
+```bash
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173/` para el editor o `http://localhost:5173/world.html` para el mundo virtual. `npm run build` compila ambas páginas.
+
+### Arquitectura multiplayer prevista
+
+El mundo 3D se renderiza en cada navegador. El servidor multiplayer deberá sincronizar solamente el estado dinámico (jugadores, posiciones, rotación, animaciones, interacciones y eventos), no volver a enviar geometría estática ni el croquis en cada movimiento. La opción propuesta para la siguiente etapa es **Colyseus** con servidor autoritativo y salas; aún no está instalado ni conectado en esta fase.
