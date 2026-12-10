@@ -3,14 +3,31 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
 import { createCroquisEditor } from './croquis-editor.js';
 
+// Diagnóstico visible: si una excepción impide construir o dibujar el campus,
+// el usuario verá el error en la propia página en vez de un lienzo vacío.
+function showCampusRuntimeError(reason){
+  const message=reason instanceof Error ? (reason.stack || reason.message) : String(reason);
+  console.error('[SENATI Campus 3D]',reason);
+  let panel=document.querySelector('#campus-runtime-error');
+  if(!panel){
+    panel=document.createElement('pre');
+    panel.id='campus-runtime-error';
+    panel.style.cssText='position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;max-height:38vh;overflow:auto;margin:0;padding:12px 14px;border:2px solid #b42318;border-radius:10px;background:#fff1f0;color:#7a271a;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;box-shadow:0 8px 30px #0004';
+    document.body.appendChild(panel);
+  }
+  panel.textContent='ERROR DE CAMPUS 3D\n'+message;
+}
+window.addEventListener('error',event=>showCampusRuntimeError(event.error || event.message || 'Error JavaScript sin detalle'));
+window.addEventListener('unhandledrejection',event=>showCampusRuntimeError(event.reason || 'Promesa rechazada sin detalle'));
+
 const VIEW = { w: 2048, h: 1462, scale: 0.05, cx: 1024, cy: 731 };
 const world = (x, y) => ({ x: (x - VIEW.cx) * VIEW.scale, z: (y - VIEW.cy) * VIEW.scale });
 const scene = new THREE.Scene();
 const dayColor = new THREE.Color(0xdbe5ec), nightColor = new THREE.Color(0x101c2c);
 scene.background = dayColor.clone();
-scene.fog = new THREE.Fog(0xdbe5ec, 150, 280);
+scene.fog = new THREE.Fog(0xdbe5ec, 220, 420);
 const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 500);
-camera.position.set(innerWidth < 900 ? 76 : 88, innerWidth < 900 ? 88 : 105, innerWidth < 900 ? 88 : 105);
+camera.position.set(innerWidth < 900 ? 68 : 76, innerWidth < 900 ? 88 : 96, innerWidth < 900 ? 82 : 88);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 900 ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -93,7 +110,7 @@ function applyCampusMap(tex){
   satPlane.material.map=tex;
   satPlane.material.needsUpdate=true;
   campusMapReady=true;
-  satPlane.visible=satToggle?.checked ?? false;
+  satPlane.visible=document.querySelector('#sat')?.checked ?? false;
 }
 mapLoader.load('/data/croquis-v2.webp',applyCampusMap,undefined,()=>{
   // Nunca sustituir el croquis vigente por la antigua imagen satelital:
@@ -1060,6 +1077,8 @@ function animate(){
   if(!walking)orbit.update();
   renderer.render(scene,camera);
 }
+orbit.update();
+renderer.render(scene,camera);
 animate();
 function setPanelOpen(open){
  const panel=document.querySelector('#panel');panel.classList.toggle('is-collapsed',!open);
