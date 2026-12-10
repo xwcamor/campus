@@ -1,11 +1,11 @@
 {
-  "sourceVersion": "Croquis v2.1 CAD · mundo virtual v2.4",
+  "sourceVersion": "Croquis ilustrado final SENATI · inventario de bloques actualizado",
   "coordinateReference": {
-    "viewBox": "2048 1432",
+    "viewBox": "2048 1462",
     "metricScale": null,
     "georeferenced": false,
     "sourceImage": "croquis-v2.webp",
-    "note": "Coordenadas gráficas transformadas y revisadas respecto de la imagen ilustrada 4K. No representan levantamiento topográfico."
+    "note": "Coordenadas gráficas en píxeles digitadas y revisadas sobre la imagen final suministrada (2048 × 1462). No representan metros ni levantamiento topográfico. Las identificaciones no confirmadas se mantienen como aproximaciones visuales."
   },
   "elements": [
     {
@@ -16,19 +16,19 @@
       "shape": [
         [
           "r",
-          1827.43,
-          214.94,
-          119.06,
-          60.2
+          1815,
+          190,
+          130,
+          76
         ]
       ],
       "svgBounds": {
-        "x": 1827.43,
-        "y": 211.63,
-        "width": 119.06,
-        "height": 60.2,
-        "centerX": 1886.96,
-        "centerY": 241.73
+        "x": 1815,
+        "y": 190,
+        "width": 130,
+        "height": 76,
+        "centerX": 1880,
+        "centerY": 228
       },
       "sections": [
         "SEC-NORESTE"
@@ -43,19 +43,19 @@
       "shape": [
         [
           "r",
-          1833.18,
-          287.01,
-          114.58,
-          77.57
+          1815,
+          273,
+          130,
+          76
         ]
       ],
       "svgBounds": {
-        "x": 1833.18,
-        "y": 283.84,
-        "width": 114.58,
-        "height": 77.57,
-        "centerX": 1890.47,
-        "centerY": 322.62
+        "x": 1815,
+        "y": 273,
+        "width": 130,
+        "height": 76,
+        "centerX": 1880,
+        "centerY": 311
       },
       "sections": [
         "SEC-NORESTE"
@@ -70,19 +70,19 @@
       "shape": [
         [
           "r",
-          1834.4,
-          372.35,
-          114.45,
-          68.82
+          1815,
+          356,
+          130,
+          82
         ]
       ],
       "svgBounds": {
-        "x": 1834.4,
-        "y": 369.17,
-        "width": 114.45,
-        "height": 68.82,
-        "centerX": 1891.62,
-        "centerY": 403.58
+        "x": 1815,
+        "y": 356,
+        "width": 130,
+        "height": 82,
+        "centerX": 1880,
+        "centerY": 397
       },
       "sections": [
         "SEC-NORESTE"
@@ -97,17 +97,16 @@
       "shape": [
         [
           "p",
-          "1776.33,448.4 1934.78,443.96 1936.15,540.23 1787.16,544.41",
-          "patio"
+          "1764,438 1945,438 1945,553 1764,553"
         ]
       ],
       "svgBounds": {
-        "x": 1776.33,
-        "y": 443.96,
-        "width": 159.83,
-        "height": 100.71,
-        "centerX": 1856.24,
-        "centerY": 494.32
+        "x": 1764,
+        "y": 438,
+        "width": 181,
+        "height": 115,
+        "centerX": 1854.5,
+        "centerY": 495.5
       },
       "sections": [
         "SEC-NORESTE"
@@ -122,42 +121,19 @@
       "shape": [
         [
           "r",
-          394.24,
-          1089.03,
-          185.9,
-          105.81
-        ],
-        [
-          "r",
-          418.26,
-          1114.63,
-          118.81,
-          42.69,
-          "pat"
-        ],
-        [
-          "r",
-          395.67,
-          1189.68,
-          184.78,
-          27.04,
-          "glass"
-        ],
-        [
-          "gl",
-          395.67,
-          1189.68,
-          184.78,
-          27.04
+          245,
+          1115,
+          355,
+          165
         ]
       ],
       "svgBounds": {
-        "x": 394.24,
-        "y": 1083.87,
-        "width": 186.21,
-        "height": 127.69,
-        "centerX": 487.34,
-        "centerY": 1147.71
+        "x": 245,
+        "y": 1115,
+        "width": 355,
+        "height": 165,
+        "centerX": 422.5,
+        "centerY": 1197.5
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -167,95 +143,52 @@
     {
       "id": "AUL-01",
       "category": "aul",
-      "name": "Aulas prefabricadas",
+      "name": "Aulas prefabricadas · módulos del eje central",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          1034.67,
-          537.01,
-          15.87,
-          284.78,
-          "spine"
+          1000,
+          600,
+          96,
+          50
         ],
         [
           "r",
-          982.7,
-          542.84,
-          47.99,
-          49.46
+          1000,
+          659,
+          96,
+          50
         ],
         [
           "r",
-          1051.29,
-          540.92,
-          40.89,
-          49.26
+          1000,
+          718,
+          96,
+          50
         ],
         [
           "r",
-          983.48,
-          597.54,
-          47.99,
-          49.46
+          1000,
+          777,
+          96,
+          50
         ],
         [
           "r",
-          1052.06,
-          595.62,
-          40.89,
-          49.26
-        ],
-        [
-          "r",
-          984.25,
-          652.25,
-          47.99,
-          49.46
-        ],
-        [
-          "r",
-          1052.84,
-          650.33,
-          40.89,
-          49.26
-        ],
-        [
-          "r",
-          985.03,
-          706.95,
-          47.99,
-          49.46
-        ],
-        [
-          "r",
-          1053.62,
-          705.03,
-          40.89,
-          49.26
-        ],
-        [
-          "r",
-          985.81,
-          761.65,
-          47.99,
-          49.46
-        ],
-        [
-          "r",
-          1054.4,
-          759.73,
-          40.89,
-          49.26
+          1000,
+          836,
+          96,
+          50
         ]
       ],
       "svgBounds": {
-        "x": 982.64,
-        "y": 535.42,
-        "width": 112.83,
-        "height": 287.49,
-        "centerX": 1039.05,
-        "centerY": 679.17
+        "x": 1000,
+        "y": 600,
+        "width": 96,
+        "height": 286,
+        "centerX": 1048,
+        "centerY": 743
       },
       "sections": [
         "SEC-CENTRAL-DEPORTES"
@@ -270,26 +203,19 @@
       "shape": [
         [
           "r",
-          686.38,
-          669.34,
-          288.78,
-          358.03
-        ],
-        [
-          "grs",
-          686.38,
-          669.34,
-          288.78,
-          358.03
+          710,
+          718,
+          274,
+          344
         ]
       ],
       "svgBounds": {
-        "x": 686.38,
-        "y": 661.39,
-        "width": 288.78,
-        "height": 358.03,
-        "centerX": 830.77,
-        "centerY": 840.41
+        "x": 710,
+        "y": 718,
+        "width": 274,
+        "height": 344,
+        "centerX": 847,
+        "centerY": 890
       },
       "sections": [
         "SEC-CENTRAL-DEPORTES"
@@ -299,33 +225,24 @@
     {
       "id": "DEP-02",
       "category": "dep",
-      "name": "Pista de loza",
+      "name": "Cancha de uso múltiple · losa deportiva",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          684.52,
-          538.06,
-          285.67,
-          139.23,
-          "pat"
-        ],
-        [
-          "r",
-          703.75,
-          559.41,
-          33.98,
-          62.19,
-          "court"
+          710,
+          600,
+          274,
+          112
         ]
       ],
       "svgBounds": {
-        "x": 684.52,
-        "y": 530.11,
-        "width": 285.67,
-        "height": 139.23,
-        "centerX": 827.35,
-        "centerY": 599.73
+        "x": 710,
+        "y": 600,
+        "width": 274,
+        "height": 112,
+        "centerX": 847,
+        "centerY": 656
       },
       "sections": [
         "SEC-CENTRAL-DEPORTES"
@@ -340,34 +257,19 @@
       "shape": [
         [
           "r",
-          574.8,
-          142.74,
-          248.2,
-          164.42
-        ],
-        [
-          "saw",
-          581.98,
-          149.11,
-          232.74,
-          74.32
-        ],
-        [
-          "r",
-          604.45,
-          231.66,
-          189.61,
-          33.74,
-          "pat"
+          585,
+          127,
+          235,
+          119
         ]
       ],
       "svgBounds": {
-        "x": 574.8,
-        "y": 135.86,
-        "width": 248.2,
-        "height": 164.42,
-        "centerX": 698.9,
-        "centerY": 218.07
+        "x": 585,
+        "y": 127,
+        "width": 235,
+        "height": 119,
+        "centerX": 702.5,
+        "centerY": 186.5
       },
       "sections": [
         "SEC-NORTE"
@@ -382,34 +284,19 @@
       "shape": [
         [
           "r",
-          577.66,
-          344.04,
-          248.14,
-          160.05
-        ],
-        [
-          "r",
-          610.99,
-          358.43,
-          180.24,
-          40.04,
-          "pat"
-        ],
-        [
-          "saw",
-          585.87,
-          422.62,
-          232.74,
-          74.32
+          585,
+          274,
+          235,
+          117
         ]
       ],
       "svgBounds": {
-        "x": 577.66,
-        "y": 337.16,
-        "width": 248.14,
-        "height": 160.05,
-        "centerX": 701.73,
-        "centerY": 417.18
+        "x": 585,
+        "y": 274,
+        "width": 235,
+        "height": 117,
+        "centerX": 702.5,
+        "centerY": 332.5
       },
       "sections": [
         "SEC-NORTE"
@@ -424,34 +311,19 @@
       "shape": [
         [
           "r",
-          865.7,
-          134.6,
-          252.93,
-          164.56
-        ],
-        [
-          "saw",
-          872.88,
-          140.97,
-          237.47,
-          74.45
-        ],
-        [
-          "r",
-          895.35,
-          223.52,
-          194.34,
-          33.87,
-          "pat"
+          860,
+          127,
+          240,
+          119
         ]
       ],
       "svgBounds": {
-        "x": 865.7,
-        "y": 127.59,
-        "width": 252.93,
-        "height": 164.56,
-        "centerX": 992.16,
-        "centerY": 209.86
+        "x": 860,
+        "y": 127,
+        "width": 240,
+        "height": 119,
+        "centerX": 980,
+        "centerY": 186.5
       },
       "sections": [
         "SEC-NORTE"
@@ -466,34 +338,19 @@
       "shape": [
         [
           "r",
-          868.56,
-          335.9,
-          252.87,
-          160.18
-        ],
-        [
-          "r",
-          901.89,
-          350.29,
-          184.97,
-          40.17,
-          "pat"
-        ],
-        [
-          "saw",
-          876.77,
-          414.47,
-          237.47,
-          74.45
+          860,
+          274,
+          240,
+          117
         ]
       ],
       "svgBounds": {
-        "x": 868.56,
-        "y": 328.89,
-        "width": 252.87,
-        "height": 160.18,
-        "centerX": 994.99,
-        "centerY": 408.98
+        "x": 860,
+        "y": 274,
+        "width": 240,
+        "height": 117,
+        "centerX": 980,
+        "centerY": 332.5
       },
       "sections": [
         "SEC-NORTE"
@@ -508,34 +365,19 @@
       "shape": [
         [
           "r",
-          1156.6,
-          126.46,
-          250.57,
-          164.49
-        ],
-        [
-          "saw",
-          1163.78,
-          132.83,
-          235.1,
-          74.38
-        ],
-        [
-          "r",
-          1186.25,
-          215.38,
-          191.97,
-          33.81,
-          "pat"
+          1150,
+          127,
+          250,
+          119
         ]
       ],
       "svgBounds": {
-        "x": 1156.6,
-        "y": 119.51,
-        "width": 250.57,
-        "height": 164.49,
-        "centerX": 1281.88,
-        "centerY": 201.75
+        "x": 1150,
+        "y": 127,
+        "width": 250,
+        "height": 119,
+        "centerX": 1275,
+        "centerY": 186.5
       },
       "sections": [
         "SEC-NORTE"
@@ -550,34 +392,19 @@
       "shape": [
         [
           "r",
-          1159.46,
-          327.76,
-          250.51,
-          160.11
-        ],
-        [
-          "r",
-          1192.79,
-          342.15,
-          182.61,
-          40.11,
-          "pat"
-        ],
-        [
-          "saw",
-          1167.67,
-          406.33,
-          235.1,
-          74.38
+          1150,
+          274,
+          250,
+          117
         ]
       ],
       "svgBounds": {
-        "x": 1159.46,
-        "y": 320.81,
-        "width": 250.51,
-        "height": 160.11,
-        "centerX": 1284.71,
-        "centerY": 400.87
+        "x": 1150,
+        "y": 274,
+        "width": 250,
+        "height": 117,
+        "centerX": 1275,
+        "centerY": 332.5
       },
       "sections": [
         "SEC-NORTE"
@@ -592,34 +419,19 @@
       "shape": [
         [
           "r",
-          1449.86,
-          118.25,
-          262.39,
-          164.82
-        ],
-        [
-          "saw",
-          1457.05,
-          124.62,
-          246.93,
-          74.71
-        ],
-        [
-          "r",
-          1479.52,
-          207.17,
-          203.8,
-          34.14,
-          "pat"
+          1440,
+          127,
+          240,
+          119
         ]
       ],
       "svgBounds": {
-        "x": 1449.86,
-        "y": 110.97,
-        "width": 262.39,
-        "height": 164.82,
-        "centerX": 1581.06,
-        "centerY": 193.38
+        "x": 1440,
+        "y": 127,
+        "width": 240,
+        "height": 119,
+        "centerX": 1560,
+        "centerY": 186.5
       },
       "sections": [
         "SEC-NORTE"
@@ -634,34 +446,19 @@
       "shape": [
         [
           "r",
-          1452.72,
-          319.55,
-          262.33,
-          160.44
-        ],
-        [
-          "r",
-          1486.05,
-          333.94,
-          194.43,
-          40.44,
-          "pat"
-        ],
-        [
-          "saw",
-          1460.94,
-          398.12,
-          246.93,
-          74.71
+          1440,
+          274,
+          240,
+          117
         ]
       ],
       "svgBounds": {
-        "x": 1452.72,
-        "y": 312.27,
-        "width": 262.33,
-        "height": 160.44,
-        "centerX": 1583.89,
-        "centerY": 392.49
+        "x": 1440,
+        "y": 274,
+        "width": 240,
+        "height": 117,
+        "centerX": 1560,
+        "centerY": 332.5
       },
       "sections": [
         "SEC-NORTE"
@@ -671,31 +468,24 @@
     {
       "id": "PAB-09",
       "category": "pab",
-      "name": "Pabellón centro-este",
+      "name": "Pabellón centro-este · bloque superior",
       "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          1389.36,
-          522.71,
-          327.93,
-          118.54
-        ],
-        [
-          "saw",
-          1394.15,
-          526.95,
-          318.35,
-          109.52
+          1390,
+          600,
+          320,
+          112
         ]
       ],
       "svgBounds": {
-        "x": 1389.36,
-        "y": 513.57,
-        "width": 327.93,
-        "height": 118.54,
-        "centerX": 1553.33,
-        "centerY": 572.84
+        "x": 1390,
+        "y": 600,
+        "width": 320,
+        "height": 112,
+        "centerX": 1550,
+        "centerY": 656
       },
       "sections": [
         "SEC-NORESTE"
@@ -705,67 +495,52 @@
     {
       "id": "INF-01",
       "category": "edi",
-      "name": "Información General",
+      "name": "Bloques de apoyo oeste · franja norte",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          172.68,
-          149.62,
-          146.75,
-          345.31,
-          "lt"
+          145,
+          135,
+          92,
+          51
         ],
         [
           "r",
-          186.99,
-          157.98,
-          128.21,
-          38.58
+          145,
+          207,
+          92,
+          51
         ],
         [
           "r",
-          187.8,
-          214.87,
-          128.21,
-          38.58
+          145,
+          279,
+          92,
+          51
         ],
         [
           "r",
-          188.61,
-          271.75,
-          128.21,
-          38.58
+          145,
+          351,
+          92,
+          51
         ],
         [
           "r",
-          189.42,
-          328.64,
-          128.21,
-          38.58
-        ],
-        [
-          "r",
-          190.23,
-          385.53,
-          128.21,
-          38.58
-        ],
-        [
-          "r",
-          191.03,
-          442.42,
-          128.21,
-          38.58
+          145,
+          423,
+          92,
+          51
         ]
       ],
       "svgBounds": {
-        "x": 172.68,
-        "y": 145.65,
-        "width": 146.75,
-        "height": 345.31,
-        "centerX": 246.05,
-        "centerY": 318.3
+        "x": 145,
+        "y": 135,
+        "width": 92,
+        "height": 339,
+        "centerX": 191,
+        "centerY": 304.5
       },
       "sections": [
         "SEC-NORTE"
@@ -775,24 +550,24 @@
     {
       "id": "AUD-01",
       "category": "edi",
-      "name": "Auditorio",
-      "status": "Confirmado por usuario",
+      "name": "Bloque modular oeste",
+      "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          377.12,
-          551.04,
-          120.74,
-          178.35
+          432,
+          610,
+          92,
+          185
         ]
       ],
       "svgBounds": {
-        "x": 377.12,
-        "y": 547.73,
-        "width": 120.74,
-        "height": 178.35,
-        "centerX": 437.49,
-        "centerY": 636.9
+        "x": 432,
+        "y": 610,
+        "width": 92,
+        "height": 185,
+        "centerX": 478,
+        "centerY": 702.5
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -801,33 +576,25 @@
     },
     {
       "id": "EST-02",
-      "category": "est",
-      "name": "Cubiertas de estacionamiento · 3 módulos",
+      "category": "pat",
+      "name": "Estacionamiento oeste · área vehicular",
       "status": "Confirmado por usuario",
       "shape": [
         [
-          "p",
-          "298.44,558.49 320.52,563.57 316.54,616.65 289.24,610.41",
-          "carport"
-        ],
-        [
-          "p",
-          "284.66,620.61 321.4,625.49 317.29,669.16 276.99,663.72",
-          "carport"
-        ],
-        [
-          "p",
-          "271.69,673.94 317.21,680.55 309.28,721.48 263.76,715.1",
-          "carport"
+          "r",
+          110,
+          600,
+          300,
+          220
         ]
       ],
       "svgBounds": {
-        "x": 261.55,
-        "y": 557.88,
-        "width": 61.21,
-        "height": 164.88,
-        "centerX": 292.15,
-        "centerY": 640.32
+        "x": 110,
+        "y": 600,
+        "width": 300,
+        "height": 220,
+        "centerX": 260,
+        "centerY": 710
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -837,10 +604,25 @@
     {
       "id": "NO-02",
       "category": "edi",
-      "name": "Bloque cercano al jardín norte-oeste",
-      "status": "Por verificar",
-      "shape": [],
-      "svgBounds": null,
+      "name": "Bloque noroeste junto al jardín",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          286,
+          258,
+          115,
+          120
+        ]
+      ],
+      "svgBounds": {
+        "x": 286,
+        "y": 258,
+        "width": 115,
+        "height": 120,
+        "centerX": 343.5,
+        "centerY": 318
+      },
       "sections": [
         "SEC-NORTE"
       ],
@@ -849,31 +631,31 @@
     {
       "id": "NO-01",
       "category": "edi",
-      "name": "Bloques noroeste",
+      "name": "Bloque noroeste superior y anexo",
       "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          373.77,
-          148.37,
-          180.92,
-          88.18
+          282,
+          130,
+          125,
+          65
         ],
         [
           "r",
-          382.23,
-          244.45,
-          123.67,
-          51.58
+          289,
+          211,
+          70,
+          32
         ]
       ],
       "svgBounds": {
-        "x": 373.77,
-        "y": 143.34,
-        "width": 181.8,
-        "height": 149.44,
-        "centerX": 464.67,
-        "centerY": 218.06
+        "x": 282,
+        "y": 130,
+        "width": 125,
+        "height": 113,
+        "centerX": 344.5,
+        "centerY": 186.5
       },
       "sections": [
         "SEC-NORTE"
@@ -883,25 +665,21 @@
     {
       "id": "PAT-01",
       "category": "pat",
-      "name": "Patio oeste",
+      "name": "Patio oeste y circulación peatonal",
       "status": "Identificado en imagen",
       "shape": [
         [
-          "r",
-          145.16,
-          544.4,
-          116.13,
-          186.97,
-          "lt"
+          "p",
+          "125,827 407,827 407,1055 145,1055 125,1005"
         ]
       ],
       "svgBounds": {
-        "x": 145.16,
-        "y": 541.22,
-        "width": 116.13,
-        "height": 186.97,
-        "centerX": 203.23,
-        "centerY": 634.71
+        "x": 125,
+        "y": 827,
+        "width": 282,
+        "height": 228,
+        "centerX": 266,
+        "centerY": 941
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -911,24 +689,24 @@
     {
       "id": "ING-01",
       "category": "cir",
-      "name": "Ingreso principal · portón peatonal",
-      "status": "Confirmado por usuario",
+      "name": "Puerta de acceso oeste · portón peatonal",
+      "status": "Identificado en imagen",
       "shape": [
         [
           "c",
-          145.04,
-          535.64,
-          10.02,
+          96,
+          785,
+          9,
           "entry"
         ]
       ],
       "svgBounds": {
-        "x": 134.5,
-        "y": 525.73,
-        "width": 21.09,
-        "height": 19.84,
-        "centerX": 145.04,
-        "centerY": 535.64
+        "x": 87,
+        "y": 776,
+        "width": 18,
+        "height": 18,
+        "centerX": 96,
+        "centerY": 785
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -938,24 +716,24 @@
     {
       "id": "BBVA-01",
       "category": "edi",
-      "name": "BBVA",
+      "name": "Bloque oeste · edificio principal",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          229.43,
-          813.46,
-          134.18,
-          126.24
+          235,
+          875,
+          165,
+          126
         ]
       ],
       "svgBounds": {
-        "x": 229.43,
-        "y": 809.76,
-        "width": 134.18,
-        "height": 126.24,
-        "centerX": 296.52,
-        "centerY": 872.87
+        "x": 235,
+        "y": 875,
+        "width": 165,
+        "height": 126,
+        "centerX": 317.5,
+        "centerY": 938
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -965,24 +743,24 @@
     {
       "id": "LAR-01",
       "category": "edi",
-      "name": "Nave de servicios",
+      "name": "Bloque longitudinal oeste",
       "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          274.02,
-          954.49,
-          237.25,
-          59.13
+          260,
+          1005,
+          260,
+          50
         ]
       ],
       "svgBounds": {
-        "x": 274.02,
-        "y": 947.87,
-        "width": 237.25,
-        "height": 59.13,
-        "centerX": 392.65,
-        "centerY": 977.44
+        "x": 260,
+        "y": 1005,
+        "width": 260,
+        "height": 50,
+        "centerX": 390,
+        "centerY": 1030
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -992,24 +770,24 @@
     {
       "id": "IND-01",
       "category": "edi",
-      "name": "Industria Alimentaria",
+      "name": "Bloque de Industria Alimentaria",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          512.61,
-          761.76,
-          135.86,
-          244.39
+          530,
+          850,
+          155,
+          200
         ]
       ],
       "svgBounds": {
-        "x": 512.61,
-        "y": 758.05,
-        "width": 135.86,
-        "height": 244.39,
-        "centerX": 580.55,
-        "centerY": 880.25
+        "x": 530,
+        "y": 850,
+        "width": 155,
+        "height": 200,
+        "centerX": 607.5,
+        "centerY": 950
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -1019,25 +797,24 @@
     {
       "id": "COM-02",
       "category": "com",
-      "name": "Comedor central · Industria Alimentaria",
+      "name": "Comedor central · subárea",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          515.04,
-          766.07,
-          128.46,
-          56.09,
-          "canteen"
+          548,
+          875,
+          120,
+          65
         ]
       ],
       "svgBounds": {
-        "x": 515.04,
-        "y": 762.49,
-        "width": 128.46,
-        "height": 56.09,
-        "centerX": 579.27,
-        "centerY": 790.54
+        "x": 548,
+        "y": 875,
+        "width": 120,
+        "height": 65,
+        "centerX": 608,
+        "centerY": 907.5
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -1052,36 +829,33 @@
       "shape": [
         [
           "r",
-          647.52,
-          764.55,
-          36.35,
-          62.26,
-          "stall"
+          680,
+          860,
+          24,
+          36
         ],
         [
           "r",
-          648.73,
-          849.88,
-          36.35,
-          62.26,
-          "stall"
+          680,
+          910,
+          24,
+          36
         ],
         [
           "r",
-          649.94,
-          935.22,
-          36.35,
-          62.26,
-          "stall"
+          680,
+          960,
+          24,
+          36
         ]
       ],
       "svgBounds": {
-        "x": 647.52,
-        "y": 763.56,
-        "width": 38.77,
-        "height": 232.93,
-        "centerX": 666.9,
-        "centerY": 880.02
+        "x": 680,
+        "y": 860,
+        "width": 24,
+        "height": 136,
+        "centerX": 692,
+        "centerY": 928
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -1091,24 +865,24 @@
     {
       "id": "TUT-01",
       "category": "edi",
-      "name": "Tutoría",
+      "name": "Tutoría · módulo sur del eje central",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          972.55,
-          827.69,
-          117.5,
-          117.02
+          1000,
+          895,
+          100,
+          135
         ]
       ],
       "svgBounds": {
-        "x": 972.55,
-        "y": 824.44,
-        "width": 117.5,
-        "height": 117.02,
-        "centerX": 1031.3,
-        "centerY": 882.95
+        "x": 1000,
+        "y": 895,
+        "width": 100,
+        "height": 135,
+        "centerX": 1050,
+        "centerY": 962.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1118,24 +892,24 @@
     {
       "id": "CE-01",
       "category": "edi",
-      "name": "Diseño Gráfico · Bloque A",
+      "name": "Diseño Gráfico · bloque A",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          1162.38,
-          533.44,
-          179.12,
-          127.5
+          1160,
+          600,
+          180,
+          120
         ]
       ],
       "svgBounds": {
-        "x": 1162.38,
-        "y": 528.47,
-        "width": 179.12,
-        "height": 127.5,
-        "centerX": 1251.94,
-        "centerY": 592.22
+        "x": 1160,
+        "y": 600,
+        "width": 180,
+        "height": 120,
+        "centerX": 1250,
+        "centerY": 660
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1145,24 +919,24 @@
     {
       "id": "CE-02",
       "category": "edi",
-      "name": "Diseño Gráfico · Bloque B",
+      "name": "Diseño Gráfico · bloque B",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "r",
-          1157.21,
-          669.29,
-          174.67,
-          147.06
+          1160,
+          735,
+          180,
+          130
         ]
       ],
       "svgBounds": {
-        "x": 1157.21,
-        "y": 664.46,
-        "width": 174.67,
-        "height": 147.06,
-        "centerX": 1244.55,
-        "centerY": 737.99
+        "x": 1160,
+        "y": 735,
+        "width": 180,
+        "height": 130,
+        "centerX": 1250,
+        "centerY": 800
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1177,19 +951,19 @@
       "shape": [
         [
           "r",
-          1152.82,
-          859.85,
-          134.56,
-          152.49
+          1160,
+          895,
+          180,
+          145
         ]
       ],
       "svgBounds": {
-        "x": 1152.82,
-        "y": 856.15,
-        "width": 134.56,
-        "height": 152.49,
-        "centerX": 1220.1,
-        "centerY": 932.39
+        "x": 1160,
+        "y": 895,
+        "width": 180,
+        "height": 145,
+        "centerX": 1250,
+        "centerY": 967.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1204,26 +978,26 @@
       "shape": [
         [
           "r",
-          1394.06,
-          853.1,
-          243.32,
-          153.35
+          1390,
+          895,
+          250,
+          145
         ],
         [
-          "sol",
-          1394.06,
-          853.1,
-          243.32,
-          153.35
+          "r",
+          1645,
+          905,
+          48,
+          135
         ]
       ],
       "svgBounds": {
-        "x": 1394.06,
-        "y": 846.35,
-        "width": 243.32,
-        "height": 153.35,
-        "centerX": 1515.72,
-        "centerY": 923.02
+        "x": 1390,
+        "y": 895,
+        "width": 303,
+        "height": 145,
+        "centerX": 1541.5,
+        "centerY": 967.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1238,26 +1012,26 @@
       "shape": [
         [
           "r",
-          1766.15,
-          564.69,
-          91.17,
-          426.86
+          1750,
+          600,
+          185,
+          165
         ],
         [
           "r",
-          1858.39,
-          562.11,
-          67.52,
-          426.2
+          1750,
+          785,
+          185,
+          245
         ]
       ],
       "svgBounds": {
-        "x": 1766.15,
-        "y": 560.39,
-        "width": 159.76,
-        "height": 428.78,
-        "centerX": 1846.03,
-        "centerY": 774.78
+        "x": 1750,
+        "y": 600,
+        "width": 185,
+        "height": 430,
+        "centerX": 1842.5,
+        "centerY": 815
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1267,73 +1041,31 @@
     {
       "id": "SUR-01",
       "category": "edi",
-      "name": "Talleres del sur",
-      "status": "Por verificar",
+      "name": "Módulos del sector sur-oeste",
+      "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          630.68,
-          1078.04,
-          124.35,
-          99.72
+          630,
+          1110,
+          155,
+          75
         ],
         [
           "r",
-          796.35,
-          1082.15,
-          119.25,
-          73.33
-        ],
-        [
-          "r",
-          919.46,
-          1087.46,
-          67.4,
-          85
-        ],
-        [
-          "r",
-          773.82,
-          1161.59,
-          125.28,
-          165.36
-        ],
-        [
-          "r",
-          656.82,
-          1252.42,
-          100.39,
-          77.17
-        ],
-        [
-          "r",
-          990.07,
-          1061.41,
-          153.79,
-          174.9
-        ],
-        [
-          "r",
-          992.56,
-          1236.45,
-          152.61,
-          91.76
-        ],
-        [
-          "r",
-          325.77,
-          1266.06,
-          190.2,
-          75.31
+          630,
+          1205,
+          155,
+          75
         ]
       ],
       "svgBounds": {
-        "x": 323.13,
-        "y": 1057.17,
-        "width": 822.04,
-        "height": 285.47,
-        "centerX": 734.15,
-        "centerY": 1199.91
+        "x": 630,
+        "y": 1110,
+        "width": 155,
+        "height": 170,
+        "centerX": 707.5,
+        "centerY": 1195
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1343,47 +1075,24 @@
     {
       "id": "AUT-01",
       "category": "edi",
-      "name": "Escuela Automotriz",
+      "name": "Edificio principal del sector sur-este",
       "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          1146.32,
-          1067.98,
-          273.28,
-          265.74
-        ],
-        [
-          "r",
-          1421.29,
-          1104.06,
-          82.9,
-          177.29,
-          "lt"
-        ],
-        [
-          "r",
-          1505.8,
-          1057.92,
-          410.58,
-          278.33
-        ],
-        [
-          "r",
-          1328.68,
-          1080.39,
-          91.43,
-          111.92,
-          "pat"
+          1490,
+          1110,
+          430,
+          175
         ]
       ],
       "svgBounds": {
-        "x": 1146.32,
-        "y": 1046.53,
-        "width": 770.07,
-        "height": 288.39,
-        "centerX": 1531.35,
-        "centerY": 1190.73
+        "x": 1490,
+        "y": 1110,
+        "width": 430,
+        "height": 175,
+        "centerX": 1705,
+        "centerY": 1197.5
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1393,69 +1102,55 @@
     {
       "id": "VER-01",
       "category": "ver",
-      "name": "Jardín norte con sendero",
+      "name": "Jardín norte-oeste con senderos",
       "status": "Identificado en imagen",
       "shape": [
         [
           "p",
-          "360.63,389.52 479.13,403.71 498.99,468.83 362.06,490.17"
+          "280,300 355,295 505,345 500,495 450,520 300,500"
         ]
       ],
       "svgBounds": {
-        "x": 360.63,
-        "y": 385.68,
-        "width": 138.6,
-        "height": 104.49,
-        "centerX": 429.93,
-        "centerY": 437.92
+        "x": 280,
+        "y": 295,
+        "width": 225,
+        "height": 225,
+        "centerX": 392.5,
+        "centerY": 407.5
       },
       "sections": [
-        "SEC-NORTE",
-        "SEC-VERDE-PATIOS"
+        "SEC-NORTE"
       ],
       "sectionId": "SEC-NORTE"
     },
     {
       "id": "VER-02",
       "category": "ver",
-      "name": "Parque ajardinado junto al auditorio",
+      "name": "Jardines lineales junto a la zona deportiva",
       "status": "Identificado en imagen",
       "shape": [
         [
-          "p",
-          "542.65,544.22 675.09,540.51 677.61,717.74 545.17,721.45",
-          "park"
+          "r",
+          405,
+          600,
+          100,
+          220
         ],
         [
-          "trail",
-          "M 556.99 554.76 C 562.1 580.88 583.75 606.54 612.2 610.13 C 640.64 613.71 668.74 593.22 666 567.03 C 665.85 556.09 656.26 547.6 646.74 543.49"
-        ],
-        [
-          "tree",
-          558.24,
-          642.28,
-          5.46
-        ],
-        [
-          "tree",
-          615.4,
-          669.14,
-          6.6
-        ],
-        [
-          "tree",
-          580.42,
-          705.14,
-          5.01
+          "r",
+          535,
+          600,
+          145,
+          220
         ]
       ],
       "svgBounds": {
-        "x": 542.65,
-        "y": 540.51,
-        "width": 134.96,
-        "height": 180.94,
-        "centerX": 610.13,
-        "centerY": 630.98
+        "x": 405,
+        "y": 600,
+        "width": 275,
+        "height": 220,
+        "centerX": 542.5,
+        "centerY": 710
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1465,25 +1160,21 @@
     {
       "id": "VER-03",
       "category": "ver",
-      "name": "Plaza con estatua",
-      "status": "Confirmado por usuario",
+      "name": "Plaza central-este con elementos ornamentales",
+      "status": "Identificado en imagen",
       "shape": [
         [
-          "r",
-          389.17,
-          732.38,
-          121.3,
-          217.74,
-          "pat"
+          "p",
+          "1390,748 1708,748 1708,875 1390,875"
         ]
       ],
       "svgBounds": {
-        "x": 389.17,
-        "y": 729.07,
-        "width": 121.3,
-        "height": 217.74,
-        "centerX": 449.82,
-        "centerY": 837.94
+        "x": 1390,
+        "y": 748,
+        "width": 318,
+        "height": 127,
+        "centerX": 1549,
+        "centerY": 811.5
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1493,40 +1184,23 @@
     {
       "id": "MON-01",
       "category": "ver",
-      "name": "Estatua de la plaza",
+      "name": "Elemento ornamental de la plaza",
       "status": "Confirmado por usuario",
       "shape": [
         [
           "c",
-          449.88,
-          842.32,
-          7.28,
-          "monument-head"
-        ],
-        [
-          "r",
-          444.06,
-          849.05,
-          12.07,
-          17.84,
-          "monument-body"
-        ],
-        [
-          "r",
-          438.4,
-          866.71,
-          23.74,
-          7.23,
-          "monument-base"
+          1545,
+          812,
+          13
         ]
       ],
       "svgBounds": {
-        "x": 437.95,
-        "y": 834.98,
-        "width": 24.19,
-        "height": 38.3,
-        "centerX": 450.05,
-        "centerY": 854.13
+        "x": 1532,
+        "y": 799,
+        "width": 26,
+        "height": 26,
+        "centerX": 1545,
+        "centerY": 812
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1536,87 +1210,83 @@
     {
       "id": "VER-04",
       "category": "ver",
-      "name": "Patio verde centro-este",
+      "name": "Franja verde junto al pabellón centro-este",
       "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          1390.98,
-          636.48,
-          327.03,
-          55.08
+          1390,
+          713,
+          320,
+          31
         ]
       ],
       "svgBounds": {
-        "x": 1390.98,
-        "y": 627.35,
-        "width": 327.03,
-        "height": 55.08,
-        "centerX": 1554.49,
-        "centerY": 654.89
+        "x": 1390,
+        "y": 713,
+        "width": 320,
+        "height": 31,
+        "centerX": 1550,
+        "centerY": 728.5
       },
       "sections": [
-        "SEC-ESTE-TALLERES",
         "SEC-VERDE-PATIOS"
       ],
-      "sectionId": "SEC-ESTE-TALLERES"
+      "sectionId": "SEC-VERDE-PATIOS"
     },
     {
       "id": "VER-05",
       "category": "ver",
-      "name": "Patio de equipos",
+      "name": "Patio de equipos del sector este",
       "status": "Por verificar",
       "shape": [
         [
           "r",
-          1392.25,
-          726.19,
-          287.38,
-          93.34,
-          "pat"
+          1390,
+          878,
+          320,
+          165
         ]
       ],
       "svgBounds": {
-        "x": 1392.25,
-        "y": 718.18,
-        "width": 287.38,
-        "height": 93.34,
-        "centerX": 1535.95,
-        "centerY": 764.86
+        "x": 1390,
+        "y": 878,
+        "width": 320,
+        "height": 165,
+        "centerX": 1550,
+        "centerY": 960.5
       },
       "sections": [
-        "SEC-ESTE-TALLERES",
         "SEC-VERDE-PATIOS"
       ],
-      "sectionId": "SEC-ESTE-TALLERES"
+      "sectionId": "SEC-VERDE-PATIOS"
     },
     {
       "id": "VER-06",
       "category": "ver",
-      "name": "Franja verde",
+      "name": "Franja verde entre talleres del este",
       "status": "Identificado en imagen",
       "shape": [
         [
           "r",
-          1290,
-          856.01,
-          54.21,
-          154.62
+          1338,
+          885,
+          32,
+          158
         ]
       ],
       "svgBounds": {
-        "x": 1290,
-        "y": 854.56,
-        "width": 54.21,
-        "height": 154.62,
-        "centerX": 1317.1,
-        "centerY": 931.87
+        "x": 1338,
+        "y": 885,
+        "width": 32,
+        "height": 158,
+        "centerX": 1354,
+        "centerY": 964
       },
       "sections": [
-        "SEC-ESTE-TALLERES",
         "SEC-VERDE-PATIOS"
       ],
-      "sectionId": "SEC-ESTE-TALLERES"
+      "sectionId": "SEC-VERDE-PATIOS"
     },
     {
       "id": "ACC-01",
@@ -1629,6 +1299,182 @@
         "SEC-OESTE-SERVICIOS"
       ],
       "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "NE-01",
+      "category": "edi",
+      "name": "Bloque superior del noreste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1780,
+          112,
+          155,
+          67
+        ],
+        [
+          "r",
+          1885,
+          145,
+          50,
+          38
+        ]
+      ],
+      "svgBounds": {
+        "x": 1780,
+        "y": 112,
+        "width": 155,
+        "height": 71,
+        "centerX": 1857.5,
+        "centerY": 147.5
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "SUR-02",
+      "category": "edi",
+      "name": "Bloque aislado del extremo sur-oeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          130,
+          1165,
+          112,
+          120
+        ]
+      ],
+      "svgBounds": {
+        "x": 130,
+        "y": 1165,
+        "width": 112,
+        "height": 120,
+        "centerX": 186,
+        "centerY": 1225
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-03",
+      "category": "edi",
+      "name": "Bloque sur con cubierta solar",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          815,
+          1110,
+          190,
+          175
+        ]
+      ],
+      "svgBounds": {
+        "x": 815,
+        "y": 1110,
+        "width": 190,
+        "height": 175,
+        "centerX": 910,
+        "centerY": 1197.5
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-04",
+      "category": "edi",
+      "name": "Módulos técnicos de la franja sur central",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1015,
+          1110,
+          125,
+          78
+        ],
+        [
+          "r",
+          1015,
+          1196,
+          125,
+          84
+        ]
+      ],
+      "svgBounds": {
+        "x": 1015,
+        "y": 1110,
+        "width": 125,
+        "height": 170,
+        "centerX": 1077.5,
+        "centerY": 1195
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-05",
+      "category": "edi",
+      "name": "Taller del sector sur centro-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1160,
+          1110,
+          205,
+          165
+        ]
+      ],
+      "svgBounds": {
+        "x": 1160,
+        "y": 1110,
+        "width": 205,
+        "height": 165,
+        "centerX": 1262.5,
+        "centerY": 1192.5
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-06",
+      "category": "edi",
+      "name": "Anexo del sector sur-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1375,
+          1130,
+          105,
+          125
+        ]
+      ],
+      "svgBounds": {
+        "x": 1375,
+        "y": 1130,
+        "width": 105,
+        "height": 125,
+        "centerX": 1427.5,
+        "centerY": 1192.5
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
     }
   ],
   "infrastructure": [
@@ -2160,7 +2006,7 @@
     {
       "id": "SEC-NORTE",
       "name": "Pabellones norte",
-      "description": "Ocho pabellones en dos filas y bloques de apoyo del sector norte.",
+      "description": "Ocho pabellones en dos filas, cinco bloques de apoyo oeste y dos bloques noroeste.",
       "elements": [
         "PAB-01",
         "PAB-02",
@@ -2184,6 +2030,7 @@
         "TOR-01",
         "TOR-02",
         "TOR-03",
+        "NE-01",
         "PAB-09",
         "PAT-02"
       ]
@@ -2217,7 +2064,7 @@
     {
       "id": "SEC-ESTE-TALLERES",
       "name": "Talleres y bloques del este",
-      "description": "Bloques de diseño, nave solar, naves largas y patios de equipos.",
+      "description": "Pabellón centro-este, bloques de talleres, nave solar, naves largas y patios.",
       "elements": [
         "CE-01",
         "CE-02",
@@ -2233,10 +2080,15 @@
     {
       "id": "SEC-SUR-TALLERES",
       "name": "Talleres del sur",
-      "description": "Pirámide, talleres y escuela automotriz.",
+      "description": "Pirámide y bloques individuales de los talleres del borde sur y edificio principal del extremo este.",
       "elements": [
         "PIR-01",
         "SUR-01",
+        "SUR-02",
+        "SUR-03",
+        "SUR-04",
+        "SUR-05",
+        "SUR-06",
         "AUT-01"
       ]
     },
