@@ -4,7 +4,7 @@
 
 - Fuente visual vigente: imagen final suministrada por el usuario, con lienzo **2048 × 1462 píxeles**.
 - Ruta única esperada para el recurso del visor: `public/data/croquis-v2.webp`.
-- Inventario de esta rama: **59 registros de elementos** y **19 tramos de infraestructura**.
+- Inventario de esta rama: **59 registros de elementos** y **21 tramos de infraestructura**.
 - Estados: 17 confirmados por el usuario, 40 identificados en la imagen y 2 por verificar.
 - El detalle vegetal contiene **225 copas aproximadas**, agrupadas en ocho registros para facilitar su edición por sector.
 - Escala métrica: no definida (`metricScale: null`).
