@@ -45,6 +45,16 @@ Las agrupaciones son objetos editables en el editor 2D; en Three.js las copas y 
 
 Se conservó el estado anterior en public/data/versions/campus-v2.0-before-detail-pass.json antes de actualizar la distribución activa.
 
+
+## Corrección de terreno y circulación exterior
+
+- El plano base del terreno tiene exactamente las dimensiones del lienzo del croquis (2048 × 1462 px); no añade un margen de 5 unidades que aparezca como una franja gris.
+- El material del terreno usa el mismo color que el fondo de escena, de modo que el exterior del plano no forme un rectángulo de color distinto.
+- El tráfico exterior se define por ocho trayectorias de carril separadas, con tres vehículos por trayectoria. El sentido de cada ruta sigue las flechas del croquis: dos sentidos opuestos en cada avenida.
+- La orientación del vehículo se calcula desde la tangente de su ruta y el eje longitudinal local X de su carrocería. No se asigna aleatoriamente el sentido dentro de una misma trayectoria.
+- Los vehículos se redujeron ligeramente para mantenerlos dentro de la anchura visual de los carriles. Las trayectorias son aproximaciones gráficas del plano, no datos de tránsito real.
+- Se retiró el pequeño conjunto de árboles heredado de coordenadas del croquis anterior; el arbolado activo procede únicamente de las ocho agrupaciones registradas en `campus.json`.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
