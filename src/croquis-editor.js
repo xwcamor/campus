@@ -100,11 +100,15 @@ function transformRectLike(shape,bounds,transform) {
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
   return [shape[0],Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),...shape.slice(5)];
 }
-function mirrorOrientation(value,transform){
-  let direction=value||"west";
-  if(transform.sx<0)direction=({west:"east",east:"west",north:"north",south:"south"})[direction]||direction;
-  if(transform.sy<0)direction=({north:"south",south:"north",west:"west",east:"east"})[direction]||direction;
-  return direction;
+function transformOrientation(value,transform){
+  const vectors={west:[-1,0],east:[1,0],north:[0,-1],south:[0,1]};
+  let [x,y]=vectors[value||"west"]||vectors.west;
+  x*=transform.sx??1;
+  y*=transform.sy??1;
+  const angle=Number(transform.angle)||0,cos=Math.cos(angle),sin=Math.sin(angle);
+  const rx=cos*x-sin*y,ry=sin*x+cos*y;
+  if(Math.abs(rx)>Math.abs(ry))return rx<0?"west":"east";
+  return ry<0?"north":"south";
 }
 function transformElement(base,transform) {
   const bounds=getBounds(base);
@@ -118,7 +122,7 @@ function transformElement(base,transform) {
     const scale=Math.sqrt(Math.abs(transform.sx*transform.sy));
     if(Number.isFinite(result.width))result.width=Math.max(.05,result.width*scale);
     if(Number.isFinite(result.thickness))result.thickness=Math.max(.05,result.thickness*scale);
-    if(result.orientation)result.orientation=mirrorOrientation(result.orientation,transform);
+    if(result.orientation)result.orientation=transformOrientation(result.orientation,transform);
     return result;
   }
   result.shape=(base.shape||[]).map(shape=>{
@@ -163,7 +167,7 @@ function transformElement(base,transform) {
     }
     return clone(shape);
   });
-  if(result.orientation)result.orientation=mirrorOrientation(result.orientation,transform);
+  if(result.orientation)result.orientation=transformOrientation(result.orientation,transform);
   const nextBounds=getBounds(result);
   if(nextBounds){
     result.svgBounds={
@@ -206,8 +210,8 @@ export function createCroquisEditor({root,initialData}) {
   const elementStatusInput=root.querySelector('#editor-element-status');
   const elementBoundsOutput=root.querySelector('#editor-element-bounds');
   const elementApplyButton=root.querySelector('#editor-element-apply');
-  const flipHorizontalButton=root.querySelector('#editor-flip-h');
-  const flipVerticalButton=root.querySelector('#editor-flip-v');
+  const rotateLeftButton=root.querySelector('#editor-rotate-left');
+  const rotateRightButton=root.querySelector('#editor-rotate-right');
   let original=clone(initialData);
   let working=clone(initialData);
   let selectedId=null;
@@ -621,19 +625,29 @@ export function createCroquisEditor({root,initialData}) {
     setStatus('Movido '+listLabel(target[index])+' · '+fmt(dx)+', '+fmt(dy)+' px.');
     return true;
   }
-  function flipSelected(sx,sy) {
-    if(!selectedId){setStatus('Selecciona primero un elemento o tramo para voltearlo.');return;}
-    const target=collection(working,selectedKind),index=target.findIndex(item=>item.id===selectedId),element=target[index];
-    if(!element||!getBounds(element)){setStatus('Este registro no tiene una huella geométrica que se pueda voltear.');return;}
+  function rotateSelected(angle){
+    if(!selectedId){
+      setStatus('Selecciona primero un objeto o tramo para girarlo.');
+      return;
+    }
+    const target=collection(working,selectedKind);
+    const index=target.findIndex(item=>item.id===selectedId);
+    const element=target[index];
+    if(!element||!getBounds(element)){
+      setStatus('Este elemento no tiene una geometría que se pueda girar.');
+      return;
+    }
     storeUndoSnapshot();
-    const updated=transformElement(element,{sx,sy,angle:0,dx:0,dy:0});target[index]=updated;
-    renderCanvas();renderList();syncProperties();updateHistoryButtons();
-    const directional=['car','access'].includes(updated.category)||Boolean(updated.orientation);
-    const symmetric=(updated.shape||[]).length===1&&(updated.shape[0]?.[0]==='r'||updated.shape[0]?.[0]==='c');
-    setStatus(directional?'Volteo aplicado. También se invirtió la orientación de '+listLabel(updated)+'.':symmetric?'Volteo aplicado. La huella es simétrica y conserva la misma silueta.':'Volteo aplicado a todas las piezas de '+listLabel(updated)+'.');
+    target[index]=transformElement(element,{sx:1,sy:1,angle,dx:0,dy:0});
+    renderCanvas();
+    renderList();
+    syncProperties();
+    updateHistoryButtons();
+    const degrees=Math.round(angle*180/Math.PI);
+    setStatus('Girado '+(degrees>0?'+':'')+degrees+'°: '+listLabel(target[index])+'. El centro se mantuvo en su posición.');
   }
-  flipHorizontalButton.addEventListener('click',()=>flipSelected(-1,1));
-  flipVerticalButton.addEventListener('click',()=>flipSelected(1,-1));
+  rotateLeftButton.addEventListener('click',()=>rotateSelected(-Math.PI/2));
+  rotateRightButton.addEventListener('click',()=>rotateSelected(Math.PI/2));
   featureApplyButton.addEventListener('click',()=>{
     const feature=selectedKind==='infrastructure'?getElement(selectedId):null;
     if(!feature)return;
