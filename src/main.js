@@ -951,7 +951,10 @@ function installExteriorTraffic(){
   {a:[1960,1405],b:[80,1405],count:6},
   {a:[2012,110],b:[2012,1325],count:5},
   {a:[28,1325],b:[28,110],count:5}
- ].map(item=>({...item,pa:world(...item.a),pb:world(...item.b)}));
+ ].map(item=>{
+  const a=world(...item.a),b=world(...item.b);
+  return {...item,pa:new THREE.Vector3(a.x,0,a.z),pb:new THREE.Vector3(b.x,0,b.z)};
+ });
  function makeVehicle(lane,i){
   const truck=i%4===0,g=new THREE.Group();g.name=truck?'Trailer':'Vehículo exterior';
   const length=truck?5.7:3.4,width=1.48;
