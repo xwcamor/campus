@@ -52,7 +52,7 @@
         <button id="editor-redo" type="button">Rehacer</button>
         <button id="editor-flip-h" type="button">Voltear H</button>
         <button id="editor-flip-v" type="button">Voltear V</button>
-        <button id="editor-draw-toggle" type="button">Dibujar tramo</button>
+        <button id="editor-draw-toggle" type="button">Dibujar</button>
         <button id="editor-import-button" type="button">Importar JSON</button>
         <input id="editor-import-file" type="file" accept=".json,application/json" hidden>
         <button id="editor-download" type="button">Descargar campus.json</button>
@@ -67,16 +67,20 @@
       </div>
       <aside class="editor-sidebar">
         <div class="editor-instructions">
-          <strong>Editor tipo Paint</strong>
-          <p>Selecciona una vía, acera, muro o reja. Arrastra para mover; usa los tiradores para alargar y cambiar orientación. También puedes dibujar tramos.</p>
+          <strong>Editor de campus</strong>
+          <p>Selecciona cualquier objeto. Arrastra para mover; usa los tiradores para redimensionar o girar. Flechas: mover 1 px; Shift + flechas: 10 px; Alt: ajuste fino. Los extremos de pistas, muros y rejas se ajustan a uniones cercanas.</p>
         </div>
         <div class="editor-add-tools">
-          <label for="editor-new-type">Dibujar nuevo tipo</label>
+          <label for="editor-new-type">Dibujar objeto</label>
           <select id="editor-new-type">
-            <option value="road">Pista / avenida</option>
-            <option value="sidewalk">Vereda</option>
-            <option value="wall">Muro</option>
+            <option value="car">Carro</option>
+            <option value="road-exterior">Pista exterior</option>
+            <option value="road-interior" selected>Pista interior</option>
+            <option value="wall">Pared / muro</option>
+            <option value="door">Puerta</option>
             <option value="fence">Reja</option>
+            <option value="building">Edificio</option>
+            <option value="sidewalk">Vereda</option>
           </select>
           <input id="editor-new-name" type="text" placeholder="Nombre del tramo (opcional)">
         </div>
