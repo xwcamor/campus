@@ -483,7 +483,7 @@ function addEditorDoorElement(el){
 }
 
 function addElement(el) {
-  if (el.id === 'COM-02' || el.id === 'MON-01') return; // sub-área dentro de IND-01 / punto ornamental
+  if (el.id === 'COM-02' || el.id === 'MON-01' || el.category === 'lamp') return; // Marcador del croquis; no es geometría del mundo 3D. // sub-área dentro de IND-01 / punto ornamental
   if(el.category==='car'){addEditorCarElement(el);return;}
   if(el.category==='access'){addEditorDoorElement(el);return;}
   const isTree = el.category === 'tree';
