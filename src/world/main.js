@@ -1353,7 +1353,7 @@ function persistWorldScene() {
 }
 
 function exportWorldScene() {
-  const blob = new Blob([JSON.stringify(getWorldSceneData(), null, 2) + '\\n'], {
+  const blob = new Blob([JSON.stringify(getWorldSceneData(), null, 2) + '\n'], {
     type: 'application/json;charset=utf-8'
   });
   const url = URL.createObjectURL(blob);
