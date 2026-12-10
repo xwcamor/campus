@@ -82,7 +82,7 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - El plano base coincide con las dimensiones del plano de referencia satelital (112 × 86.6 unidades Three.js) para evitar un borde de terreno desalineado.
 - La Avenida Pablo de Olavide se mantiene fuera del muro norte, con calzada asfaltada, línea central discontinua, líneas continuas de borde, rótulo y acera estrecha junto al muro.
 - Las dimensiones son proporciones gráficas y visuales, no mediciones topográficas ni metros verificados.
-- Estos cambios solo afectan la escena y el entorno. No mueven ni alteran las 44 entidades del croquis v1.7.
+- Nota histórica: este apartado describe la iteración v1.7. La distribución vigente se rige por la imagen final 2048 × 1462 y el inventario de 51 elementos.
 
 No publicar en Vercel salvo petición expresa del usuario.
 
@@ -96,7 +96,7 @@ La línea amarilla de la referencia del usuario representa el límite de la prop
 - Se conserva el ingreso peatonal occidental. No se crea ni se supone una salida oriental en este límite.
 - El espacio entre la antigua pared azul y la línea amarilla pasa a quedar dentro del recinto SENATI.
 
-Las coordenadas son unidades gráficas aproximadas del croquis de 835 × 645, no metros ni levantamiento topográfico. No se modifica la posición de edificios ni se publica en Vercel sin petición expresa.
+Nota histórica de v1.7: las coordenadas citadas en este apartado pertenecen al lienzo anterior 835 × 645. No deben reutilizarse para ubicar edificios en el croquis final 2048 × 1462. No son metros ni un levantamiento topográfico.
 
 ## Ajuste del frente este y alineación de torres
 
