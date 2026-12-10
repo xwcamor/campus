@@ -201,6 +201,16 @@ export function createModularPavilion(THREE, options = {}) {
     for(const group of floors)for(const o of group.children)if(o.isMesh){o.position.x=L-o.position.x;o.position.z=-o.position.z;o.rotation.y+=Math.PI;}
     for(const r of rooms){const oldX=r.X,oldZ=r.Z;r.X=u=>L-oldX(u);r.Z=v=>-oldZ(v);r.s=-r.s;}
   })();
+
+  // Escaleras exteriores del modelo fuente: dos en los extremos y dos
+  // descansos/escaleras intermedias del segundo nivel.
+  endStairs(0);
+  endStairs(1);
+  bayStairs(32,38);
+  bayStairs(49,55);
+  rail(0,-2.4,0,-CW);
+  rail(0,L,L+2.4,-CW);
+
   const unitBox=new THREE.BoxGeometry(1,1,1),matrix=new THREE.Matrix4(),quat=new THREE.Quaternion();
   for(let f=0;f<3;f++){
     const group=f===2?roof:floors[f];
@@ -215,7 +225,7 @@ export function createModularPavilion(THREE, options = {}) {
   root.scale.setScalar(scale);
   root.userData.sourceRepository='cxrloz-star/trabajo-final';
   root.userData.sourceModel='js/03-edificio.js + js/02-materiales.js';
-  root.userData.localBounds={width:L,depth:2*D,height:2*H};
+  root.userData.localBounds={width:70.8,depth:16.8,height:2*H};
   root.userData.colliders=colliders;
   root.userData.rooms=rooms;
   return root;
