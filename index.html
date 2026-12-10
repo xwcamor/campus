@@ -13,7 +13,7 @@
     <div id="panel-content"><h1>Campus 3D</h1>
     <p class="sub">Modelo 3D basado en el croquis ilustrado SENATI v2 · 4K</p>
     <div class="actions">
-      <button id="top">Vista superior</button><button id="reset">Vista inicial</button>
+      <button id="top">Vista superior</button><button id="reset">Vista inicial</button><button id="world-overview" title="Enfocar el campus completo en 3D">Mundo completo 3D</button>
       <button id="walk">Recorrer</button><button id="light">Noche</button>
       <button id="edit-croquis">Editar croquis</button>
     </div>
@@ -50,8 +50,8 @@
       <div class="editor-toolbar-actions">
         <button id="editor-undo" type="button">Deshacer</button>
         <button id="editor-redo" type="button">Rehacer</button>
-        <button id="editor-rotate-left" type="button" title="Girar 90 grados a la izquierda">Girar −90°</button>
-        <button id="editor-rotate-right" type="button" title="Girar 90 grados a la derecha">Girar +90°</button>
+        <button id="editor-rotate-left" type="button" title="Girar 90 grados a la izquierda" hidden>Girar −90°</button>
+        <button id="editor-rotate-right" type="button" title="Girar 90 grados a la derecha" hidden>Girar +90°</button>
         <button id="editor-draw-toggle" type="button">Dibujar</button>
         <button id="editor-import-button" type="button">Importar JSON</button>
         <input id="editor-import-file" type="file" accept=".json,application/json" hidden>
@@ -100,6 +100,7 @@
           </select>
           <div id="editor-element-bounds" class="editor-element-bounds"></div>
           <button id="editor-element-apply" type="button">Aplicar cambios</button>
+          <button id="editor-element-delete" class="editor-danger" type="button">Eliminar objeto</button>
         </div>
         <div id="editor-properties" class="editor-properties" hidden>
           <strong>Propiedades del tramo seleccionado</strong>
@@ -123,6 +124,7 @@
             <option value="center-edges">Centro y bordes</option>
           </select>
           <button id="editor-feature-apply" type="button">Aplicar propiedades</button>
+          <button id="editor-feature-delete" class="editor-danger" type="button">Eliminar tramo</button>
         </div>
         <label class="editor-search-label" for="editor-search">Buscar tramo o edificio</label>
         <input id="editor-search" type="search" placeholder="Avenida, circulación, muro, reja…">
