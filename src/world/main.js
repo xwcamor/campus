@@ -933,6 +933,20 @@ function cameraPositionWithoutClipping(target, desired) {
 }
 
 function updateCamera(delta) {
+  if (worldEditMode) {
+    player.visible = false;
+    if (selectedWorldObject) worldEditFocus.copy(selectedWorldObject.position);
+    const horizontal = editorCameraDistance * Math.cos(pitch);
+    const vertical = editorCameraDistance * Math.sin(pitch);
+    const desired = worldEditFocus.clone().add(new THREE.Vector3(
+      -Math.sin(yaw) * horizontal,
+      Math.max(2.8, vertical + 1.5),
+      -Math.cos(yaw) * horizontal
+    ));
+    camera.position.lerp(desired, 1 - Math.exp(-10 * delta));
+    camera.lookAt(worldEditFocus);
+    return;
+  }
   const target = player.position.clone().add(new THREE.Vector3(0, 1.35, 0));
   const forward = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
   if (cameraMode === 'third') {
@@ -973,12 +987,17 @@ function animate() {
 
 function installControls() {
   renderer.domElement.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (worldEditMode) {
+      if (event.pointerType !== 'mouse' || event.button !== 2) return;
+    } else if (event.pointerType === 'mouse' && event.button !== 0) return;
     lookPointer = event.pointerId;
     lastPointerX = event.clientX;
     lastPointerY = event.clientY;
     renderer.domElement.setPointerCapture?.(event.pointerId);
     event.preventDefault();
+  });
+  renderer.domElement.addEventListener('contextmenu', event => {
+    if (worldEditMode) event.preventDefault();
   });
   renderer.domElement.addEventListener('pointermove', event => {
     if (lookPointer !== event.pointerId) return;
@@ -996,6 +1015,11 @@ function installControls() {
   renderer.domElement.addEventListener('pointercancel', stopLook);
   renderer.domElement.addEventListener('lostpointercapture', stopLook);
   renderer.domElement.addEventListener('wheel', event => {
+    if (worldEditMode) {
+      event.preventDefault();
+      editorCameraDistance = THREE.MathUtils.clamp(editorCameraDistance + event.deltaY * 0.018, 6, 55);
+      return;
+    }
     if (cameraMode !== 'third') return;
     event.preventDefault();
     cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.012, 2.2, 12);
@@ -1009,6 +1033,19 @@ function installControls() {
   const ignored = 'INPUT,TEXTAREA,SELECT,[contenteditable="true"]';
   addEventListener('keydown', event => {
     if (event.target.closest?.(ignored)) return;
+    if (worldEditMode) {
+      if (event.code === 'Delete' || event.code === 'Backspace') {
+        deleteWorldSceneObject();
+        event.preventDefault();
+      } else if ((event.ctrlKey || event.metaKey) && event.code === 'KeyD') {
+        duplicateWorldSceneObject();
+        event.preventDefault();
+      } else if (event.code === 'Escape') {
+        selectWorldObject(null);
+        event.preventDefault();
+      }
+      return;
+    }
     if (event.code === 'KeyV') {
       toggleCameraMode();
       event.preventDefault();
@@ -1064,6 +1101,7 @@ function installControls() {
     yaw = 0;
   });
   document.querySelector('#go-prefab').addEventListener('click', () => {
+    if (worldEditMode) setWorldEditMode(false);
     if (!prefabModel) {
       document.querySelector('#world-status').textContent = 'El pabellón prefabricado aún no está disponible.';
       return;
@@ -1476,8 +1514,6 @@ function setWorldEditMode(active) {
       player.visible = false;
       clearInputs();
       document.body.classList.remove('walking');
-      walkPad.classList.remove('active');
-      updateWalkButtons();
     }
     if (prefabModel) prefabModel.getWorldPosition(worldEditFocus);
     else worldEditFocus.set(0, 0, 0);
@@ -1618,6 +1654,7 @@ async function start() {
       throw new Error('El inventario del campus no contiene elements e infrastructure.');
     }
     buildWorld(campusData);
+    installWorldEditor();
     installControls();
     updateCamera(0.016);
     setNightMode(false);
