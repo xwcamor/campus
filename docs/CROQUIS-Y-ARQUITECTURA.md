@@ -2,24 +2,21 @@
 
 ## Estado de referencia
 
-- Croquis activo: **v2 4K** (`public/data/croquis-v2.webp`).
-- La imagen satelital v1.7 es solo histórica; no debe cargarse como fallback ni usarse para ubicar edificios.
+- Fuente visual vigente: imagen final suministrada por el usuario, con lienzo **2048 × 1462 píxeles**.
+- Ruta única esperada para el recurso del visor: `public/data/croquis-v2.webp`.
+- Inventario de esta rama: **51 elementos** y **19 tramos de infraestructura**.
+- Estados: 17 confirmados por el usuario, 32 identificados en la imagen y 2 por verificar.
+- Escala métrica: no definida (`metricScale: null`).
+- Georreferenciación: no realizada (`georeferenced: false`).
 
-- Croquis activo: **v1.7**.
-- Entidades registradas: **44**.
-- Estado actual: 20 confirmadas por el usuario, 21 identificadas en imágenes y 3 por verificar.
-- Lienzo del croquis: **835 × 645 unidades gráficas**.
-- Escala métrica: no definida.
-- Georreferenciación: no realizada.
-
-El archivo `public/data/versions/campus-v1.7.json` conserva una copia exacta del archivo activo recibido en el commit anterior a la implantación de estas reglas. Es un respaldo de referencia, no un archivo que deba cargar la aplicación.
+Los respaldos de `public/data/versions/` son archivos JSON históricos, no mapas alternativos. Las imágenes anteriores del campus se retiraron y no hay fallback a otro mapa. El binario de la imagen final todavía debe incorporarse a `public/data/croquis-v2.webp` para que el visor la muestre.
 
 ## Archivos y responsabilidades
 
 | Ruta | Responsabilidad |
 | --- | --- |
 | `public/data/campus.json` | Inventario, nombres, categorías, huellas y estados de los espacios |
-| `public/data/croquis-v2.webp` | Nuevo croquis 4K; referencia visual alineada con las coordenadas activas |
+| `public/data/croquis-v2.webp` | Ruta del croquis final 2048 × 1462; binario pendiente de incorporar a esta rama |
 | `src/main.js` | Escena Three.js, construcción de volúmenes y controles |
 | `src/style.css` | Interfaz y adaptación a pantallas |
 | `scripts/validate-campus-data.mjs` | Validación estática del archivo de distribución |
@@ -203,7 +200,7 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - Mapa maestro: `public/data/croquis-v2.webp`, única imagen activa. No se mantiene una imagen anterior del campus en el repositorio.
 - La distribución previa se respalda en `public/data/versions/campus-v1.json`.
 - Sistema gráfico: `2048 × 1462`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
-- Se conservan los 44 IDs y nombres de entidades y se asignan a siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
+- El inventario contiene 51 IDs y nombres de entidades distribuidos en siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
 - Se actualizan las cuatro paredes perimetrales, las calles exteriores y sus aceras; se mantienen cuatro recorridos internos.
 - Las capas de pista exterior, pista interior y aceras tienen visibilidad independiente.
 - El modo Recorrer mueve cámara y objetivo de OrbitControls juntos para que el desplazamiento funcione en navegador de escritorio y móvil.
@@ -217,7 +214,7 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados. La abertura del muro oeste queda libre como punto de acceso.
 - El ingreso se reorienta sobre la abertura del muro oeste, perpendicular a la pared, con caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H). Su diseño toma como referencia el proyecto de aulas modulares de cxrloz-star.
 - Las cuatro circulaciones interiores comparten ancho `0.82` en unidades de escena; el validador comprueba que ese valor sea uniforme.
-- El mapa CAD y las referencias v1/v2 se distribuyen en el paquete binario aparte; deben añadirse a Git antes de compilar para producción.
+- La imagen final del usuario debe agregarse en `public/data/croquis-v2.webp`; los mapas antiguos no deben restaurarse ni configurarse como fallback.
 
 
 ## Referencia visual única y coordenadas finales
