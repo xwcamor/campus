@@ -250,7 +250,7 @@ export function createCroquisEditor({root,initialData}) {
     const group=svgNode('g',{class:'editor-infrastructure','data-id':feature.id,'data-kind':'infrastructure'});
     const points=(feature.points||[]).map(p=>p.join(',')).join(' ');
     const type=feature.type||'road';
-    const colors={road:feature.color||'#686f75',sidewalk:feature.color||'#b8b7ae',wall:feature.color||'#07539a',fence:feature.color||'#252c31'};
+    const colors={road:feature.color||'#686f75',sidewalk:feature.color||'#f2b51f',wall:feature.color||'#07539a',fence:feature.color||'#252c31'};
     if(feature.surfaceArea?.length>=3){
       const polygon=svgNode('polygon',{points:feature.surfaceArea.map(p=>p.join(',')).join(' '),fill:colors[type],stroke:colors[type],'stroke-width':.8});
       group.appendChild(polygon);
