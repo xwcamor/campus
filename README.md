@@ -110,7 +110,7 @@ Descarga el paquete `campus-croquis-assets-v2.zip` entregado con esta actualizac
 Después de extraerlo, sube esos binarios a `main` para que también estén disponibles en GitHub y Vercel:
 
 ```bash
-git add public/data/croquis-v2.webp public/data/versions/croquis-v1.webp public/data/versions/croquis-v2-original.webp
+git add public/data/croquis-v2.webp public/data/campus.json
 git commit -m "Add CAD croquis v2 and preserve v1 reference"
 git push origin main
 ```
