@@ -592,7 +592,7 @@ export function createCroquisEditor({root,initialData}) {
     if(reference?.viewBox){
       const dimensions=Array.isArray(reference.viewBox)
         ? reference.viewBox.map(Number)
-        : String(reference.viewBox).trim().split(/[\\s,]+/).map(Number);
+        : String(reference.viewBox).trim().split(/[\s,]+/).map(Number);
       const width=dimensions.length>=4?dimensions[dimensions.length-2]:dimensions[0];
       const height=dimensions.length>=4?dimensions[dimensions.length-1]:dimensions[1];
       if(width!==VIEW_WIDTH||height!==VIEW_HEIGHT){
