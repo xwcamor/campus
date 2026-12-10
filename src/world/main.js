@@ -77,8 +77,6 @@ const mats = {
   frame: new THREE.MeshStandardMaterial({ color: 0xe3e8e8, roughness: 0.66 }),
   door: new THREE.MeshStandardMaterial({ color: 0x164e7d, roughness: 0.55 }),
   concrete: new THREE.MeshStandardMaterial({ color: 0xb9bcb8, roughness: 0.95 }),
-  treeTrunk: new THREE.MeshStandardMaterial({ color: 0x67452d, roughness: 1 }),
-  treeCanopy: new THREE.MeshStandardMaterial({ color: 0x31743c, roughness: 1 })
 };
 
 const windowMatrices = [];
@@ -315,48 +313,6 @@ function createElement(element) {
   return parent;
 }
 
-function addTreeClusters(elements) {
-  const treePoints = [];
-  for (const element of elements) {
-    if (element.category !== 'tree') continue;
-    for (const shape of element.shape || []) {
-      if (shape[0] === 'c') treePoints.push([Number(shape[1]), Number(shape[2]), Number(shape[3])]);
-    }
-  }
-  if (!treePoints.length) return;
-
-  const trunks = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.12, 0.18, 1.35, 7),
-    mats.treeTrunk,
-    treePoints.length
-  );
-  const crowns = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(1, 10, 8),
-    mats.treeCanopy,
-    treePoints.length
-  );
-  const dummy = new THREE.Object3D();
-  treePoints.forEach(([x, y, radius], index) => {
-    const p = toWorld(x, y);
-    const canopyRadius = Math.max(0.52, radius * MAP.scale * 1.55);
-    dummy.position.set(p.x, 0.7, p.z);
-    dummy.scale.set(1, 1, 1);
-    dummy.updateMatrix();
-    trunks.setMatrixAt(index, dummy.matrix);
-    dummy.position.set(p.x, 2.15, p.z);
-    dummy.scale.set(canopyRadius, canopyRadius * 0.82, canopyRadius);
-    dummy.updateMatrix();
-    crowns.setMatrixAt(index, dummy.matrix);
-  });
-  trunks.castShadow = true;
-  crowns.castShadow = true;
-  trunks.receiveShadow = true;
-  crowns.receiveShadow = true;
-  trunks.name = 'Árboles · troncos';
-  crowns.name = 'Árboles · copas';
-  worldRoot.add(trunks, crowns);
-}
-
 function addRibbonPixels(points, width, material, y = 0.06, parent = worldRoot, name = '') {
   if (!Array.isArray(points) || points.length < 2) return;
   for (let index = 1; index < points.length; index++) {
@@ -455,34 +411,6 @@ function addCourtMarkings(element) {
   if (element.id === 'DEP-01') lines.push([[x1, (y1 + y2) / 2], [x2, (y1 + y2) / 2]]);
   else lines.push([[(x1 + x2) / 2, y1], [(x1 + x2) / 2, y2]]);
   lines.forEach(line => addRibbonPixels(line, 0.09, mats.roadLine, 0.12));
-}
-
-function addMainGate() {
-  const center = toWorld(134, 568);
-  const gate = new THREE.Group();
-  gate.name = 'Pórtico de ingreso SENATI';
-  gate.position.set(center.x, 0, center.z);
-  gate.rotation.y = Math.PI / 2;
-  const blue = mats.wall;
-  const postGeometry = new THREE.BoxGeometry(0.48, 3.4, 0.5);
-  for (const x of [-3.0, 3.0]) {
-    const post = new THREE.Mesh(postGeometry, blue);
-    post.position.set(x, 1.7, 0);
-    post.castShadow = true;
-    gate.add(post);
-  }
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.42, 0.55), mats.roofBlue);
-  beam.position.set(0, 3.35, 0);
-  beam.castShadow = true;
-  gate.add(beam);
-  const booth = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.5, 2.0), mats.prefab);
-  booth.position.set(-4.1, 1.25, 1.6);
-  booth.castShadow = true;
-  gate.add(booth);
-  const boothGlass = new THREE.Mesh(new THREE.BoxGeometry(2.04, 1.0, 0.045), mats.glass);
-  boothGlass.position.set(-4.1, 1.72, 2.62);
-  gate.add(boothGlass);
-  worldRoot.add(gate);
 }
 
 function createInstancedDetails() {
@@ -633,6 +561,24 @@ function pointInPolygon(x, y, polygon) {
 }
 
 const solidFootprints = [];
+const infrastructureStreetSegments = [];
+function collectInfrastructureStreetSegments(infrastructure = []) {
+  infrastructureStreetSegments.length = 0;
+  for (const feature of infrastructure || []) {
+    if (feature.type !== 'road') continue;
+    const points = feature.points || [];
+    if (points.length < 2) continue;
+    const halfWidthPx = (Number(feature.width) || 0.85) / (MAP.scale * 2);
+    for (let index = 1; index < points.length; index++) {
+      const a = points[index - 1], b = points[index];
+      if (![a[0], a[1], b[0], b[1]].every(Number.isFinite)) continue;
+      infrastructureStreetSegments.push({
+        ax: Number(a[0]), ay: Number(a[1]),
+        bx: Number(b[0]), by: Number(b[1]), halfWidthPx
+      });
+    }
+  }
+}
 const PLAYER_COLLISION_RADIUS_PX = 1.15;
 let campusWalkBounds = null;
 let prefabModel = null;
@@ -725,6 +671,12 @@ function playerBlocked(position, floorLevel = 0) {
     return pointNearPolygon(map.x, map.y, points, radius);
   });
   if (blockedByCampusBuilding) return true;
+
+  const blockedByStreet = infrastructureStreetSegments.some(segment => {
+    const limit = segment.halfWidthPx + radius;
+    return segmentDistanceSquared(map.x, map.y, segment.ax, segment.ay, segment.bx, segment.by) <= limit * limit;
+  });
+  if (blockedByStreet) return true;
 
   // Los objetos que el usuario construye en el editor 3D también pueden
   // bloquear el recorrido si su propiedad "Bloquear el recorrido" está activa.
@@ -1207,15 +1159,14 @@ function addStudentModularPavilion(data) {
 function buildWorld(data) {
   campusWalkBounds = getCampusPerimeterBounds(data.infrastructure || []);
   if (!campusWalkBounds) throw new Error('No se encontró el perímetro SENATI para limitar el recorrido del jugador.');
+  collectInfrastructureStreetSegments(data.infrastructure || []);
   buildGround(data);
   for (const element of data.elements || []) {
     if (element.id === 'AUL-01') continue;
     createElement(element);
   }
   addStudentModularPavilion(data);
-  addTreeClusters(data.elements || []);
   (data.elements || []).filter(element => ['DEP-01','DEP-02'].includes(element.id)).forEach(addCourtMarkings);
-  addMainGate();
   // La señalética ambiental se añadirá cuando el usuario confirme sus ubicaciones.
   createInstancedDetails();
   collectCollisionFootprints(data.elements || []);
