@@ -30,6 +30,7 @@ Los respaldos de `public/data/versions/` son archivos JSON históricos, no mapas
 - La huella del croquis AUL-01 pasó de cuatro rectángulos separados a un único polígono continuo con dos extensiones centradas para las escaleras de los extremos.
 - La geometría fuente tiene un cuerpo de 66.6 unidades locales de largo por 16.8 de fondo; con las escaleras de extremos, la envolvente es 70.8 × 16.8. Son unidades internas del modelo académico, no metros verificados.
 - Se activaron también las escaleras de extremo e intermedias del segundo piso que están definidas en el proyecto fuente.
+- Se incorporaron las unidades interiores y condensadoras de aire acondicionado por aula, más el rótulo SENATI de la fachada, siguiendo `js/04e-aires.js` y `js/03-edificio.js` del repositorio fuente.
 - La ubicación se centra en la huella AUL-01 y se aplica escala uniforme. El croquis mantiene sus coordenadas gráficas; los demás sectores y sus IDs no se alteraron.
 - La apariencia del pabellón se toma como referencia del alumno; su dimensión física definitiva debe contrastarse con fotografías o mediciones del campus.
 
