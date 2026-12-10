@@ -16,6 +16,7 @@
     <div class="world-actions">
       <span id="network-status" class="network-status">Iniciando modo local…</span>
       <button id="go-prefab" class="quick-prefab" type="button" title="Ir al sector de aulas prefabricadas">Ir a PF</button>
+      <button id="edit-world-toggle" type="button" aria-pressed="false">Editar mundo 3D</button>
       <button id="night-toggle" type="button">Activar noche</button>
       <button id="camera-toggle" type="button">Cámara: 3ª persona</button>
       <button id="reset-player" type="button">Volver al ingreso</button>
@@ -24,6 +25,58 @@
     </div>
   </header>
   <div class="world-status" id="world-status">Preparando el campus…</div>
+  <aside class="world-editor" id="world-editor" hidden aria-label="Editor del mundo 3D">
+    <header class="world-editor-head">
+      <div><strong>Construcción 3D</strong><small>Edición independiente del croquis</small></div>
+      <button id="world-editor-close" type="button" aria-label="Salir del editor">×</button>
+    </header>
+    <label class="world-editor-label" for="scene-object-type">Añadir objeto</label>
+    <select id="scene-object-type">
+      <option value="block">Bloque</option>
+      <option value="wall">Pared</option>
+      <option value="floor">Piso</option>
+      <option value="desk">Escritorio</option>
+      <option value="chair">Silla</option>
+      <option value="door">Puerta</option>
+      <option value="window">Ventana</option>
+      <option value="column">Columna</option>
+    </select>
+    <button class="world-editor-primary" id="scene-add-object" type="button">＋ Añadir al mundo</button>
+    <div class="world-editor-section">
+      <strong>Transformación</strong>
+      <div class="world-editor-grid three">
+        <button id="scene-mode-translate" type="button" class="active">Mover</button>
+        <button id="scene-mode-rotate" type="button">Girar</button>
+        <button id="scene-mode-scale" type="button">Escalar</button>
+      </div>
+      <label class="world-editor-check"><input id="scene-snap" type="checkbox" checked> Ajustar a cuadrícula (0.5)</label>
+    </div>
+    <div class="world-editor-section">
+      <strong>Objeto seleccionado</strong>
+      <div id="scene-selected-label" class="world-editor-empty">Ninguno. Selecciona un objeto añadido.</div>
+      <label class="world-editor-label" for="scene-object-name">Nombre</label>
+      <input id="scene-object-name" type="text" placeholder="Nombre del objeto" disabled>
+      <label class="world-editor-label" for="scene-object-color">Material / color</label>
+      <input id="scene-object-color" type="color" value="#c8cdd2" disabled>
+      <label class="world-editor-check"><input id="scene-object-collidable" type="checkbox" checked disabled> Bloquear el recorrido</label>
+      <div class="world-editor-grid two">
+        <button id="scene-duplicate" type="button" disabled>Duplicar</button>
+        <button id="scene-delete" type="button" class="danger" disabled>Eliminar</button>
+      </div>
+    </div>
+    <div class="world-editor-section">
+      <strong>Objetos del mundo <span id="scene-object-count">0</span></strong>
+      <div id="scene-object-list" class="world-editor-list"></div>
+    </div>
+    <div class="world-editor-section">
+      <button class="world-editor-primary" id="scene-save" type="button">Guardar en este navegador</button>
+      <button id="scene-export" type="button">Exportar world-scene.json</button>
+      <button id="scene-import-button" type="button">Importar world-scene.json</button>
+      <input id="scene-import-file" type="file" accept=".json,application/json" hidden>
+      <small id="scene-save-status">Los cambios 3D son independientes del croquis.</small>
+    </div>
+    <p class="world-editor-note">Clic para seleccionar · arrastra el control para transformar · clic derecho y arrastra para girar la cámara · rueda para zoom.</p>
+  </aside>
   <div class="world-loading" id="world-loading">Construyendo el mundo 3D del campus…</div>
   <pre class="world-error" id="world-error" hidden></pre>
   <div class="world-help">
