@@ -732,8 +732,8 @@ function playerBlocked(position, floorLevel = 0) {
     if (object.userData.collidable === false) return false;
     const box = new THREE.Box3().setFromObject(object);
     if (box.max.y < 0.05 || box.min.y > 1.85) return false;
-    return map.x > box.min.x - 0.35 && map.x < box.max.x + 0.35
-      && map.y > box.min.z - 0.35 && map.y < box.max.z + 0.35;
+    return position.x > box.min.x - 0.35 && position.x < box.max.x + 0.35
+      && position.z > box.min.z - 0.35 && position.z < box.max.z + 0.35;
   });
   if (blockedByUserScene) return true;
 
@@ -1472,7 +1472,7 @@ function addWorldSceneObject() {
     scale: { x: preset.size[0], y: preset.size[1], z: preset.size[2] },
     rotation: { x: 0, y: 0, z: 0 },
     color: preset.color,
-    collidable: true
+    collidable: type !== 'floor'
   });
   selectWorldObject(group);
   persistWorldScene();
@@ -1547,7 +1547,8 @@ function setWorldEditMode(active) {
     document.querySelector('#edit-world-toggle').setAttribute('aria-pressed', 'false');
     document.body.classList.remove('world-editing');
     player.position.set(worldEditFocus.x, 0.02, worldEditFocus.z);
-    document.querySelector('#world-status').textContent = 'Modo recorrido · escena 3D guardada localmente.';
+    player.visible = true;
+    document.querySelector('#world-status').textContent = 'Mundo 3D · escena guardada localmente. Puedes activar Recorrer.';
   }
 }
 
