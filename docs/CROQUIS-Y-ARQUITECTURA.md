@@ -327,3 +327,31 @@ El inventario activo se actualizó con el archivo `campus (4).json`, que conserv
 En esta revisión se modificaron las huellas de 18 elementos y las coordenadas/ancho de siete tramos de infraestructura. Entre los cambios se encuentran la distribución de los pabellones norte, los bloques de apoyo y noroeste, las aulas prefabricadas, jardines y áreas del sector sur, además de las circulaciones interiores y tres ejes de vereda perimetral.
 
 Las coordenadas siguen siendo píxeles del croquis y no representan medidas métricas ni georreferenciación. Se conserva una copia del inventario anterior en `public/data/versions/campus-v2.2-before-user-adjustments-2026-12-10.json`.
+
+
+## Mundo virtual 3D independiente · Fase 1
+
+El proyecto mantiene el editor como herramienta de autoría y añade una experiencia 3D separada:
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| `/` | Editor y visor del croquis, con herramientas para editar los datos |
+| `/world.html` | Mundo virtual inmersivo, sin imagen de referencia superpuesta |
+| `src/world/main.js` | Construcción de terreno, edificios, fachadas, árboles, circulación, jugador y alumbrado |
+| `src/world/world.css` | Interfaz y controles del mundo |
+| `vite.config.js` | Entradas multipágina para que ambas páginas aparezcan en `dist` |
+
+El mundo usa el mismo inventario `public/data/campus.json` y conserva sus IDs. La escala de vista es 0.10 unidades de escena por píxel del croquis, solo como escala visual de juego. **No representa metros**; la calibración métrica queda pendiente de una distancia real confirmada.
+
+Las luminarias se generan a partir de intervalos de los ejes `CIR-CENTRAL-NORTE`, `CIR-CENTRAL-SUR`, `CIR-EJE-CENTRAL` y `CIR-ESTE-INTERIOR`. Son ubicaciones ambientales provisionales. En el modo noche, los focos se muestran encendidos y se habilita un máximo de ocho luces puntuales cercanas al jugador; estas luces no proyectan sombras para contener el coste del renderizado.
+
+Esta fase no implementa aún multiplayer. La arquitectura prevista es un servidor autoritativo Colyseus con salas y estado sincronizado de jugadores/acciones. Cada navegador continuará renderizando la geometría localmente. No sincronizar el terreno, edificios o árboles en cada actualización.
+
+### Comandos del proyecto
+
+- `npm run dev`: servidor de desarrollo Vite (editor y mundo).
+- `npm run build`: compila las dos páginas.
+- `npm run preview`: previsualiza la compilación localmente.
+- `npm run validate:campus`: valida el inventario.
+
+No hay un script `npm start` definido en este cliente. No publicar el servidor de desarrollo ni usar `vite preview` como servidor de producción.
