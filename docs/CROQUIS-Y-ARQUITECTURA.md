@@ -117,6 +117,14 @@ El perfil visual del muro (azul SENATI, altura y espesor modelados existentes) s
 - Los nuevos tramos lineales ajustan sus extremos a puntos finales cercanos. Los objetos permanecen independientes y editables; no se fusionan en el JSON.
 - En 3D, los encuentros entre pistas conectadas reciben remates cilíndricos bajos y los muros conectados reciben conectores redondeados. Cada tramo sigue siendo independiente en el editor.
 
+
+## Rotación de elementos desde el editor
+
+- Los antiguos controles de volteo horizontal y vertical se sustituyen por `Girar −90°` y `Girar +90°`.
+- Ambos botones rotan la geometría seleccionada un cuarto de vuelta alrededor de su centro geométrico, manteniendo ese centro en las mismas coordenadas del croquis.
+- La rotación aplica a la huella completa de edificios y áreas, y a todos los puntos de un tramo de infraestructura. En carros y puertas también actualiza su orientación cardinal para que el modelo 3D apunte correctamente.
+- Cada giro se registra en el historial para permitir deshacer y rehacer.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
