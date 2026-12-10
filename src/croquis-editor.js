@@ -210,6 +210,8 @@ export function createCroquisEditor({root,initialData}) {
   const elementStatusInput=root.querySelector('#editor-element-status');
   const elementBoundsOutput=root.querySelector('#editor-element-bounds');
   const elementApplyButton=root.querySelector('#editor-element-apply');
+  const elementDeleteButton=root.querySelector('#editor-element-delete');
+  const featureDeleteButton=root.querySelector('#editor-feature-delete');
   const rotateLeftButton=root.querySelector('#editor-rotate-left');
   const rotateRightButton=root.querySelector('#editor-rotate-right');
   let original=clone(initialData);
@@ -396,6 +398,10 @@ export function createCroquisEditor({root,initialData}) {
   function syncProperties(){
     const feature=selectedKind==='infrastructure'&&selectedId?getElement(selectedId):null;
     const element=selectedKind==='element'&&selectedId?getElement(selectedId):null;
+    const selected=selectedId?getElement(selectedId):null;
+    const canRotate=!!selected&&!!getBounds(selected);
+    rotateLeftButton.hidden=!canRotate;
+    rotateRightButton.hidden=!canRotate;
     properties.hidden=!feature;
     elementProperties.hidden=!element;
 
@@ -615,6 +621,25 @@ export function createCroquisEditor({root,initialData}) {
   function storeUndoSnapshot(){
     undoStack.push(clone(working));if(undoStack.length>40)undoStack.shift();redoStack=[];
   }
+  function deleteSelected(kind){
+    if(!selectedId||selectedKind!==kind)return;
+    const target=collection(working,kind);
+    const index=target.findIndex(item=>item.id===selectedId);
+    if(index<0)return;
+    const item=target[index];
+    const label=listLabel(item);
+    const noun=kind==='infrastructure'?'tramo':'objeto';
+    if(!window.confirm('¿Eliminar '+label+'? Se quitará del JSON de trabajo. Puedes recuperarlo con Deshacer.'))return;
+    storeUndoSnapshot();
+    const deletedId=selectedId;
+    target.splice(index,1);
+    for(const section of working.sections||[]){
+      if(Array.isArray(section.elements))section.elements=section.elements.filter(id=>id!==deletedId);
+    }
+    selectedId=null;
+    renderCanvas();renderList();syncProperties();updateHistoryButtons();
+    setStatus('Se eliminó '+noun+' '+label+'. Usa Deshacer para recuperarlo o descarga campus.json para guardar el cambio.');
+  }
   function nudgeSelected(dx,dy){
     if(!selectedId)return false;
     const target=collection(working,selectedKind),index=target.findIndex(item=>item.id===selectedId);
@@ -738,6 +763,8 @@ export function createCroquisEditor({root,initialData}) {
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
     setStatus('Propiedades actualizadas: '+listLabel(element)+'.');
   });
+  elementDeleteButton.addEventListener('click',()=>deleteSelected('element'));
+  featureDeleteButton.addEventListener('click',()=>deleteSelected('infrastructure'));
   downloadButton.addEventListener('click',()=>{
     const blob=new Blob([JSON.stringify(working,null,2)+'\n'],{type:'application/json;charset=utf-8'});
     const url=URL.createObjectURL(blob);
