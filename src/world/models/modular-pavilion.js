@@ -13,18 +13,29 @@ export function createModularPavilion(THREE, options = {}) {
   const floors=[new THREE.Group(),new THREE.Group()], roof=new THREE.Group();
   floors[1].position.y=3; floors[1].add(roof);
   root.add(floors[0],floors[1]);
-  const material=(color,roughness=.82,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const material=(color,roughness=.82,metalness=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+  const makeTexture=(w,h,paint)=>{const c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;};
+  const noise=(c,w,h,n,alpha,lo,hi)=>{for(let i=0;i<n;i++){const v=lo+Math.random()*(hi-lo)|0;c.fillStyle=`rgba(${v},${v},${v},${alpha})`;c.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2.5,1+Math.random()*2.5);}};
+  const plaster=makeTexture(256,256,(c,w,h)=>{c.fillStyle='#eef0f2';c.fillRect(0,0,w,h);noise(c,w,h,1500,.10,120,205);for(let i=0;i<24;i++){c.fillStyle='rgba(255,255,255,.20)';c.fillRect(Math.random()*w,0,1+Math.random()*2,h);}});plaster.wrapS=plaster.wrapT=THREE.RepeatWrapping;
+  const zinc=makeTexture(256,256,(c,w,h)=>{c.fillStyle='#99a1aa';c.fillRect(0,0,w,h);noise(c,w,h,700,.12,70,140);for(let x=0;x<w;x+=32){c.fillStyle='rgba(40,46,54,.55)';c.fillRect(x,0,3,h);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+3,0,2,h);}});zinc.wrapS=zinc.wrapT=THREE.RepeatWrapping;zinc.repeat.set(14,5);
+  const porcelain=makeTexture(128,128,(c,w,h)=>{c.fillStyle='#dfe4e8';c.fillRect(0,0,w,h);noise(c,w,h,320,.10,150,215);c.strokeStyle='#aeb6bd';c.lineWidth=3;c.strokeRect(0,0,w,h);c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();});porcelain.wrapS=porcelain.wrapT=THREE.RepeatWrapping;porcelain.repeat.set(2,2);
+  const classroom=makeTexture(128,128,(c,w,h)=>{c.fillStyle='#c8c0b1';c.fillRect(0,0,w,h);noise(c,w,h,380,.12,120,200);c.strokeStyle='#a29a8c';c.lineWidth=3;c.strokeRect(0,0,w,h);});classroom.wrapS=classroom.wrapT=THREE.RepeatWrapping;classroom.repeat.set(3,3);
+  const corridor=makeTexture(128,128,(c,w,h)=>{c.fillStyle='#33363d';c.fillRect(0,0,w,h);noise(c,w,h,520,.16,40,120);for(let i=0;i<6;i++){c.fillStyle='rgba(255,255,255,.04)';c.fillRect(0,Math.random()*h,w,2);}});corridor.wrapS=corridor.wrapT=THREE.RepeatWrapping;corridor.repeat.set(6,2);
+  const std=o=>new THREE.MeshStandardMaterial(o);
   const mats={
-    wall:material(0xd7d5cd,.9), glass:material(0x57788a,.22,.18),
-    curtain:material(0xdfe6e7,.55), blue:material(0x164b83,.55,.25),
-    navy:material(0x263d55,.6,.2), slab:material(0xb9b8b1,.95),
-    floorC:material(0xc7c8c2,.92), floorL:material(0xb8c4c8,.9),
-    floorR:material(0xd2d0c6,.94), light:material(0xf5edcf,.45),
-    metal:material(0x737d83,.42,.65), white:material(0xe9e8df,.65),
-    wood:material(0x9c7651,.82), chair:material(0x24394c,.7,.15),
-    top:material(0x3c4955,.38,.5), desk:material(0x8e969b,.7,.35),
-    screen:material(0x102d3a,.25,.2), black:material(0x161b20,.55),
-    tile:material(0xc5c8c4,.9), roof:material(0x536675,.8,.12)
+    wall:std({color:0xe9ebed,map:plaster,roughness:.92,metalness:.02,envMapIntensity:.28}),
+    glass:std({color:0xa8d4ee,roughness:.06,metalness:.78,transparent:true,opacity:.5,depthWrite:false,emissive:0xffd9a0,envMapIntensity:1.65}),
+    curtain:std({color:0xf3efe6,roughness:.95}),blue:std({color:0x1646a0,roughness:.32,metalness:.62,envMapIntensity:1}),
+    navy:std({color:0x1b2f7a,roughness:.6,metalness:.15}),slab:std({color:0x878e97,roughness:.7,metalness:.28}),
+    floorC:std({color:0xffffff,map:corridor,roughness:.55,metalness:.12}),floorL:std({color:0xffffff,map:porcelain,roughness:.38,metalness:.05}),
+    floorR:std({color:0xffffff,map:classroom,roughness:.78,metalness:.02}),light:new THREE.MeshBasicMaterial({color:0xfff7e2}),
+    metal:std({color:0x4c525a,roughness:.38,metalness:.78}),white:std({color:0xf6f6f6,roughness:.35}),
+    wood:std({color:0xb08252,roughness:.62}),chair:std({color:0x1f4fb5,roughness:.42}),top:std({color:0xc9cdd3,roughness:.32,metalness:.32}),
+    desk:std({color:0x2e3238,roughness:.6,metalness:.25}),screen:std({color:0x0c141c,roughness:.3,emissive:0x2bd7ff,emissiveIntensity:.55}),
+    black:std({color:0x14161a,roughness:.5}),door:std({color:0x6d7884,roughness:.5,metalness:.55}),
+    tile:std({color:0xffffff,map:porcelain,roughness:.3,metalness:.06}),roof:std({color:0xffffff,map:zinc,roughness:.42,metalness:.68}),
+    mirror:std({color:0xdcebf5,roughness:.06,metalness:.98}),stair:std({color:0x2c3038,roughness:.5,metalness:.45}),
+    seam:std({color:0xaab1b8,roughness:.6,metalness:.4}),red:std({color:0xc4231a,roughness:.4,metalness:.12})
   };
   const lists=[{}, {}, {}], colliders=[];
   function R(f,m,x0,x1,y0,y1,z0,z1){
