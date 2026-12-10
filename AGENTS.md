@@ -140,3 +140,11 @@ No modificar el croquis para hacer pasar una validación: corregir la regla o el
 - Guardar cada marcador como elemento `category: "lamp"`, primitiva circular `c` e ID con prefijo `POSTE`.
 - No inventar ni distribuir ubicaciones de postes automáticamente.
 - Los marcadores `lamp` son datos del croquis y no deben crear mallas ni luces en el mundo 3D hasta que el usuario solicite expresamente esa integración.
+
+
+## 16. Correspondencia inventario ↔ mundo 3D
+- No generar árboles, pórticos, casetas, puertas, plumas ni mobiliario por código si no están dibujados en `public/data/campus.json` o modelados expresamente por el usuario.
+- Las áreas verdes no implican árboles individuales. No inferir ni repartir arbolado automáticamente.
+- El modo Recorrer permite caminar por las áreas interiores, jardines, patios, canchas y veredas; las avenidas y circulaciones viales del inventario son superficies no transitables.
+- Las colisiones de calles deben derivarse de `infrastructure`, no de segmentos inventados o coordenadas desconectadas del croquis.
+- El editor debe agrupar el inventario por tipo y mantener alineadas las etiquetas del selector, `category` y `type` persistidos en `campus.json`. No ofrecer la herramienta genérica de puerta si no tiene un modelo/inventario real asociado.
