@@ -1172,6 +1172,442 @@ function buildWorld(data) {
   collectCollisionFootprints(data.elements || []);
 }
 
+
+const WORLD_SCENE_STORAGE_KEY = 'senati-world-scene-v1';
+const SCENE_OBJECT_PRESETS = {
+  block: { label: 'Bloque', size: [1, 1, 1], color: '#b8c3ca' },
+  wall: { label: 'Pared', size: [4, 2.8, 0.18], color: '#e8e7e1' },
+  floor: { label: 'Piso', size: [4, 0.12, 4], color: '#b7b9b4' },
+  desk: { label: 'Escritorio', size: [1.4, 0.78, 0.72], color: '#a8794e' },
+  chair: { label: 'Silla', size: [0.52, 0.9, 0.52], color: '#245b9a' },
+  door: { label: 'Puerta', size: [0.95, 2.1, 0.12], color: '#245b9a' },
+  window: { label: 'Ventana', size: [1.5, 1.1, 0.08], color: '#73b8d5' },
+  column: { label: 'Columna', size: [0.35, 3, 0.35], color: '#d6d8d9' }
+};
+let worldEditMode = false;
+let editorCameraDistance = 20;
+let worldEditFocus = new THREE.Vector3(0, 0, 0);
+let transformControls = null;
+let editorGrid = null;
+let selectedWorldObject = null;
+let worldObjectSequence = 1;
+const scenePickRaycaster = new THREE.Raycaster();
+const scenePickPointer = new THREE.Vector2();
+
+function makeSceneObjectId() {
+  return 'W3D-' + Date.now().toString(36).toUpperCase() + '-' + (worldObjectSequence++).toString(36).toUpperCase();
+}
+
+function safeSceneVector(value, fallback) {
+  return {
+    x: Number.isFinite(Number(value?.x)) ? Number(value.x) : fallback[0],
+    y: Number.isFinite(Number(value?.y)) ? Number(value.y) : fallback[1],
+    z: Number.isFinite(Number(value?.z)) ? Number(value.z) : fallback[2]
+  };
+}
+
+function createSceneObject(record = {}) {
+  const type = SCENE_OBJECT_PRESETS[record.type] ? record.type : 'block';
+  const preset = SCENE_OBJECT_PRESETS[type];
+  const size = safeSceneVector(record.scale || record.size, preset.size);
+  const position = safeSceneVector(record.position, [0, size.y / 2, 0]);
+  const rotation = safeSceneVector(record.rotation, [0, 0, 0]);
+  const color = /^#[0-9a-f]{6}$/i.test(String(record.color || '')) ? record.color : preset.color;
+  const baseMaterial = new THREE.MeshStandardMaterial({
+    color,
+    roughness: type === 'window' ? 0.22 : 0.78,
+    metalness: type === 'window' ? 0.16 : 0.04,
+    transparent: type === 'window',
+    opacity: type === 'window' ? 0.58 : 1,
+    side: THREE.DoubleSide
+  });
+  const darkMaterial = new THREE.MeshStandardMaterial({ color: 0x303840, roughness: 0.82, metalness: 0.12 });
+  const group = new THREE.Group();
+  group.name = String(record.name || (preset.label + ' ' + worldObjectSequence));
+  const addPart = (width, height, depth, x, y, z, material = baseMaterial) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    group.add(mesh);
+    return mesh;
+  };
+
+  if (type === 'desk') {
+    addPart(0.94, 0.09, 0.88, 0, 0.39, 0);
+    for (const x of [-0.41, 0.41]) for (const z of [-0.38, 0.38]) {
+      addPart(0.07, 0.78, 0.07, x, -0.04, z, darkMaterial);
+    }
+  } else if (type === 'chair') {
+    addPart(0.88, 0.11, 0.88, 0, -0.03, 0);
+    addPart(0.88, 0.82, 0.12, 0, 0.38, -0.38);
+    for (const x of [-0.38, 0.38]) for (const z of [-0.36, 0.36]) {
+      addPart(0.09, 0.82, 0.09, x, -0.08, z, darkMaterial);
+    }
+  } else if (type === 'window') {
+    addPart(1, 1, 0.24, 0, 0, 0, darkMaterial);
+    addPart(0.88, 0.86, 0.28, 0, 0, 0, baseMaterial);
+    addPart(0.035, 0.9, 0.32, 0, 0, 0, darkMaterial);
+    addPart(0.9, 0.035, 0.32, 0, 0, 0, darkMaterial);
+  } else {
+    addPart(1, 1, 1, 0, 0, 0);
+  }
+
+  group.position.set(position.x, position.y, position.z);
+  group.rotation.set(rotation.x, rotation.y, rotation.z);
+  group.scale.set(
+    Math.max(0.05, Math.abs(size.x)),
+    Math.max(0.05, Math.abs(size.y)),
+    Math.max(0.05, Math.abs(size.z))
+  );
+  group.userData.worldObjectId = String(record.id || makeSceneObjectId());
+  group.userData.worldObjectType = type;
+  group.userData.worldObjectName = group.name;
+  group.userData.worldObjectColor = color;
+  group.userData.collidable = record.collidable !== false;
+  editableSceneRoot.add(group);
+  return group;
+}
+
+function serializeSceneObject(group) {
+  return {
+    id: group.userData.worldObjectId,
+    type: group.userData.worldObjectType,
+    name: group.name,
+    position: { x: group.position.x, y: group.position.y, z: group.position.z },
+    rotation: { x: group.rotation.x, y: group.rotation.y, z: group.rotation.z },
+    scale: { x: group.scale.x, y: group.scale.y, z: group.scale.z },
+    color: group.userData.worldObjectColor || '#b8c3ca',
+    collidable: group.userData.collidable !== false
+  };
+}
+
+function getWorldSceneData() {
+  return {
+    schemaVersion: 1,
+    coordinateSystem: 'Three.js world units',
+    objects: editableSceneRoot.children.map(serializeSceneObject)
+  };
+}
+
+function persistWorldScene() {
+  try {
+    localStorage.setItem(WORLD_SCENE_STORAGE_KEY, JSON.stringify(getWorldSceneData()));
+    const status = document.querySelector('#scene-save-status');
+    if (status) status.textContent = 'Guardado localmente en este navegador. Exporta el JSON para llevarlo al repositorio.';
+    return true;
+  } catch (error) {
+    const status = document.querySelector('#scene-save-status');
+    if (status) status.textContent = 'No se pudo guardar: ' + (error?.message || String(error));
+    return false;
+  }
+}
+
+function exportWorldScene() {
+  const blob = new Blob([JSON.stringify(getWorldSceneData(), null, 2) + '\\n'], {
+    type: 'application/json;charset=utf-8'
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'world-scene.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  persistWorldScene();
+  const status = document.querySelector('#scene-save-status');
+  if (status) status.textContent = 'Exportado world-scene.json. El archivo está listo para revisión e integración.';
+}
+
+function clearWorldSceneObjects() {
+  if (transformControls) transformControls.detach();
+  selectedWorldObject = null;
+  for (const object of [...editableSceneRoot.children]) {
+    editableSceneRoot.remove(object);
+    object.traverse(child => {
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) {
+        const materials = Array.isArray(child.material) ? child.material : [child.material];
+        materials.forEach(material => material.dispose());
+      }
+    });
+  }
+}
+
+function loadWorldSceneData(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.objects)) {
+    throw new Error('El archivo debe contener una colección objects.');
+  }
+  clearWorldSceneObjects();
+  for (const item of value.objects) {
+    if (!item || typeof item !== 'object' || !SCENE_OBJECT_PRESETS[item.type]) {
+      throw new Error('Hay un objeto con tipo no reconocido.');
+    }
+    createSceneObject(item);
+  }
+  updateWorldEditorList();
+  persistWorldScene();
+}
+
+function restoreWorldScene() {
+  try {
+    const raw = localStorage.getItem(WORLD_SCENE_STORAGE_KEY);
+    if (!raw) return;
+    loadWorldSceneData(JSON.parse(raw));
+    const status = document.querySelector('#scene-save-status');
+    if (status) status.textContent = 'Se recuperaron ' + editableSceneRoot.children.length + ' objetos guardados en este navegador.';
+  } catch (error) {
+    console.warn('[SENATI Editor 3D] No se pudo recuperar world-scene:', error);
+    const status = document.querySelector('#scene-save-status');
+    if (status) status.textContent = 'No se pudo recuperar la escena guardada: ' + (error?.message || String(error));
+  }
+}
+
+function updateWorldEditorList() {
+  const list = document.querySelector('#scene-object-list');
+  const count = document.querySelector('#scene-object-count');
+  if (!list || !count) return;
+  list.replaceChildren();
+  count.textContent = String(editableSceneRoot.children.length);
+  for (const object of editableSceneRoot.children) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = object.name;
+    button.classList.toggle('selected', object === selectedWorldObject);
+    button.addEventListener('click', () => selectWorldObject(object));
+    list.appendChild(button);
+  }
+}
+
+function syncWorldEditorProperties() {
+  const name = document.querySelector('#scene-object-name');
+  const color = document.querySelector('#scene-object-color');
+  const collidable = document.querySelector('#scene-object-collidable');
+  const label = document.querySelector('#scene-selected-label');
+  const duplicate = document.querySelector('#scene-duplicate');
+  const remove = document.querySelector('#scene-delete');
+  const enabled = !!selectedWorldObject;
+  name.disabled = color.disabled = collidable.disabled = duplicate.disabled = remove.disabled = !enabled;
+  if (!enabled) {
+    name.value = '';
+    label.textContent = 'Ninguno. Selecciona un objeto añadido.';
+    return;
+  }
+  name.value = selectedWorldObject.name;
+  color.value = selectedWorldObject.userData.worldObjectColor || '#b8c3ca';
+  collidable.checked = selectedWorldObject.userData.collidable !== false;
+  label.textContent = selectedWorldObject.name + ' · ' + SCENE_OBJECT_PRESETS[selectedWorldObject.userData.worldObjectType].label;
+}
+
+function selectWorldObject(object) {
+  selectedWorldObject = object || null;
+  if (transformControls) {
+    if (selectedWorldObject) transformControls.attach(selectedWorldObject);
+    else transformControls.detach();
+  }
+  if (selectedWorldObject) worldEditFocus.copy(selectedWorldObject.position);
+  syncWorldEditorProperties();
+  updateWorldEditorList();
+}
+
+function addWorldSceneObject() {
+  const type = document.querySelector('#scene-object-type').value;
+  const preset = SCENE_OBJECT_PRESETS[type] || SCENE_OBJECT_PRESETS.block;
+  const forward = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+  const position = worldEditFocus.clone().addScaledVector(forward, Math.max(3.5, editorCameraDistance * 0.22));
+  const group = createSceneObject({
+    id: makeSceneObjectId(),
+    type,
+    name: preset.label + ' ' + (editableSceneRoot.children.length + 1),
+    position: { x: position.x, y: preset.size[1] / 2, z: position.z },
+    scale: { x: preset.size[0], y: preset.size[1], z: preset.size[2] },
+    rotation: { x: 0, y: 0, z: 0 },
+    color: preset.color,
+    collidable: true
+  });
+  selectWorldObject(group);
+  persistWorldScene();
+  return group;
+}
+
+function duplicateWorldSceneObject() {
+  if (!selectedWorldObject) return;
+  const record = serializeSceneObject(selectedWorldObject);
+  record.id = makeSceneObjectId();
+  record.name = record.name + ' copia';
+  record.position.x += Math.max(0.6, record.scale.x * 0.8);
+  const duplicate = createSceneObject(record);
+  selectWorldObject(duplicate);
+  persistWorldScene();
+}
+
+function deleteWorldSceneObject() {
+  if (!selectedWorldObject) return;
+  const removed = selectedWorldObject;
+  transformControls?.detach();
+  editableSceneRoot.remove(removed);
+  removed.traverse(child => {
+    child.geometry?.dispose();
+    if (child.material) {
+      const materials = Array.isArray(child.material) ? child.material : [child.material];
+      materials.forEach(material => material.dispose());
+    }
+  });
+  selectedWorldObject = null;
+  syncWorldEditorProperties();
+  updateWorldEditorList();
+  persistWorldScene();
+}
+
+function setWorldEditorTransformMode(mode) {
+  if (!transformControls) return;
+  transformControls.setMode(mode);
+  for (const [id, value] of [
+    ['scene-mode-translate', 'translate'],
+    ['scene-mode-rotate', 'rotate'],
+    ['scene-mode-scale', 'scale']
+  ]) document.querySelector('#' + id).classList.toggle('active', value === mode);
+}
+
+function setWorldEditMode(active) {
+  worldEditMode = Boolean(active);
+  if (worldEditMode) {
+    if (walking) {
+      walking = false;
+      player.visible = false;
+      clearInputs();
+      document.body.classList.remove('walking');
+      walkPad.classList.remove('active');
+      updateWalkButtons();
+    }
+    if (prefabModel) prefabModel.getWorldPosition(worldEditFocus);
+    else worldEditFocus.set(0, 0, 0);
+    yaw = 0;
+    pitch = 0.48;
+    editorCameraDistance = 20;
+    editorGrid.visible = true;
+    document.querySelector('#world-editor').hidden = false;
+    document.querySelector('#edit-world-toggle').textContent = 'Salir de edición';
+    document.querySelector('#edit-world-toggle').setAttribute('aria-pressed', 'true');
+    document.body.classList.add('world-editing');
+    document.querySelector('#world-status').textContent = 'Editor 3D activo · los cambios no alteran el croquis.';
+  } else {
+    persistWorldScene();
+    if (selectedWorldObject) selectWorldObject(null);
+    editorGrid.visible = false;
+    document.querySelector('#world-editor').hidden = true;
+    document.querySelector('#edit-world-toggle').textContent = 'Editar mundo 3D';
+    document.querySelector('#edit-world-toggle').setAttribute('aria-pressed', 'false');
+    document.body.classList.remove('world-editing');
+    player.position.set(worldEditFocus.x, 0.02, worldEditFocus.z);
+    document.querySelector('#world-status').textContent = 'Modo recorrido · escena 3D guardada localmente.';
+  }
+}
+
+function installWorldEditor() {
+  editorGrid = new THREE.GridHelper(100, 200, 0x4b7b98, 0x29465d);
+  editorGrid.position.y = 0.015;
+  editorGrid.visible = false;
+  editorGrid.material.transparent = true;
+  editorGrid.material.opacity = 0.42;
+  worldRoot.add(editorGrid);
+
+  transformControls = new TransformControls(camera, renderer.domElement);
+  transformControls.setSize(0.9);
+  transformControls.setMode('translate');
+  transformControls.setTranslationSnap(0.5);
+  transformControls.setRotationSnap(Math.PI / 12);
+  transformControls.setScaleSnap(0.1);
+  scene.add(transformControls.getHelper());
+  transformControls.addEventListener('dragging-changed', event => {
+    if (event.value) lookPointer = null;
+    else persistWorldScene();
+  });
+  transformControls.addEventListener('objectChange', syncWorldEditorProperties);
+
+  renderer.domElement.addEventListener('click', event => {
+    if (!worldEditMode || transformControls.dragging) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    scenePickPointer.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    scenePickRaycaster.setFromCamera(scenePickPointer, camera);
+    const hits = scenePickRaycaster.intersectObjects(editableSceneRoot.children, true);
+    let object = hits[0]?.object || null;
+    while (object && object.parent !== editableSceneRoot) object = object.parent;
+    selectWorldObject(object?.userData.worldObjectId ? object : null);
+  });
+
+  document.querySelector('#edit-world-toggle').addEventListener('click', () => setWorldEditMode(!worldEditMode));
+  document.querySelector('#world-editor-close').addEventListener('click', () => setWorldEditMode(false));
+  document.querySelector('#scene-add-object').addEventListener('click', addWorldSceneObject);
+  document.querySelector('#scene-mode-translate').addEventListener('click', () => setWorldEditorTransformMode('translate'));
+  document.querySelector('#scene-mode-rotate').addEventListener('click', () => setWorldEditorTransformMode('rotate'));
+  document.querySelector('#scene-mode-scale').addEventListener('click', () => setWorldEditorTransformMode('scale'));
+  document.querySelector('#scene-snap').addEventListener('change', event => {
+    const snap = event.target.checked ? 0.5 : null;
+    transformControls.setTranslationSnap(snap);
+    transformControls.setRotationSnap(event.target.checked ? Math.PI / 12 : null);
+    transformControls.setScaleSnap(event.target.checked ? 0.1 : null);
+  });
+  document.querySelector('#scene-object-name').addEventListener('change', event => {
+    if (!selectedWorldObject) return;
+    selectedWorldObject.name = event.target.value.trim() || selectedWorldObject.userData.worldObjectType;
+    selectedWorldObject.userData.worldObjectName = selectedWorldObject.name;
+    updateWorldEditorList();
+    syncWorldEditorProperties();
+    persistWorldScene();
+  });
+  document.querySelector('#scene-object-color').addEventListener('input', event => {
+    if (!selectedWorldObject) return;
+    const color = event.target.value;
+    selectedWorldObject.userData.worldObjectColor = color;
+    selectedWorldObject.traverse(child => {
+      if (child.isMesh && child.material && child.material.color && child.material !== sceneEditorDarkMaterial) {
+        child.material.color.set(color);
+      }
+    });
+    persistWorldScene();
+  });
+  document.querySelector('#scene-object-collidable').addEventListener('change', event => {
+    if (!selectedWorldObject) return;
+    selectedWorldObject.userData.collidable = event.target.checked;
+    persistWorldScene();
+  });
+  document.querySelector('#scene-duplicate').addEventListener('click', duplicateWorldSceneObject);
+  document.querySelector('#scene-delete').addEventListener('click', deleteWorldSceneObject);
+  document.querySelector('#scene-save').addEventListener('click', () => {
+    if (persistWorldScene()) document.querySelector('#world-status').textContent = 'Escena 3D guardada en este navegador.';
+  });
+  document.querySelector('#scene-export').addEventListener('click', exportWorldScene);
+  document.querySelector('#scene-import-button').addEventListener('click', () => document.querySelector('#scene-import-file').click());
+  document.querySelector('#scene-import-file').addEventListener('change', async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      loadWorldSceneData(JSON.parse(await file.text()));
+      selectWorldObject(null);
+      const status = document.querySelector('#scene-save-status');
+      status.textContent = 'Importados ' + editableSceneRoot.children.length + ' objetos desde ' + file.name + '.';
+    } catch (error) {
+      document.querySelector('#scene-save-status').textContent = 'No se pudo importar: ' + (error?.message || String(error));
+    } finally {
+      event.target.value = '';
+    }
+  });
+  restoreWorldScene();
+  updateWorldEditorList();
+  syncWorldEditorProperties();
+}
+
+function clearInputs() {
+  Object.keys(keyState).forEach(key => { keyState[key] = false; });
+  Object.keys(touchState).forEach(key => { touchState[key] = false; });
+  lookPointer = null;
+}
+
+const sceneEditorDarkMaterial = new THREE.MeshStandardMaterial({ color: 0x303840, roughness: 0.82, metalness: 0.12 });
+
 async function start() {
   try {
     const response = await fetch('/data/campus.json', { cache: 'no-store' });
