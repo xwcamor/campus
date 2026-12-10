@@ -222,3 +222,7 @@ body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:
 .editor-object-layer{pointer-events:auto}
 .editor-object-layer .editor-object,.editor-object-layer .editor-infrastructure{pointer-events:all}
 .editor-add-tools select{font-weight:700}
+
+
+/* Botones de rotación del editor. */
+#editor-rotate-left,#editor-rotate-right{min-width:94px}
