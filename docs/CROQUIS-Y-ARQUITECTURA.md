@@ -202,9 +202,9 @@ El editor permite mover, redimensionar, girar, dibujar nuevos tramos, cambiar un
 
 Antes de iniciar los ajustes visuales se guardó una copia completa de la distribución actual (44 elementos y 16 tramos iniciales de infraestructura) en `public/data/versions/campus-infrastructure-baseline.json`. Esta versión es el punto de retorno previo a las correcciones manuales de avenidas, circulación, muros y rejas.
 
-## Perímetro y calles exteriores según la referencia marcada por el usuario
+## Nota histórica v1.7: perímetro y calles exteriores según la referencia marcada por el usuario
 
-La referencia visual vigente suministrada por el usuario establece que el rectángulo azul es el límite de SENATI y que la franja exterior amarilla corresponde a la circulación vial. Las coordenadas siguientes son aproximaciones en el lienzo gráfico, no levantamientos topográficos.
+Este apartado describe una iteración anterior y está sustituido por “Alineación del muro azul con el croquis activo” y “Perímetro azul alineado a croquis-v2”, que definen la geometría vigente de 2048 × 1462. Las coordenadas siguientes son históricas y no deben reutilizarse.
 
 - El muro azul se alinea con el rectángulo interior señalado: oeste `x=63`, este `x=807`, norte `y=43`, sur `y=614`. Se mantiene la abertura peatonal oeste entre `y=242` y `y=274`.
 - La pista exterior se representa como calzada asfaltada continua con eje central discontinuo y líneas de borde.
@@ -218,9 +218,9 @@ La Municipalidad de Independencia identifica el frontis de SENATI sobre Av. Alfr
 
 Se amplió el `viewBox` del editor para incluir el borde exterior de las cuatro pistas, sus aceras y sus líneas de demarcación. El fondo exterior a la imagen satelital es gris claro para distinguir las calzadas y aceras del mapa de referencia. La etiqueta superior usa `Calle Pablo de Olavide`, denominación que figura en la documentación municipal consultada.
 
-## Límite SENATI y calles exteriores según la última imagen del usuario
+## Nota histórica v1.7: límite SENATI y calles exteriores según imagen anterior
 
-La línea amarilla dibujada por el usuario representa el límite exterior del recinto SENATI. El rectángulo azul anterior estaba demasiado hacia adentro y se sustituye por un cerramiento azul SENATI sobre el contorno amarillo aproximado:
+La geometría de este apartado pertenece a una versión anterior del croquis. Fue sustituida por la medición del muro azul sobre `croquis-v2.webp`; no debe tomarse como límite vigente.
 
 - Norte: `(28,33) → (808,60)`
 - Este: `(808,60) → (806,642)`
@@ -240,9 +240,9 @@ Las cuatro calles y aceras se definen en `public/data/campus.json → infrastruc
 
 El ZIP histórico `SENATI_Campus_3D_v0.5.zip` fue eliminado del repositorio porque no participa en el build ni es requerido por Vite.
 
-## Calles exteriores: calzada completa según la última vista superior
+## Nota histórica v1.7: calles exteriores y calzada según una vista superior anterior
 
-La referencia del usuario confirma que la línea amarilla es el límite de SENATI, donde se sitúa el muro azul. Las calles no deben dibujarse encima del muro ni como una línea fina.
+Esta descripción corresponde a la distribución histórica anterior a `croquis-v2.webp`. El perímetro y las calles activos se describen en las secciones de alineación y convención cromática actuales.
 
 - Se mantiene el muro en el contorno aproximado `(28,33) → (808,60) → (806,642) → (13,620)`.
 - En el exterior inmediato del muro se coloca una acera de `0.9` unidades Three.js.
