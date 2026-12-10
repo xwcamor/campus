@@ -404,8 +404,8 @@ function addElement(el) {
   const isParking = el.id === 'EST-02';
   const isSoccer = el.id === 'DEP-01';
   const group = isParking ? layerGroups.roadsInterior : isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
-  const h = isCourtyard ? 0.12 : heightFor(el);
-  const material = isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
+  const h = (isCourtyard || isParking) ? 0.12 : heightFor(el);
+  const material = isParking ? matRoad : isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
 
   if(el.id==='PIR-01'){
     addPyramidBuilding(el,group);
