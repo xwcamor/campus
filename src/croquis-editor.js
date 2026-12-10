@@ -17,7 +17,8 @@ const DRAW_TOOLS = {
   door:{kind:"element",geometry:"area",category:"access",prefix:"PUE",label:"Puerta"},
   fence:{kind:"infrastructure",geometry:"line",type:"fence",category:"perimeter",prefix:"REJ",label:"Reja",defaults:INFRA_DEFAULTS.fence},
   building:{kind:"element",geometry:"area",category:"edi",prefix:"EDIF",label:"Edificio"},
-  sidewalk:{kind:"infrastructure",geometry:"line",type:"sidewalk",category:"sidewalk",prefix:"ACE",label:"Vereda",defaults:INFRA_DEFAULTS.sidewalk}
+  sidewalk:{kind:"infrastructure",geometry:"line",type:"sidewalk",category:"sidewalk",prefix:"ACE",label:"Vereda",defaults:INFRA_DEFAULTS.sidewalk},
+  lamp:{kind:"element",geometry:"point",category:"lamp",prefix:"POSTE",label:"Poste de luz",radius:9}
 };
 
 function clone(value) {
@@ -275,6 +276,15 @@ export function createCroquisEditor({root,initialData}) {
       const node=drawPrimitive(shape);
       if(node)group.appendChild(node);
     }
+    if(element.category==='lamp'){
+      const bounds=getBounds(element);
+      if(bounds){
+        const cx=bounds.centerX,cy=bounds.centerY;
+        group.appendChild(svgNode('line',{class:'editor-lamp-cross',x1:cx-11,y1:cy,x2:cx+11,y2:cy}));
+        group.appendChild(svgNode('line',{class:'editor-lamp-cross',x1:cx,y1:cy-11,x2:cx,y2:cy+11}));
+        group.appendChild(svgNode('circle',{class:'editor-lamp-core',cx,cy,r:2.4}));
+      }
+    }
     if(['car','access'].includes(element.category)){
       const bounds=getBounds(element);
       if(bounds){
@@ -381,7 +391,7 @@ export function createCroquisEditor({root,initialData}) {
     for(const entry of entries){
       const item=entry.item,kind=entry.kind;
       const typeLabel=kind==='element'
-        ? (item.category||'OBJ').toLocaleUpperCase('es')
+        ? ({lamp:'POSTE DE LUZ'}[item.category]||(item.category||'OBJ').toLocaleUpperCase('es'))
         : ({road:'VÍA',sidewalk:'ACERA',wall:'MURO',fence:'REJA'}[item.type]||'TRAZO');
       const label='['+typeLabel+'] '+listLabel(item);
       const button=document.createElement('button');
@@ -512,6 +522,10 @@ export function createCroquisEditor({root,initialData}) {
   }
   function drawingPoint(event,tool){
     let point=clampCanvasPoint(getSvgPoint(event));
+    if(tool?.geometry==='point'){
+      const radius=Number(tool.radius)||8;
+      point={x:Math.max(radius,Math.min(VIEW_WIDTH-radius,point.x)),y:Math.max(radius,Math.min(VIEW_HEIGHT-radius,point.y))};
+    }
     if(tool?.kind==='infrastructure'&&tool.geometry==='line')point=snapToConnectedEndpoint(point);
     return point;
   }
@@ -519,16 +533,21 @@ export function createCroquisEditor({root,initialData}) {
     const tool=DRAW_TOOLS[newTypeInput.value]||DRAW_TOOLS['road-interior'];
     const point=drawingPoint(event,tool);
     drawingGesture={start:point,end:point,tool};
-    drawingPreview=tool.geometry==='area'
-      ? svgNode('rect',{x:point.x,y:point.y,width:0,height:0,class:'editor-drawing-preview editor-drawing-area'})
-      : svgNode('line',{x1:point.x,y1:point.y,x2:point.x,y2:point.y,class:'editor-drawing-preview'});
+    drawingPreview=tool.geometry==='point'
+      ? svgNode('circle',{cx:point.x,cy:point.y,r:Number(tool.radius)||8,class:'editor-drawing-preview editor-drawing-point'})
+      : tool.geometry==='area'
+        ? svgNode('rect',{x:point.x,y:point.y,width:0,height:0,class:'editor-drawing-preview editor-drawing-area'})
+        : svgNode('line',{x1:point.x,y1:point.y,x2:point.x,y2:point.y,class:'editor-drawing-preview'});
     svg.appendChild(drawingPreview);svg.setPointerCapture(event.pointerId);event.preventDefault();
   }
   function updateDrawing(event){
     if(!drawingGesture)return;
     const point=drawingPoint(event,drawingGesture.tool);
     drawingGesture.end=point;
-    if(drawingGesture.tool.geometry==='area'){
+    if(drawingGesture.tool.geometry==='point'){
+      drawingPreview.setAttribute('cx',point.x);
+      drawingPreview.setAttribute('cy',point.y);
+    }else if(drawingGesture.tool.geometry==='area'){
       const x=Math.min(drawingGesture.start.x,point.x),y=Math.min(drawingGesture.start.y,point.y);
       drawingPreview.setAttribute('x',x);drawingPreview.setAttribute('y',y);
       drawingPreview.setAttribute('width',Math.abs(point.x-drawingGesture.start.x));
@@ -548,13 +567,15 @@ export function createCroquisEditor({root,initialData}) {
     if(!drawingGesture)return;
     const {start,end,tool}=drawingGesture;
     const dx=Math.abs(end.x-start.x),dy=Math.abs(end.y-start.y),distance=Math.hypot(dx,dy);
-    const type=newTypeInput.value,name=newNameInput.value.trim(),area=tool.geometry==='area';
-    const valid=area?(dx>=5&&dy>=5):(distance>=3);
+    const type=newTypeInput.value,name=newNameInput.value.trim(),area=tool.geometry==='area',pointTool=tool.geometry==='point';
+    const valid=pointTool||(area?(dx>=5&&dy>=5):(distance>=3));
     if(valid){
       const before=clone(working),x=Math.min(start.x,end.x),y=Math.min(start.y,end.y),width=Math.max(1,dx),height=Math.max(1,dy);
       if(tool.kind==='element'){
         const id=nextId(tool.prefix);
-        const element={id,category:tool.category,name:name||tool.label+' '+id,status:'Confirmado por usuario',orientation:width>=height?'west':'north',shape:[['r',x,y,width,height]],svgBounds:{x,y,width,height,centerX:x+width/2,centerY:y+height/2},sections:[]};
+        const element=pointTool
+          ? (()=>{const radius=Number(tool.radius)||8,cx=end.x,cy=end.y;return {id,category:tool.category,name:name||tool.label+' '+id,status:'Confirmado por usuario',shape:[['c',cx,cy,radius]],svgBounds:{x:cx-radius,y:cy-radius,width:radius*2,height:radius*2,centerX:cx,centerY:cy},sections:[]};})()
+          : {id,category:tool.category,name:name||tool.label+' '+id,status:'Confirmado por usuario',orientation:width>=height?'west':'north',shape:[['r',x,y,width,height]],svgBounds:{x,y,width,height,centerX:x+width/2,centerY:y+height/2},sections:[]};
         working.elements.push(element);selectedId=id;selectedKind='element';
       }else{
         const defaults=tool.defaults||INFRA_DEFAULTS.road,id=nextId(tool.prefix);
@@ -598,7 +619,10 @@ export function createCroquisEditor({root,initialData}) {
     drawingMode=!drawingMode;
     drawToggle.classList.toggle('active',drawingMode);
     drawToggle.textContent=drawingMode?'Cancelar dibujo':'Dibujar tramo';
-    setStatus(drawingMode?'Arrastra sobre el croquis para dibujar el nuevo tramo.':'Modo de dibujo desactivado.');
+    const activeTool=DRAW_TOOLS[newTypeInput.value]||DRAW_TOOLS['road-interior'];
+    setStatus(drawingMode
+      ? activeTool.geometry==='point'?'Haz clic en el croquis para colocar un poste de luz.':'Arrastra sobre el croquis para dibujar el nuevo tramo.'
+      :'Modo de dibujo desactivado.');
     if(drawingMode)properties.hidden=true;else cancelDrawingPreview();
   });
   search.addEventListener('input',renderList);
