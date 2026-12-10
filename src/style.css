@@ -233,3 +233,12 @@ body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:
 
 /* Botones de rotación del editor. */
 #editor-rotate-left,#editor-rotate-right{min-width:94px}
+
+
+/* Zoom y desplazamiento del editor de croquis. El viewBox cambia la vista, no los datos. */
+.editor-zoom-controls{display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #385671;border-radius:9px;background:#0a2238}
+.editor-zoom-controls button{min-width:34px;padding:0 9px}
+#editor-zoom-value{min-width:48px;text-align:center;color:#ffd77b;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+#croquis-svg.pan-ready{cursor:grab}
+#croquis-svg.is-panning{cursor:grabbing}
+@media(max-width:900px){.editor-zoom-controls{grid-column:1/-1;justify-self:start;max-width:100%}}

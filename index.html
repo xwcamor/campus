@@ -48,6 +48,12 @@
     <header class="editor-toolbar">
       <div class="editor-title"><strong>Editor de infraestructura</strong><span>Avenidas · circulación · muros · rejas</span></div>
       <div class="editor-toolbar-actions">
+        <div class="editor-zoom-controls" role="group" aria-label="Controles de zoom del croquis">
+          <button id="editor-zoom-out" type="button" title="Alejar">−</button>
+          <output id="editor-zoom-value" aria-live="polite">100%</output>
+          <button id="editor-zoom-in" type="button" title="Acercar">+</button>
+          <button id="editor-zoom-fit" type="button" title="Mostrar el croquis completo">Ajustar</button>
+        </div>
         <button id="editor-undo" type="button">Deshacer</button>
         <button id="editor-redo" type="button">Rehacer</button>
         <button id="editor-rotate-left" type="button" title="Girar 90 grados a la izquierda" hidden>Girar −90°</button>
@@ -69,7 +75,7 @@
       <aside class="editor-sidebar">
         <div class="editor-instructions">
           <strong>Editor de campus</strong>
-          <p>Selecciona cualquier objeto. Arrastra para mover; usa los tiradores para redimensionar o girar. Flechas: mover 1 px; Shift + flechas: 10 px; Alt: ajuste fino. Los extremos de pistas, muros y rejas se ajustan a uniones cercanas.</p>
+          <p>Rueda del mouse para acercar o alejar (hasta 800 %). Usa + / − o Ajustar. Mantén Espacio y arrastra, o usa el botón central, para desplazarte. Selecciona cualquier objeto y arrástralo; usa los tiradores para redimensionar o girar. Flechas: mover 1 px; Shift + flechas: 10 px; Alt: ajuste fino.</p>
           <p>Al pulsar «Volver al 3D», la escena se reconstruye con este JSON como previsualización temporal. No se modifica el archivo publicado. Usa «Descargar campus.json» para conservarlo o «Restaurar JSON publicado» para descartarlo.</p>
         </div>
         <div class="editor-add-tools">

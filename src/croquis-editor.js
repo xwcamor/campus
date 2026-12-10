@@ -5,6 +5,9 @@ const VIEW_WIDTH = 2048;
 const VIEW_HEIGHT = 1462;
 const HANDLE_SIZE = 8;
 const ROTATE_OFFSET = 24;
+const MIN_ZOOM = 0.25;
+const MAX_ZOOM = 8;
+const ZOOM_STEP = 1.25;
 const INFRA_DEFAULTS = {
   road:{width:3,color:"#686f75",height:0},
   sidewalk:{width:.58,color:"#f2b51f",height:0},
@@ -203,6 +206,10 @@ export function createCroquisEditor({root,initialData}) {
   const undoButton=root.querySelector('#editor-undo');
   const redoButton=root.querySelector('#editor-redo');
   const closeButton=root.querySelector('#editor-close');
+  const zoomInButton=root.querySelector('#editor-zoom-in');
+  const zoomOutButton=root.querySelector('#editor-zoom-out');
+  const zoomFitButton=root.querySelector('#editor-zoom-fit');
+  const zoomValue=root.querySelector('#editor-zoom-value');
   const downloadButton=root.querySelector('#editor-download');
   const discardPreviewButton=root.querySelector('#editor-discard-preview');
   const importButton=root.querySelector('#editor-import-button');
@@ -225,6 +232,9 @@ export function createCroquisEditor({root,initialData}) {
   let redoStack=[];
   let gesture=null;
   let isOpen=false;
+  let viewBox={x:0,y:0,width:VIEW_WIDTH,height:VIEW_HEIGHT};
+  let panGesture=null;
+  let spacePanning=false;
 
   const referenceImage=svg.querySelector('#croquis-reference-image') || svg.querySelector('image');
   let selectedKind='infrastructure';
@@ -257,6 +267,63 @@ export function createCroquisEditor({root,initialData}) {
   }
   function setStatus(message) {
     status.textContent=message;
+  }
+  function updateZoomReadout() {
+    const zoom=Math.round((VIEW_WIDTH/viewBox.width)*100);
+    zoomValue.value=zoom+'%';
+    zoomValue.textContent=zoom+'%';
+    zoomValue.title='Zoom '+zoom+' % · máximo 800 %';
+  }
+  function applyViewBox(next) {
+    viewBox={...next};
+    const values=[viewBox.x,viewBox.y,viewBox.width,viewBox.height].map(value=>Number(value.toFixed(3)));
+    svg.setAttribute('viewBox',values.join(' '));
+    updateZoomReadout();
+  }
+  function resetZoom() {
+    applyViewBox({x:0,y:0,width:VIEW_WIDTH,height:VIEW_HEIGHT});
+  }
+  function zoomAt(point,factor) {
+    const currentZoom=VIEW_WIDTH/viewBox.width;
+    const nextZoom=Math.max(MIN_ZOOM,Math.min(MAX_ZOOM,currentZoom*factor));
+    if(Math.abs(nextZoom-currentZoom)<0.0001)return;
+    const nextWidth=VIEW_WIDTH/nextZoom;
+    const nextHeight=VIEW_HEIGHT/nextZoom;
+    const anchorX=(point.x-viewBox.x)/viewBox.width;
+    const anchorY=(point.y-viewBox.y)/viewBox.height;
+    applyViewBox({
+      x:point.x-anchorX*nextWidth,
+      y:point.y-anchorY*nextHeight,
+      width:nextWidth,
+      height:nextHeight
+    });
+  }
+  function zoomFromCenter(factor) {
+    zoomAt({x:viewBox.x+viewBox.width/2,y:viewBox.y+viewBox.height/2},factor);
+  }
+  function beginPan(event) {
+    panGesture={pointerId:event.pointerId,lastX:event.clientX,lastY:event.clientY};
+    svg.classList.add('is-panning');
+    svg.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  }
+  function movePan(event) {
+    if(!panGesture)return;
+    const rect=svg.getBoundingClientRect();
+    const aspect=viewBox.width/viewBox.height;
+    const renderedWidth=Math.min(rect.width,rect.height*aspect);
+    if(renderedWidth<=0)return;
+    const pixelsPerUnit=renderedWidth/viewBox.width;
+    const dx=(event.clientX-panGesture.lastX)/pixelsPerUnit;
+    const dy=(event.clientY-panGesture.lastY)/pixelsPerUnit;
+    panGesture.lastX=event.clientX;
+    panGesture.lastY=event.clientY;
+    applyViewBox({...viewBox,x:viewBox.x-dx,y:viewBox.y-dy});
+    event.preventDefault();
+  }
+  function finishPan() {
+    panGesture=null;
+    svg.classList.remove('is-panning');
   }
   function updateHistoryButtons() {
     undoButton.disabled=undoStack.length===0;
@@ -595,7 +662,15 @@ export function createCroquisEditor({root,initialData}) {
     cancelDrawingPreview();drawingMode=false;drawToggle.textContent='Dibujar';drawToggle.classList.remove('active');
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
   }
+  zoomInButton.addEventListener('click',()=>zoomFromCenter(ZOOM_STEP));
+  zoomOutButton.addEventListener('click',()=>zoomFromCenter(1/ZOOM_STEP));
+  zoomFitButton.addEventListener('click',resetZoom);
+  svg.addEventListener('wheel',event=>{
+    event.preventDefault();
+    zoomAt(getSvgPoint(event),event.deltaY<0?ZOOM_STEP:1/ZOOM_STEP);
+  },{passive:false});
   svg.addEventListener('pointerdown',event=>{
+    if(event.button===1||(spacePanning&&event.button===0)){beginPan(event);return;}
     if(drawingMode){startDrawing(event);return;}
     const handleNode=event.target.closest('[data-handle]');
     if(handleNode&&selectedId){
@@ -615,9 +690,18 @@ export function createCroquisEditor({root,initialData}) {
       setStatus('Sin selección. Haz clic en un edificio, vía, vereda o muro para ver sus propiedades.');
     }
   });
-  svg.addEventListener('pointermove',event=>{if(drawingGesture)updateDrawing(event);else applyGesture(event);});
-  svg.addEventListener('pointerup',()=>{if(drawingGesture)finishDrawing();else finishGesture();});
-  svg.addEventListener('pointercancel',()=>{if(drawingGesture)finishDrawing();else finishGesture();});
+  svg.addEventListener('pointermove',event=>{
+    if(panGesture){movePan(event);return;}
+    if(drawingGesture)updateDrawing(event);else applyGesture(event);
+  });
+  svg.addEventListener('pointerup',()=>{
+    if(panGesture){finishPan();return;}
+    if(drawingGesture)finishDrawing();else finishGesture();
+  });
+  svg.addEventListener('pointercancel',()=>{
+    if(panGesture){finishPan();return;}
+    if(drawingGesture)finishDrawing();else finishGesture();
+  });
   drawToggle.addEventListener('click',()=>{
     drawingMode=!drawingMode;
     drawToggle.classList.toggle('active',drawingMode);
@@ -807,7 +891,8 @@ export function createCroquisEditor({root,initialData}) {
   function open() {
     isOpen=true;root.hidden=false;selectedId=null;selectedKind='infrastructure';drawingMode=false;cancelDrawingPreview();
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
-    setStatus('Croquis completo 2048 × 1462. Selecciona un edificio o tramo en la imagen o la lista para ver sus propiedades. Importa o exporta campus.json.');
+    resetZoom();
+    setStatus('Croquis completo 2048 × 1462. Rueda para acercar/alejar (hasta 800 %); Espacio + arrastrar o botón central para desplazarte. Selecciona un objeto para editarlo.');
     document.body.classList.add('croquis-editor-open');
     svg.focus();
   }
@@ -828,17 +913,27 @@ export function createCroquisEditor({root,initialData}) {
   }
   closeButton.addEventListener('click',close);
   root.addEventListener('keydown',event=>{
+    const editingField=event.target.closest('input,select,textarea,[contenteditable="true"]');
+    if(event.code==='Space'&&!editingField&&svg.contains(event.target)){
+      spacePanning=true;svg.classList.add('pan-ready');event.preventDefault();return;
+    }
     if(event.key==='Escape'){close();return;}
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();undoButton.click();return;}
     if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='y'){event.preventDefault();redoButton.click();return;}
     const isArrow=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key);
-    const editingField=event.target.closest('input,select,textarea,[contenteditable="true"]');
     if(isArrow&&selectedId&&!editingField){
       const step=event.altKey ? 0.25 : event.shiftKey ? 10 : 1;
       const delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[event.key];
       if(nudgeSelected(delta[0],delta[1])){event.preventDefault();event.stopPropagation();}
     }
   });
+  root.addEventListener('keyup',event=>{
+    if(event.code==='Space'){
+      spacePanning=false;
+      svg.classList.remove('pan-ready');
+    }
+  });
   updateHistoryButtons();
+  updateZoomReadout();
   return {open,close,getData:()=>clone(working)};
 }
