@@ -4,10 +4,20 @@ const VIEW_HEIGHT = 1462;
 const HANDLE_SIZE = 8;
 const ROTATE_OFFSET = 24;
 const INFRA_DEFAULTS = {
-  road:{width:2.4,color:"#66727b",height:0},
-  sidewalk:{width:.58,color:"#b8b7ae",height:0},
+  road:{width:3,color:"#686f75",height:0},
+  sidewalk:{width:.58,color:"#f2b51f",height:0},
   wall:{width:.34,color:"#07539a",height:2.55},
   fence:{width:.12,color:"#252c31",height:2.65}
+};
+const DRAW_TOOLS = {
+  car:{kind:"element",geometry:"area",category:"car",prefix:"CAR",label:"Carro"},
+  "road-exterior":{kind:"infrastructure",geometry:"line",type:"road",category:"avenue",prefix:"VIA-EXT",label:"Pista exterior",defaults:INFRA_DEFAULTS.road,markings:{center:"dashed",edges:true}},
+  "road-interior":{kind:"infrastructure",geometry:"line",type:"road",category:"circulation",prefix:"VIA-INT",label:"Pista interior",defaults:{width:.82,color:"#686f75",height:0},markings:{}},
+  wall:{kind:"infrastructure",geometry:"line",type:"wall",category:"perimeter",prefix:"MUR",label:"Pared / muro",defaults:INFRA_DEFAULTS.wall},
+  door:{kind:"element",geometry:"area",category:"access",prefix:"PUE",label:"Puerta"},
+  fence:{kind:"infrastructure",geometry:"line",type:"fence",category:"perimeter",prefix:"REJ",label:"Reja",defaults:INFRA_DEFAULTS.fence},
+  building:{kind:"element",geometry:"area",category:"edi",prefix:"EDIF",label:"Edificio"},
+  sidewalk:{kind:"infrastructure",geometry:"line",type:"sidewalk",category:"sidewalk",prefix:"ACE",label:"Vereda",defaults:INFRA_DEFAULTS.sidewalk}
 };
 
 function clone(value) {
@@ -90,6 +100,12 @@ function transformRectLike(shape,bounds,transform) {
   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
   return [shape[0],Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),...shape.slice(5)];
 }
+function mirrorOrientation(value,transform){
+  let direction=value||"west";
+  if(transform.sx<0)direction=({west:"east",east:"west",north:"north",south:"south"})[direction]||direction;
+  if(transform.sy<0)direction=({north:"south",south:"north",west:"west",east:"east"})[direction]||direction;
+  return direction;
+}
 function transformElement(base,transform) {
   const bounds=getBounds(base);
   if(!bounds)return clone(base);
@@ -102,6 +118,7 @@ function transformElement(base,transform) {
     const scale=Math.sqrt(Math.abs(transform.sx*transform.sy));
     if(Number.isFinite(result.width))result.width=Math.max(.05,result.width*scale);
     if(Number.isFinite(result.thickness))result.thickness=Math.max(.05,result.thickness*scale);
+    if(result.orientation)result.orientation=mirrorOrientation(result.orientation,transform);
     return result;
   }
   result.shape=(base.shape||[]).map(shape=>{
@@ -146,6 +163,7 @@ function transformElement(base,transform) {
     }
     return clone(shape);
   });
+  if(result.orientation)result.orientation=mirrorOrientation(result.orientation,transform);
   const nextBounds=getBounds(result);
   if(nextBounds){
     result.svgBounds={
@@ -246,10 +264,23 @@ export function createCroquisEditor({root,initialData}) {
     return {x:local.x,y:local.y};
   }
   function addObjectGroup(element,layer) {
-    const group=svgNode('g',{class:'editor-object','data-id':element.id,'data-kind':'element'});
+    const group=svgNode('g',{class:'editor-object editor-object-'+(element.category||'generic'),'data-id':element.id,'data-kind':'element','data-category':element.category||''});
     for(const shape of element.shape||[]){
       const node=drawPrimitive(shape);
       if(node)group.appendChild(node);
+    }
+    if(['car','access'].includes(element.category)){
+      const bounds=getBounds(element);
+      if(bounds){
+        const cx=bounds.centerX,cy=bounds.centerY,size=Math.max(5,Math.min(10,Math.min(bounds.width,bounds.height)*.24));
+        const direction=element.orientation||'west';
+        const vectors={west:[-1,0],east:[1,0],north:[0,-1],south:[0,1]};
+        const [dx,dy]=vectors[direction]||vectors.west,px=-dy,py=dx;
+        const tip=[cx+dx*size,cy+dy*size];
+        const left=[cx-dx*size*.65+px*size*.65,cy-dy*size*.65+py*size*.65];
+        const right=[cx-dx*size*.65-px*size*.65,cy-dy*size*.65-py*size*.65];
+        group.appendChild(svgNode('polygon',{class:'editor-direction-marker',points:[tip,left,right].map(p=>p.join(',')).join(' ')}));
+      }
     }
     if(group.childNodes.length){
       if(element.id===selectedId&&selectedKind==='element')group.classList.add('selected');
@@ -455,45 +486,79 @@ export function createCroquisEditor({root,initialData}) {
     if(drawingPreview){drawingPreview.remove();drawingPreview=null;}
     drawingGesture=null;
   }
+  function clampCanvasPoint(point){
+    return {x:Math.max(0,Math.min(VIEW_WIDTH,point.x)),y:Math.max(0,Math.min(VIEW_HEIGHT,point.y))};
+  }
+  function snapToConnectedEndpoint(point){
+    let nearest=null,bestDistance=16;
+    for(const feature of working.infrastructure||[]){
+      for(const endpoint of [feature.points?.[0],feature.points?.[feature.points.length-1]]){
+        if(!endpoint)continue;
+        const distance=Math.hypot(Number(endpoint[0])-point.x,Number(endpoint[1])-point.y);
+        if(distance<bestDistance){bestDistance=distance;nearest={x:Number(endpoint[0]),y:Number(endpoint[1])};}
+      }
+    }
+    return nearest||point;
+  }
+  function drawingPoint(event,tool){
+    let point=clampCanvasPoint(getSvgPoint(event));
+    if(tool?.kind==='infrastructure'&&tool.geometry==='line')point=snapToConnectedEndpoint(point);
+    return point;
+  }
   function startDrawing(event){
-    const point=getSvgPoint(event);
-    drawingGesture={start:point,end:point};
-    drawingPreview=svgNode('line',{x1:point.x,y1:point.y,x2:point.x,y2:point.y,class:'editor-drawing-preview'});
-    svg.appendChild(drawingPreview);
-    svg.setPointerCapture(event.pointerId);
-    event.preventDefault();
+    const tool=DRAW_TOOLS[newTypeInput.value]||DRAW_TOOLS['road-interior'];
+    const point=drawingPoint(event,tool);
+    drawingGesture={start:point,end:point,tool};
+    drawingPreview=tool.geometry==='area'
+      ? svgNode('rect',{x:point.x,y:point.y,width:0,height:0,class:'editor-drawing-preview editor-drawing-area'})
+      : svgNode('line',{x1:point.x,y1:point.y,x2:point.x,y2:point.y,class:'editor-drawing-preview'});
+    svg.appendChild(drawingPreview);svg.setPointerCapture(event.pointerId);event.preventDefault();
   }
   function updateDrawing(event){
     if(!drawingGesture)return;
-    const point=getSvgPoint(event);drawingGesture.end=point;
-    drawingPreview.setAttribute('x2',point.x);drawingPreview.setAttribute('y2',point.y);
+    const point=drawingPoint(event,drawingGesture.tool);
+    drawingGesture.end=point;
+    if(drawingGesture.tool.geometry==='area'){
+      const x=Math.min(drawingGesture.start.x,point.x),y=Math.min(drawingGesture.start.y,point.y);
+      drawingPreview.setAttribute('x',x);drawingPreview.setAttribute('y',y);
+      drawingPreview.setAttribute('width',Math.abs(point.x-drawingGesture.start.x));
+      drawingPreview.setAttribute('height',Math.abs(point.y-drawingGesture.start.y));
+    }else{
+      drawingPreview.setAttribute('x1',drawingGesture.start.x);drawingPreview.setAttribute('y1',drawingGesture.start.y);
+      drawingPreview.setAttribute('x2',point.x);drawingPreview.setAttribute('y2',point.y);
+    }
+  }
+  function nextId(prefix){
+    let id;
+    do{id=prefix+'-'+String(featureCounter++).padStart(3,'0');}
+    while(working.elements.some(item=>item.id===id)||(working.infrastructure||[]).some(item=>item.id===id));
+    return id;
   }
   function finishDrawing(){
     if(!drawingGesture)return;
-    const {start,end}=drawingGesture,distance=Math.hypot(end.x-start.x,end.y-start.y),type=newTypeInput.value;
-    if(distance>=3){
-      const before=clone(working),defaults=INFRA_DEFAULTS[type]||INFRA_DEFAULTS.road;
-      const name=newNameInput.value.trim();
-      let newId;
-      do{newId='TRAZO-'+String(featureCounter++).padStart(3,'0');}
-      while(working.elements.some(item=>item.id===newId)||(working.infrastructure||[]).some(item=>item.id===newId));
-      const feature={
-        id:newId,
-        type,
-        category:type==='road'?'circulation':type==='sidewalk'?'sidewalk':'perimeter',
-        name:name||({road:'Nueva pista',sidewalk:'Nueva vereda',wall:'Nuevo muro',fence:'Nueva reja'}[type]),
-        points:[[start.x,start.y],[end.x,end.y]],color:defaults.color
-      };
-      if(type==='road'||type==='sidewalk')feature.width=defaults.width;
-      else{feature.thickness=defaults.width;feature.height=defaults.height;if(type==='fence')feature.baseHeight=.72;}
-      if(type==='road')feature.markings={center:'dashed',edges:true};
-      working.infrastructure=working.infrastructure||[];
-      working.infrastructure.push(feature);
+    const {start,end,tool}=drawingGesture;
+    const dx=Math.abs(end.x-start.x),dy=Math.abs(end.y-start.y),distance=Math.hypot(dx,dy);
+    const type=newTypeInput.value,name=newNameInput.value.trim(),area=tool.geometry==='area';
+    const valid=area?(dx>=5&&dy>=5):(distance>=3);
+    if(valid){
+      const before=clone(working),x=Math.min(start.x,end.x),y=Math.min(start.y,end.y),width=Math.max(1,dx),height=Math.max(1,dy);
+      if(tool.kind==='element'){
+        const id=nextId(tool.prefix);
+        const element={id,category:tool.category,name:name||tool.label+' '+id,status:'Confirmado por usuario',orientation:width>=height?'west':'north',shape:[['r',x,y,width,height]],svgBounds:{x,y,width,height,centerX:x+width/2,centerY:y+height/2},sections:[]};
+        working.elements.push(element);selectedId=id;selectedKind='element';
+      }else{
+        const defaults=tool.defaults||INFRA_DEFAULTS.road,id=nextId(tool.prefix);
+        const feature={id,type:tool.type,category:tool.category,name:name||tool.label+' '+id,points:[[start.x,start.y],[end.x,end.y]],color:defaults.color};
+        if(tool.type==='road'||tool.type==='sidewalk')feature.width=defaults.width;
+        else{feature.thickness=defaults.width;feature.height=defaults.height;if(tool.type==='fence')feature.baseHeight=.72;}
+        if(tool.type==='road')feature.markings=clone(tool.markings||{});
+        if(tool.type==='sidewalk')feature.surface='concrete';
+        working.infrastructure.push(feature);selectedId=id;selectedKind='infrastructure';
+      }
       undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];
-      selectedId=feature.id;selectedKind='infrastructure';
-      setStatus('Nuevo tramo creado. Puedes cambiar su tipo y propiedades.');
-    }else setStatus('Trazo cancelado: dibuja un tramo más largo.');
-    cancelDrawingPreview();drawingMode=false;drawToggle.textContent='Dibujar tramo';drawToggle.classList.remove('active');
+      setStatus('Creado: '+(name||tool.label)+'. Sus extremos se ajustaron a conexiones cercanas si había alguna.');
+    }else setStatus(area?'Dibujo cancelado: define un ancho y alto mayores a 5 px.':'Dibujo cancelado: traza un tramo más largo.');
+    cancelDrawingPreview();drawingMode=false;drawToggle.textContent='Dibujar';drawToggle.classList.remove('active');
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
   }
   svg.addEventListener('pointerdown',event=>{
@@ -543,21 +608,29 @@ export function createCroquisEditor({root,initialData}) {
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
     setStatus('Se restauró el cambio.');
   });
-  function flipSelected(sx,sy) {
-    const element=getElement(selectedId);
-    if(!element||!getBounds(element)){
-      setStatus('Primero selecciona un elemento del croquis.');
-      return;
-    }
-    undoStack.push(clone(working));
-    if(undoStack.length>40)undoStack.shift();
-    redoStack=[];
-    const target=collection(working);
-    const index=target.findIndex(item=>item.id===selectedId);
-    if(index<0)return;
-    target[index]=transformElement(element,{sx,sy,angle:0,dx:0,dy:0});
+  function storeUndoSnapshot(){
+    undoStack.push(clone(working));if(undoStack.length>40)undoStack.shift();redoStack=[];
+  }
+  function nudgeSelected(dx,dy){
+    if(!selectedId)return false;
+    const target=collection(working,selectedKind),index=target.findIndex(item=>item.id===selectedId);
+    if(index<0||!getBounds(target[index]))return false;
+    storeUndoSnapshot();
+    target[index]=transformElement(target[index],{sx:1,sy:1,angle:0,dx,dy});
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
-    setStatus('Tramo volteado. Puedes seguir ajustándolo o descargar campus.json.');
+    setStatus('Movido '+listLabel(target[index])+' · '+fmt(dx)+', '+fmt(dy)+' px.');
+    return true;
+  }
+  function flipSelected(sx,sy) {
+    if(!selectedId){setStatus('Selecciona primero un elemento o tramo para voltearlo.');return;}
+    const target=collection(working,selectedKind),index=target.findIndex(item=>item.id===selectedId),element=target[index];
+    if(!element||!getBounds(element)){setStatus('Este registro no tiene una huella geométrica que se pueda voltear.');return;}
+    storeUndoSnapshot();
+    const updated=transformElement(element,{sx,sy,angle:0,dx:0,dy:0});target[index]=updated;
+    renderCanvas();renderList();syncProperties();updateHistoryButtons();
+    const directional=['car','access'].includes(updated.category)||Boolean(updated.orientation);
+    const symmetric=(updated.shape||[]).length===1&&(updated.shape[0]?.[0]==='r'||updated.shape[0]?.[0]==='c');
+    setStatus(directional?'Volteo aplicado. También se invirtió la orientación de '+listLabel(updated)+'.':symmetric?'Volteo aplicado. La huella es simétrica y conserva la misma silueta.':'Volteo aplicado a todas las piezas de '+listLabel(updated)+'.');
   }
   flipHorizontalButton.addEventListener('click',()=>flipSelected(-1,1));
   flipVerticalButton.addEventListener('click',()=>flipSelected(1,-1));
@@ -674,11 +747,14 @@ export function createCroquisEditor({root,initialData}) {
   closeButton.addEventListener('click',close);
   root.addEventListener('keydown',event=>{
     if(event.key==='Escape'){close();return;}
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){
-      event.preventDefault();undoButton.click();
-    }
-    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='y'){
-      event.preventDefault();redoButton.click();
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'){event.preventDefault();undoButton.click();return;}
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='y'){event.preventDefault();redoButton.click();return;}
+    const isArrow=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key);
+    const editingField=event.target.closest('input,select,textarea,[contenteditable="true"]');
+    if(isArrow&&selectedId&&!editingField){
+      const step=event.altKey ? 0.25 : event.shiftKey ? 10 : 1;
+      const delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[event.key];
+      if(nudgeSelected(delta[0],delta[1])){event.preventDefault();event.stopPropagation();}
     }
   });
   updateHistoryButtons();
