@@ -74,7 +74,7 @@ El croquis ilustrado final de 2048 × 1462 píxeles es la autoridad para la ubic
 ## Repositorios de referencia e integración
 
 - **Torre Tecnológica:** https://github.com/MarlonCarrasco2009/Torre-Tecnologica — simulador Three.js con selector de personaje, modo Solitario/Espectador, recorrido WASD/flechas, vistas por plantas (pisos 1–11), elevadores y puentes entre torres. Se toma el flujo de personaje y recorrido como referencia, no su servidor ni SQLite.
-- **Aulas prefabricadas:** https://github.com/cxrloz-star/trabajo-final — visor 3D de pabellón modular con primera/tercera persona, WASD, Shift, salto, agacharse e interacción E. Su concepto de caseta, puertas, portones y plumas orienta el acceso SENATI. No se trasladan PHP, MySQL, autenticación ni Socket.IO.
+- **Aulas prefabricadas:** https://github.com/cxrloz-star/trabajo-final — su pabellón modular de dos niveles se adaptó como geometría propia en `src/world/models/modular-pavilion.js` y se vincula con `AUL-01`. Se reutilizan aulas, laboratorios, pasillos, fachadas y escaleras; PHP, MySQL, autenticación y Socket.IO no forman parte de esta integración.
 - **Pirámide:** https://github.com/StephanyC-goz/PROYECTO-PIRAMIDE — campus educativo con modo individual, avatares, NPC, interacciones, editor de escenarios, inventario y minijuegos. Se usa como guía de ambientación e interacción futura, no para trasladar PHP/MySQL ni cuentas.
 - Se integran patrones visuales, no los sistemas PHP, autenticación, bases de datos ni multijugador de los repositorios de referencia.
 
