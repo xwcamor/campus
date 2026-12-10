@@ -75,7 +75,6 @@ const mats = {
 
 const windowMatrices = [];
 const doorMatrices = [];
-const lamps = [];
 let campusData = null;
 let isNight = false;
 let walking = true;
@@ -281,7 +280,7 @@ function createBuildingBlock(element, pixelPoints, parent) {
 }
 
 function createElement(element) {
-  if (element.id === 'COM-02') return null; // Subárea contenida dentro de IND-01.
+  if (element.id === 'COM-02' || element.category === 'lamp') return null; // Marcador de edición; no genera postes en el mundo 3D. // Subárea contenida dentro de IND-01.
   const category = element.category || '';
   const parent = new THREE.Group();
   parent.name = element.id + ' · ' + (element.name || category);
@@ -476,105 +475,6 @@ function addMainGate() {
   boothGlass.position.set(-4.1, 1.72, 2.62);
   gate.add(boothGlass);
   worldRoot.add(gate);
-}
-
-function createLampLocations(infrastructure) {
-  const routes = [
-    { id: 'CIR-CENTRAL-NORTE', spacing: 300, offset: 34 },
-    { id: 'CIR-CENTRAL-SUR', spacing: 300, offset: -34 },
-    { id: 'CIR-EJE-CENTRAL', spacing: 310, offset: 34 },
-    { id: 'CIR-ESTE-INTERIOR', spacing: 290, offset: 34 }
-  ];
-  const locations = [];
-  for (const route of routes) {
-    const feature = infrastructure.find(item => item.id === route.id);
-    const points = feature?.points || [];
-    for (let index = 1; index < points.length; index++) {
-      const a = points[index - 1], b = points[index];
-      const dx = b[0] - a[0], dy = b[1] - a[1];
-      const length = Math.hypot(dx, dy);
-      if (length < 180) continue;
-      const nx = -dy / length, ny = dx / length;
-      for (let distance = 140; distance < length - 100; distance += route.spacing) {
-        const t = distance / length;
-        const candidate = [a[0] + dx * t + nx * route.offset, a[1] + dy * t + ny * route.offset];
-        if (locations.some(item => Math.hypot(item[0] - candidate[0], item[1] - candidate[1]) < 135)) continue;
-        locations.push(candidate);
-      }
-    }
-  }
-  return locations;
-}
-
-function createGlowTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 128;
-  const context = canvas.getContext('2d');
-  const gradient = context.createRadialGradient(64, 64, 3, 64, 64, 62);
-  gradient.addColorStop(0, 'rgba(255,220,145,0.62)');
-  gradient.addColorStop(0.3, 'rgba(255,205,120,0.22)');
-  gradient.addColorStop(1, 'rgba(255,185,90,0)');
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(canvas);
-}
-
-function createStreetLights(infrastructure) {
-  const bulbMaterial = new THREE.MeshStandardMaterial({
-    color: 0xffe3a6, emissive: 0xffc86c, emissiveIntensity: 0.05,
-    roughness: 0.3, metalness: 0.05
-  });
-  const poleMaterial = new THREE.MeshStandardMaterial({ color: 0x303c43, metalness: 0.68, roughness: 0.42 });
-  const glowTexture = createGlowTexture();
-  const glowMaterial = new THREE.MeshBasicMaterial({
-    map: glowTexture, transparent: true, opacity: 0,
-    depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
-  });
-
-  const positions = createLampLocations(infrastructure);
-  positions.forEach(([mapX, mapY], index) => {
-    const p = toWorld(mapX, mapY);
-    const group = new THREE.Group();
-    group.name = 'Poste de luz ' + String(index + 1).padStart(2, '0');
-    group.position.set(p.x, 0, p.z);
-
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.24, 10), poleMaterial);
-    base.position.y = 0.12;
-    base.castShadow = true;
-    group.add(base);
-
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.14, 6.1, 9), poleMaterial);
-    pole.position.y = 3.16;
-    pole.castShadow = true;
-    group.add(pole);
-
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.10, 0.12), poleMaterial);
-    arm.position.set(0.48, 6.05, 0);
-    group.add(arm);
-
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.16, 0.46), poleMaterial);
-    head.position.set(0.92, 5.99, 0);
-    group.add(head);
-
-    const lens = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.035, 0.30), bulbMaterial);
-    lens.position.set(0.92, 5.89, 0);
-    group.add(lens);
-
-    const glow = new THREE.Mesh(new THREE.PlaneGeometry(9.5, 9.5), glowMaterial.clone());
-    glow.rotation.x = -Math.PI / 2;
-    glow.position.y = 0.035;
-    glow.visible = false;
-    worldRoot.add(glow);
-
-    const light = new THREE.PointLight(0xffd18a, 145, 19, 2);
-    light.position.set(p.x + 0.92, 5.82, p.z);
-    light.castShadow = false;
-    light.visible = false;
-    scene.add(light);
-
-    worldRoot.add(group);
-    lamps.push({ group, lens, light, glow, mapX, mapY });
-  });
 }
 
 function createInstancedDetails() {
@@ -801,19 +701,6 @@ function movePlayerWithCollision(movement, distance) {
   return moved;
 }
 
-function updateLampLighting() {
-  const playerPosition = player ? player.position : new THREE.Vector3();
-  const ranked = lamps.map(lamp => ({
-    lamp,
-    distance: lamp.group.position.distanceTo(playerPosition)
-  })).sort((a, b) => a.distance - b.distance);
-  const active = new Set(ranked.slice(0, 8).map(item => item.lamp));
-  for (const lamp of lamps) {
-    lamp.light.visible = isNight && active.has(lamp) && lamp.group.position.distanceTo(playerPosition) < 30;
-    lamp.glow.visible = isNight;
-  }
-}
-
 function setNightMode(enabled) {
   isNight = enabled;
   const sky = enabled ? nightSky : daySky;
@@ -823,15 +710,10 @@ function setNightMode(enabled) {
   sun.intensity = enabled ? 0.035 : 2.35;
   mats.glass.emissive.setHex(enabled ? 0xffc878 : 0x0a1820);
   mats.glass.emissiveIntensity = enabled ? 0.78 : 0.08;
-  lamps.forEach(lamp => {
-    lamp.lens.material.emissiveIntensity = enabled ? 4.0 : 0.05;
-    lamp.glow.material.opacity = enabled ? 0.82 : 0;
-  });
   document.querySelector('#night-toggle').textContent = enabled ? 'Activar día' : 'Activar noche';
   document.querySelector('#world-status').textContent = enabled
-    ? 'Noche · luminarias activas'
+    ? 'Noche · ambiente nocturno'
     : 'Día · luz natural';
-  updateLampLighting();
 }
 
 const cameraRaycaster = new THREE.Raycaster();
@@ -840,7 +722,6 @@ const spawn = toWorld(190, 568);
 player.position.set(spawn.x, 0.02, spawn.z);
 yaw = 0;
 const clock = new THREE.Clock();
-let elapsed = 0;
 
 function updatePlayer(delta) {
   if (!walking) return;
@@ -931,13 +812,8 @@ function toggleCameraMode() {
 function animate() {
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(), 0.05);
-  elapsed += delta;
   updatePlayer(delta);
   updateCamera(delta);
-  if (elapsed > 0.6) {
-    updateLampLighting();
-    elapsed = 0;
-  }
   renderer.render(scene, camera);
 }
 
@@ -1039,7 +915,6 @@ function buildWorld(data) {
   // La señalética ambiental se añadirá cuando el usuario confirme sus ubicaciones.
   createInstancedDetails();
   collectCollisionFootprints(data.elements || []);
-  createStreetLights(data.infrastructure || []);
 }
 
 async function start() {
