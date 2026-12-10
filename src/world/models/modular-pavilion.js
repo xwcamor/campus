@@ -224,6 +224,63 @@ export function createModularPavilion(THREE, options = {}) {
   // Señalización y equipamiento del pabellón trasladados del proyecto del alumno.
   // Los siguientes accesorios usan las coordenadas originales del estudiante antes del giro del pabellón.
   const rotatedParents=floors.map(group=>{const parent=new THREE.Group();parent.position.x=L;parent.rotation.y=Math.PI;group.add(parent);return parent;});
+  // Puertas de aulas: hojas abatibles de 0.90 m, con visor y manija; se mantienen interactivas con F.
+  for(const r of rooms){
+    const direction=Math.sign(r.X(1)-r.X(0))||1,hinge=new THREE.Group(),hingeX=r.X(.4),hingeZ=r.s*CW,width=.9;
+    hinge.position.set(hingeX,0,hingeZ);
+    const closedAngle=direction>0?0:Math.PI,openAngle=Math.atan2(-r.s,0),panel=new THREE.Group();
+    const leaf=new THREE.Mesh(new THREE.BoxGeometry(width,2.12,.065),material(0x315f9e,.52,.2));leaf.position.set(width/2,1.06,0);leaf.castShadow=true;panel.add(leaf);
+    const glassPane=new THREE.Mesh(new THREE.BoxGeometry(width*.56,.66,.018),material(0xbfe4f7,.18,.24));glassPane.position.set(width/2,1.49,.042);panel.add(glassPane);
+    const handle=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),material(0xd9dde2,.25,.9));handle.position.set(width-.14,1.02,.07);panel.add(handle);
+    hinge.add(panel);hinge.rotation.y=openAngle;floors[r.f].add(hinge);
+    doors.push({floor:r.f,x:hingeX,z:hingeZ,direction,width,hinge,panel,closedAngle,openAngle,progress:1,open:true,
+      collider:{floor:r.f,minX:Math.min(hingeX,hingeX+direction*width),maxX:Math.max(hingeX,hingeX+direction*width),minZ:hingeZ-.075,maxZ:hingeZ+.075,door:true}});
+  }
+  // Señalización fuente 04f: salidas, zona segura, extintores, botiquín, alarma y riesgo eléctrico.
+  {
+    const makeSign=(caption,bg,fg='#fff',icon='')=>{
+      const canvas=document.createElement('canvas');canvas.width=512;canvas.height=192;const ctx=canvas.getContext('2d');
+      ctx.fillStyle=bg;ctx.fillRect(0,0,512,192);ctx.strokeStyle=fg;ctx.lineWidth=8;ctx.strokeRect(6,6,500,180);
+      ctx.fillStyle=fg;ctx.font='bold 58px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+      if(icon){ctx.font='bold 95px Arial';ctx.fillText(icon,92,100);ctx.font='bold 52px Arial';ctx.fillText(caption,320,100,330);}else ctx.fillText(caption,256,100,470);
+      const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return map;
+    };
+    const exitRight=makeSign('SALIDA','#00843d','#fff','➜'),exitLeft=makeSign('SALIDA','#00843d','#fff','⬅');
+    const emergency=makeSign('SALIDA DE EMERGENCIA','#00843d','#fff','➜'),safe=makeSign('ZONA SEGURA','#00843d','#fff','S');
+    const extinguisher=makeSign('EXTINTOR','#c8201c','#fff','▣'),firstAid=makeSign('BOTIQUÍN','#00843d','#fff','✚');
+    const alarm=makeSign('ALARMA','#c8201c','#fff','!'),electrical=makeSign('RIESGO ELÉCTRICO','#f2c600','#111','⚡');
+    const noSmoking=makeSign('PROHIBIDO FUMAR','#fff','#111','Ø');
+    const planeCache=new Map(),matCache=new Map();
+    const put=(parent,map,w,h,x,y,z,ry=0)=>{
+      const key=w+'x'+h;if(!planeCache.has(key))planeCache.set(key,new THREE.PlaneGeometry(w,h));
+      if(!matCache.has(map))matCache.set(map,new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide}));
+      const mesh=new THREE.Mesh(planeCache.get(key),matCache.get(map));mesh.position.set(x,y,z);mesh.rotation.y=ry;parent.add(mesh);return mesh;
+    };
+    for(const floorIndex of [0,1]){
+      const parent=rotatedParents[floorIndex];
+      for(const x of [15.5,48])for(const side of [-1,1])put(parent,emergency,.78,.26,x+side*.016,2.43,0,side*Math.PI/2);
+      put(parent,emergency,2,.5,.13,2.52,0,Math.PI/2);put(parent,emergency,2,.5,L-.13,2.52,0,-Math.PI/2);
+      const wall=(map,w,h,x,y,side=1)=>put(parent,map,w,h,x,y,side*(CW-.072),side>0?Math.PI:0);
+      for(const [x,side] of [[3.1,1],[8.9,-1],[24.2,1],[36,-1],[36.8,1],[53.8,-1],[62.4,1],[63,-1]]){
+        const goesRight=(side>0?x>33:x<33);wall(goesRight?exitRight:exitLeft,.9,.338,x,2.2,side);
+      }
+      for(const x of [8,25,40,58])wall(extinguisher,.34,.425,x,2.06,1);
+      for(const x of [7,24.8,61.9])wall(safe,.46,.575,x,1.55,1);
+      wall(firstAid,.36,.45,49.7,1.65,-1);wall(electrical,.36,.45,53.8,1.55,-1);
+      wall(noSmoking,.34,.425,9.8,1.55,-1);wall(noSmoking,.34,.425,63.2,1.55,-1);
+      wall(alarm,.32,.4,1.5,1.95,1);wall(alarm,.32,.4,42,1.95,1);
+      for(const room of rooms.filter(item=>item.f===floorIndex)){
+        const z=room.Z(0),rotation=room.s>0?0:Math.PI;
+        put(floors[floorIndex],exitRight,.8,.3,room.X(.85),2.4,z,rotation);
+        put(floors[floorIndex],safe,.4,.5,room.X(1.85),1.65,z,rotation);
+      }
+      // Emergencia en techo: una luminaria cada ~20 m y detector de humo.
+      for(let x=5;x<L;x+=20){
+        const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.09),material(0xf4f5f6,.5));lamp.position.set(L-(x+3.2),2.56,.0);floors[floorIndex].add(lamp);
+        const glow=new THREE.Mesh(new THREE.BoxGeometry(.20,.09,.02),new THREE.MeshBasicMaterial({color:0xfff7d8}));glow.position.set(L-(x+3.2),2.56,.06);floors[floorIndex].add(glow);
+      }
+    }
+  }
   {
     const red=material(0xcc1410,.25,.35),dark=material(0x15171b,.55),brass=material(0xc89b3c,.3,.9);
     const steel=material(0xb9c0c8,.3,.85),plate=material(0xf4f5f6,.6),stripe=material(0xc8201c,.5);
