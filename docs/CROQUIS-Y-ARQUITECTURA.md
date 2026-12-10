@@ -151,28 +151,20 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - Los cambios quedan registrados en `main`.
 - Vercel no se publica ni se comprueba como paso de rutina; requiere solicitud expresa del usuario.
 
-## Perímetro completo y Av. Pablo de Olavide
+## Perímetro azul alineado a croquis-v2
 
-- Los cuatro lados del rectángulo del croquis se representan con muro sólido azul SENATI, sin malla ni rejas y sin zócalo gris expuesto.
-- Se conservan abiertos el ingreso peatonal del oeste y la salida del Patio Este. Sus extremos se rematan con pilastras azules.
-- El plano base coincide con las dimensiones del plano de referencia satelital (112 × 86.6 unidades Three.js) para evitar un borde de terreno desalineado.
-- La Avenida Pablo de Olavide se mantiene fuera del muro norte, con calzada asfaltada, línea central discontinua, líneas continuas de borde, rótulo y acera estrecha junto al muro.
-- Las dimensiones son proporciones gráficas y visuales, no mediciones topográficas ni metros verificados.
-- Nota histórica: este apartado describe la iteración v1.7. La distribución vigente se rige por la imagen final 2048 × 1462 y el inventario activo de 59 registros.
+- La geometría activa del muro sigue el centro de la franja azul medida sobre la imagen `croquis-v2.webp` (2048 × 1462): norte Y≈122, oeste X≈134, este X≈1937 y sur Y≈1330.
+- El perímetro queda dividido en tramos para respetar los cinco accesos morados: dos aberturas al oeste, dos al este y una al sur. El muro este ya no cruza por encima de sus dos puertas.
+- El acceso principal 3D se ubica en la abertura oeste superior (X≈134, Y≈568), alineado con el centro del marcador morado.
+- El contorno de la calzada exterior se deriva de los extremos de todos los tramos de muro perimetral; no depende de que exista una sola entidad continua por lado.
+- El perfil visual azul SENATI se conserva. Las coordenadas, alturas y espesores son proporciones gráficas, no metros ni mediciones topográficas verificadas.
+- Se conserva la Avenida Pablo de Olavide fuera del muro norte, con calzada asfaltada y acera exterior estrecha.
 
 No publicar en Vercel salvo petición expresa del usuario.
 
-## Corrección del lindero este según marca amarilla del usuario
+## Nota histórica v1.7: corrección del lindero este
 
-La línea amarilla de la referencia del usuario representa el límite de la propiedad de SENATI, no una avenida ni una línea para colocar una segunda pared.
-
-- El muro azul del costado este se desplaza desde la ubicación interior anterior (`x=810`) hasta el lindero indicado (`x=835`).
-- Los muros norte y sur se extienden hasta `x=835` para encontrarse con el límite este y cerrar el recinto.
-- El muro este es continuo, sólido y azul SENATI; no se dejan rejas ni un retranqueo en el tramo marcado.
-- Se conserva el ingreso peatonal occidental. No se crea ni se supone una salida oriental en este límite.
-- El espacio entre la antigua pared azul y la línea amarilla pasa a quedar dentro del recinto SENATI.
-
-Nota histórica de v1.7: las coordenadas citadas en este apartado pertenecen al lienzo anterior 835 × 645. No deben reutilizarse para ubicar edificios en el croquis final 2048 × 1462. No son metros ni un levantamiento topográfico.
+La línea amarilla y las coordenadas de este apartado pertenecen al lienzo antiguo 835 × 645. La geometría descrita aquí fue sustituida por la medición del trazo azul en `croquis-v2.webp`; no debe usarse para la distribución activa. El muro este vigente se divide en tres tramos para respetar las dos aberturas moradas del croquis actual. Ninguna de estas coordenadas históricas representa metros ni un levantamiento topográfico.
 
 ## Ajuste del frente este y alineación de torres
 
@@ -266,7 +258,7 @@ Las geometrías son una reconstrucción visual de la referencia del usuario y de
 La captura superior del usuario muestra que las cuatro franjas exteriores deben verse como calzada completa, no como barras estrechas.
 
 - Three.js crea una superficie asfaltada gris continua entre el límite de SENATI y los bordes del terreno.
-- El contorno interior de esa superficie se calcula a partir de los cuatro muros perimetrales `MUR-NORTE`, `MUR-ESTE`, `MUR-SUR` y `MUR-OESTE`; si se corrige el muro, el límite de la calzada se actualiza al recargar.
+- El contorno interior de esa superficie se calcula a partir de las coordenadas extremas de todos los elementos `category: perimeter` y `type: wall`; admite varios tramos por lado para conservar las aberturas moradas.
 - Las cuatro aceras se renderizan como polígonos independientes inmediatamente por fuera del muro.
 - Las cuatro avenidas mantienen sus ejes de circulación, bordes pintados y rótulos grandes.
 - El editor 2D muestra la calzada gris exterior y permite seleccionar aceras, muros y líneas viales. La geometría exterior se mantiene dentro del terreno base ampliado a `124 × 100` unidades.
@@ -287,8 +279,8 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - El modo Recorrer ya no depende de Pointer Lock. Inicia en tercera persona, centra la cámara detrás del avatar y sigue su desplazamiento.
 - Escritorio: WASD/flechas para moverse, Shift para correr, arrastrar con el mouse para girar la cámara y V para alternar primera/tercera persona.
 - Móvil: cruceta táctil para moverse, arrastrar sobre el escenario para mirar y botón de cámara para cambiar perspectiva.
-- El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados. La abertura del muro oeste queda libre como punto de acceso.
-- El ingreso se reorienta sobre la abertura del muro oeste, perpendicular a la pared, con caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H). Su diseño toma como referencia el proyecto de aulas modulares de cxrloz-star.
+- El avatar utiliza las huellas de edificios ya identificadas como obstáculos aproximados. Los límites de colisión del perímetro corresponden al muro azul actual y permiten atravesar los cinco pasos morados.
+- El ingreso principal 3D se centra en la abertura oeste superior (X≈134, Y≈568), perpendicular al muro. Incluye caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H); su anchura se ajustó al marcador morado.
 - Las cuatro circulaciones interiores comparten ancho `0.82` en unidades de escena; el validador comprueba que ese valor sea uniforme.
 - La imagen final del usuario debe agregarse en `public/data/croquis-v2.webp`; los mapas antiguos no deben restaurarse ni configurarse como fallback.
 
