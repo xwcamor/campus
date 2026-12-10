@@ -41,7 +41,7 @@ Cada copa usa una geometría circular con radio gráfico de aproximadamente **7�
 | ARB-PLAZA-ESTE | 17 | 286 × 144 |
 | ARB-SUR-INTERIOR | 23 | 1717 × 25 |
 
-Las agrupaciones son objetos editables en el editor 2D; en Three.js las copas y troncos se dibujan mediante instancias compartidas para reducir llamadas de renderizado. También se habilitó la representación de paneles solares en SOL-02 y SUR-03 y se reubicaron los arcos de fútbol de DEP-01 según la huella actual de la cancha.
+Las agrupaciones son objetos editables en el editor 2D; en Three.js las copas y troncos se dibujan mediante instancias compartidas para reducir llamadas de renderizado. También se habilitó la representación de paneles solares en SOL-02 y SUR-03 y se reubicaron los arcos de fútbol de DEP-01 según la huella actual de la cancha. Se añadió además una superficie beige de base para los espacios peatonales interiores; queda por debajo de la imagen de referencia y las pistas, jardines, patios y edificios se dibujan por encima.
 
 Se conservó el estado anterior en public/data/versions/campus-v2.0-before-detail-pass.json antes de actualizar la distribución activa.
 
@@ -105,7 +105,7 @@ Para integrar los proyectos de alumnos, primero revisar y aislar el edificio, su
 - El plano base coincide con las dimensiones del plano de referencia satelital (112 × 86.6 unidades Three.js) para evitar un borde de terreno desalineado.
 - La Avenida Pablo de Olavide se mantiene fuera del muro norte, con calzada asfaltada, línea central discontinua, líneas continuas de borde, rótulo y acera estrecha junto al muro.
 - Las dimensiones son proporciones gráficas y visuales, no mediciones topográficas ni metros verificados.
-- Nota histórica: este apartado describe la iteración v1.7. La distribución vigente se rige por la imagen final 2048 × 1462 y el inventario de 51 elementos.
+- Nota histórica: este apartado describe la iteración v1.7. La distribución vigente se rige por la imagen final 2048 × 1462 y el inventario activo de 59 registros.
 
 No publicar en Vercel salvo petición expresa del usuario.
 
