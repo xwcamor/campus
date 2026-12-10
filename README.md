@@ -148,3 +148,11 @@ Abre `http://localhost:5173/` para el editor o `http://localhost:5173/world.html
 ### Arquitectura multiplayer prevista
 
 El mundo 3D se renderiza en cada navegador. El servidor multiplayer deberá sincronizar solamente el estado dinámico (jugadores, posiciones, rotación, animaciones, interacciones y eventos), no volver a enviar geometría estática ni el croquis en cada movimiento. La opción propuesta para la siguiente etapa es **Colyseus** con servidor autoritativo y salas; aún no está instalado ni conectado en esta fase.
+
+
+## Marcadores de postes de luz en el croquis
+
+- El editor permite seleccionar **Poste de luz** y colocar un marcador puntual haciendo clic en el croquis.
+- El marcador se guarda como un elemento `category: "lamp"` con su centro y radio en `shape`; el ID se genera con prefijo `POSTE`.
+- Los postes no se generan automáticamente ni se dibujan como geometría en el mundo 3D. Primero el usuario decide y registra cada ubicación desde el editor.
+- El modo noche actual cambia el ambiente y la apariencia de las ventanas; la iluminación física de luminarias queda para una fase posterior, usando únicamente los postes que el usuario haya colocado y confirmado.
