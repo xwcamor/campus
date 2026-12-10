@@ -1,0 +1,3699 @@
+{
+  "sourceVersion": "Croquis ilustrado final SENATI · inventario de bloques actualizado",
+  "coordinateReference": {
+    "viewBox": "2048 1462",
+    "metricScale": null,
+    "georeferenced": false,
+    "sourceImage": "croquis-v2.webp",
+    "note": "Coordenadas gráficas en píxeles digitadas y revisadas sobre la imagen final suministrada (2048 × 1462). No representan metros ni levantamiento topográfico. Las identificaciones no confirmadas se mantienen como aproximaciones visuales. Las agrupaciones de árboles se digitalizan como copas circulares aproximadas en píxeles; no equivalen a un inventario botánico ni a medidas físicas."
+  },
+  "elements": [
+    {
+      "id": "TOR-01",
+      "category": "tor",
+      "name": "Torre C · esquina noreste",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "p",
+          "1898.59,411.78 1898.59,460.78 1750.28,460.78 1750.28,411.78"
+        ]
+      ],
+      "svgBounds": {
+        "x": 1750.28,
+        "y": 411.78,
+        "width": 148.30999999999995,
+        "height": 49,
+        "centerX": 1824.435,
+        "centerY": 436.28
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "TOR-02",
+      "category": "tor",
+      "name": "Torre B · centro",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "p",
+          "1891.28,336.13 1891.28,385.13 1767.29,385.13 1767.29,336.13"
+        ]
+      ],
+      "svgBounds": {
+        "x": 1767.29,
+        "y": 336.13,
+        "width": 123.99000000000001,
+        "height": 49,
+        "centerX": 1829.2849999999999,
+        "centerY": 360.63
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "TOR-03",
+      "category": "tor",
+      "name": "Torre A · junto al patio este",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "p",
+          "1890.23,261.26 1890.23,316.26 1765.83,316.26 1765.83,261.26"
+        ]
+      ],
+      "svgBounds": {
+        "x": 1765.83,
+        "y": 261.26,
+        "width": 124.40000000000009,
+        "height": 55,
+        "centerX": 1828.03,
+        "centerY": 288.76
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "PAT-02",
+      "category": "pat",
+      "name": "Patio este · salida a Av. Industrial",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "p",
+          "1756.89,486.63 1905.36,486.63 1905.36,551.63 1756.89,551.63"
+        ]
+      ],
+      "svgBounds": {
+        "x": 1756.89,
+        "y": 486.63,
+        "width": 148.4699999999998,
+        "height": 65,
+        "centerX": 1831.125,
+        "centerY": 519.13
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "PIR-01",
+      "category": "pir",
+      "name": "Pirámide",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          320,
+          1145,
+          320,
+          160
+        ]
+      ],
+      "svgBounds": {
+        "x": 320,
+        "y": 1145,
+        "width": 320,
+        "height": 160,
+        "centerX": 480,
+        "centerY": 1225
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "AUL-01",
+      "category": "aul",
+      "name": "Aulas prefabricadas · módulos del eje central",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          1002.3260498046875,
+          611.5433349609375,
+          84,
+          51.79596442145271
+        ],
+        [
+          "r",
+          1002.3260498046875,
+          674.1301253035261,
+          84,
+          51.79596442145271
+        ],
+        [
+          "r",
+          1002.3260498046875,
+          736.7169156461149,
+          84,
+          51.79596442145271
+        ],
+        [
+          "r",
+          1002.3260498046875,
+          799.3037059887035,
+          84,
+          51.79596442145271
+        ]
+      ],
+      "svgBounds": {
+        "x": 1002.3260498046875,
+        "y": 611.5433349609375,
+        "width": 84,
+        "height": 239.55633544921875,
+        "centerX": 1044.3260498046875,
+        "centerY": 731.3215026855469
+      },
+      "sections": [
+        "SEC-CENTRAL-DEPORTES"
+      ],
+      "sectionId": "SEC-CENTRAL-DEPORTES"
+    },
+    {
+      "id": "DEP-01",
+      "category": "dep",
+      "name": "Cancha de fútbol",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          712,
+          735,
+          274,
+          329
+        ]
+      ],
+      "svgBounds": {
+        "x": 712,
+        "y": 735,
+        "width": 274,
+        "height": 329,
+        "centerX": 849,
+        "centerY": 899.5
+      },
+      "sections": [
+        "SEC-CENTRAL-DEPORTES"
+      ],
+      "sectionId": "SEC-CENTRAL-DEPORTES"
+    },
+    {
+      "id": "DEP-02",
+      "category": "dep",
+      "name": "Cancha de uso múltiple · losa deportiva",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          708,
+          612,
+          278,
+          103
+        ]
+      ],
+      "svgBounds": {
+        "x": 708,
+        "y": 612,
+        "width": 278,
+        "height": 103,
+        "centerX": 847,
+        "centerY": 663.5
+      },
+      "sections": [
+        "SEC-CENTRAL-DEPORTES"
+      ],
+      "sectionId": "SEC-CENTRAL-DEPORTES"
+    },
+    {
+      "id": "PAB-01",
+      "category": "pab",
+      "name": "Pabellón N1",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          621.8072509765625,
+          169.65200805664062,
+          165,
+          78
+        ],
+        [
+          "r",
+          614.8072509765625,
+          262.6520080566406,
+          175,
+          67
+        ]
+      ],
+      "svgBounds": {
+        "x": 614.8072509765625,
+        "y": 169.65200805664062,
+        "width": 175,
+        "height": 160,
+        "centerX": 702.3072509765625,
+        "centerY": 249.65200805664062
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-05",
+      "category": "pab",
+      "name": "Pabellón N5",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          629.37255859375,
+          383.6739807128906,
+          165,
+          78
+        ],
+        [
+          "r",
+          622.37255859375,
+          475.6739807128906,
+          175,
+          68
+        ]
+      ],
+      "svgBounds": {
+        "x": 622.37255859375,
+        "y": 383.6739807128906,
+        "width": 175,
+        "height": 160,
+        "centerX": 709.87255859375,
+        "centerY": 463.6739807128906
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-02",
+      "category": "pab",
+      "name": "Pabellón N2",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          887.0038452148438,
+          175.32601928710938,
+          170,
+          78
+        ],
+        [
+          "r",
+          880.0038452148438,
+          268.3260192871094,
+          181,
+          67
+        ]
+      ],
+      "svgBounds": {
+        "x": 880.0038452148438,
+        "y": 175.32601928710938,
+        "width": 181,
+        "height": 160,
+        "centerX": 970.5038452148438,
+        "centerY": 255.32601928710938
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-06",
+      "category": "pab",
+      "name": "Pabellón N6",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          890.78662109375,
+          385.5653381347656,
+          170,
+          78
+        ],
+        [
+          "r",
+          883.78662109375,
+          477.5653381347656,
+          181,
+          68
+        ]
+      ],
+      "svgBounds": {
+        "x": 883.78662109375,
+        "y": 385.5653381347656,
+        "width": 181,
+        "height": 160,
+        "centerX": 974.28662109375,
+        "centerY": 465.5653381347656
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-03",
+      "category": "pab",
+      "name": "Pabellón N3",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1191.9183959960938,
+          173.43466186523438,
+          171,
+          78
+        ],
+        [
+          "r",
+          1184.9183959960938,
+          266.4346618652344,
+          183,
+          67
+        ]
+      ],
+      "svgBounds": {
+        "x": 1184.9183959960938,
+        "y": 173.43466186523438,
+        "width": 183,
+        "height": 160,
+        "centerX": 1276.4183959960938,
+        "centerY": 253.43466186523438
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-07",
+      "category": "pab",
+      "name": "Pabellón N7",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1190.0271606445312,
+          383.6739807128906,
+          171,
+          78
+        ],
+        [
+          "r",
+          1183.0271606445312,
+          475.6739807128906,
+          183,
+          68
+        ]
+      ],
+      "svgBounds": {
+        "x": 1183.0271606445312,
+        "y": 383.6739807128906,
+        "width": 183,
+        "height": 160,
+        "centerX": 1274.5271606445312,
+        "centerY": 463.6739807128906
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-04",
+      "category": "pab",
+      "name": "Pabellón N4",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1464.8978271484375,
+          177.21734619140625,
+          172,
+          78
+        ],
+        [
+          "r",
+          1457.8978271484375,
+          270.21734619140625,
+          182,
+          67
+        ]
+      ],
+      "svgBounds": {
+        "x": 1457.8978271484375,
+        "y": 177.21734619140625,
+        "width": 182,
+        "height": 160,
+        "centerX": 1548.8978271484375,
+        "centerY": 257.21734619140625
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-08",
+      "category": "pab",
+      "name": "Pabellón N8",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1474.3543701171875,
+          381.7825927734375,
+          172,
+          78
+        ],
+        [
+          "r",
+          1467.3543701171875,
+          473.7825927734375,
+          182,
+          68
+        ]
+      ],
+      "svgBounds": {
+        "x": 1467.3543701171875,
+        "y": 381.7825927734375,
+        "width": 182,
+        "height": 160,
+        "centerX": 1558.3543701171875,
+        "centerY": 461.7825927734375
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAB-09",
+      "category": "pab",
+      "name": "Pabellón centro-este · bloque superior",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1174,
+          615,
+          189,
+          98
+        ]
+      ],
+      "svgBounds": {
+        "x": 1174,
+        "y": 615,
+        "width": 189,
+        "height": 98,
+        "centerX": 1268.5,
+        "centerY": 664
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "INF-01",
+      "category": "edi",
+      "name": "Bloques de apoyo oeste · franja norte",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          219.6092987060547,
+          195.54336547851562,
+          89,
+          68
+        ],
+        [
+          "r",
+          219.6092987060547,
+          277.5433654785156,
+          89,
+          66
+        ],
+        [
+          "r",
+          219.6092987060547,
+          359.5433654785156,
+          89,
+          66
+        ],
+        [
+          "r",
+          219.6092987060547,
+          440.5433654785156,
+          89,
+          65
+        ],
+        [
+          "r",
+          219.6092987060547,
+          504.5433654785156,
+          89,
+          22
+        ]
+      ],
+      "svgBounds": {
+        "x": 219.6092987060547,
+        "y": 195.54336547851562,
+        "width": 89,
+        "height": 331,
+        "centerX": 264.1092987060547,
+        "centerY": 361.0433654785156
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "AUD-01",
+      "category": "edi",
+      "name": "Bloque modular oeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          440,
+          612,
+          89,
+          45
+        ],
+        [
+          "r",
+          440,
+          665,
+          89,
+          45
+        ],
+        [
+          "r",
+          440,
+          718,
+          89,
+          45
+        ],
+        [
+          "r",
+          440,
+          771,
+          89,
+          45
+        ]
+      ],
+      "svgBounds": {
+        "x": 440,
+        "y": 612,
+        "width": 89,
+        "height": 204,
+        "centerX": 484.5,
+        "centerY": 714
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "EST-02",
+      "category": "pat",
+      "name": "Estacionamiento oeste · área vehicular",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          162,
+          611,
+          270,
+          207
+        ]
+      ],
+      "svgBounds": {
+        "x": 162,
+        "y": 611,
+        "width": 270,
+        "height": 207,
+        "centerX": 297,
+        "centerY": 714.5
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "NO-02",
+      "category": "edi",
+      "name": "Bloque noroeste junto al jardín",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          411.0233154296875,
+          353.4346618652344,
+          98,
+          69
+        ]
+      ],
+      "svgBounds": {
+        "x": 411.0233154296875,
+        "y": 353.4346618652344,
+        "width": 98,
+        "height": 69,
+        "centerX": 460.0233154296875,
+        "centerY": 387.9346618652344
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "NO-01",
+      "category": "edi",
+      "name": "Bloque noroeste superior y anexo",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          402.1319885253906,
+          188.78265380859375,
+          104,
+          77
+        ],
+        [
+          "r",
+          413.1319885253906,
+          283.78265380859375,
+          66,
+          43
+        ]
+      ],
+      "svgBounds": {
+        "x": 402.1319885253906,
+        "y": 188.78265380859375,
+        "width": 104,
+        "height": 138,
+        "centerX": 454.1319885253906,
+        "centerY": 257.78265380859375
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "PAT-01",
+      "category": "pat",
+      "name": "Patio oeste y circulación peatonal",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "p",
+          "166,827 408,827 408,1057 166,1057"
+        ]
+      ],
+      "svgBounds": {
+        "x": 166,
+        "y": 827,
+        "width": 242,
+        "height": 230,
+        "centerX": 287,
+        "centerY": 942
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "ING-01",
+      "category": "cir",
+      "name": "Puerta de acceso oeste · portón peatonal",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "c",
+          95,
+          780,
+          9,
+          "entry"
+        ]
+      ],
+      "svgBounds": {
+        "x": 86,
+        "y": 771,
+        "width": 18,
+        "height": 18,
+        "centerX": 95,
+        "centerY": 780
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "BBVA-01",
+      "category": "edi",
+      "name": "Bloque oeste · edificio principal",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          260,
+          874,
+          187,
+          122
+        ]
+      ],
+      "svgBounds": {
+        "x": 260,
+        "y": 874,
+        "width": 187,
+        "height": 122,
+        "centerX": 353.5,
+        "centerY": 935
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "LAR-01",
+      "category": "edi",
+      "name": "Bloque longitudinal oeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          314,
+          1000,
+          229,
+          54
+        ]
+      ],
+      "svgBounds": {
+        "x": 314,
+        "y": 1000,
+        "width": 229,
+        "height": 54,
+        "centerX": 428.5,
+        "centerY": 1027
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "IND-01",
+      "category": "edi",
+      "name": "Bloque de Industria Alimentaria",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          585,
+          847.891357421875,
+          128,
+          204
+        ]
+      ],
+      "svgBounds": {
+        "x": 585,
+        "y": 847.891357421875,
+        "width": 128,
+        "height": 204,
+        "centerX": 649,
+        "centerY": 949.891357421875
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "COM-02",
+      "category": "com",
+      "name": "Comedor central · subárea",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          584,
+          846,
+          128,
+          58
+        ]
+      ],
+      "svgBounds": {
+        "x": 584,
+        "y": 846,
+        "width": 128,
+        "height": 58,
+        "centerX": 648,
+        "centerY": 875
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "COM-01",
+      "category": "com",
+      "name": "Stands de comida · 3 puestos",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          1417,
+          760,
+          26,
+          27
+        ],
+        [
+          "r",
+          1480,
+          780,
+          27,
+          27
+        ],
+        [
+          "r",
+          1562,
+          760,
+          27,
+          27
+        ]
+      ],
+      "svgBounds": {
+        "x": 1417,
+        "y": 760,
+        "width": 172,
+        "height": 47,
+        "centerX": 1503,
+        "centerY": 783.5
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "TUT-01",
+      "category": "edi",
+      "name": "Tutoría · módulo sur del eje central",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          1575,
+          750,
+          108,
+          103
+        ]
+      ],
+      "svgBounds": {
+        "x": 1575,
+        "y": 750,
+        "width": 108,
+        "height": 103,
+        "centerX": 1629,
+        "centerY": 801.5
+      },
+      "sections": [
+        "SEC-ESTE-TALLERES"
+      ],
+      "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "CE-01",
+      "category": "edi",
+      "name": "Diseño Gráfico · bloque A",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          1174,
+          730,
+          189,
+          121
+        ]
+      ],
+      "svgBounds": {
+        "x": 1174,
+        "y": 730,
+        "width": 189,
+        "height": 121,
+        "centerX": 1268.5,
+        "centerY": 790.5
+      },
+      "sections": [
+        "SEC-ESTE-TALLERES"
+      ],
+      "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "CE-02",
+      "category": "edi",
+      "name": "Diseño Gráfico · bloque B",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "r",
+          1174,
+          899,
+          189,
+          160
+        ]
+      ],
+      "svgBounds": {
+        "x": 1174,
+        "y": 899,
+        "width": 189,
+        "height": 160,
+        "centerX": 1268.5,
+        "centerY": 979      },
+      "sections": [
+        "SEC-ESTE-TALLERES"
+      ],
+      "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "CE-03",
+      "category": "edi",
+      "name": "Bloque centro-este C",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1393,
+          615,
+          294,
+          111
+        ]
+      ],
+      "svgBounds": {
+        "x": 1393,
+        "y": 615,
+        "width": 294,
+        "height": 111,
+        "centerX": 1540,
+        "centerY": 670.5
+      },
+      "sections": [
+        "SEC-ESTE-TALLERES"
+      ],
+      "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "SOL-02",
+      "category": "edi",
+      "name": "Nave con techo solar",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1402,
+          900,
+          105,
+          151
+        ],
+        [
+          "r",
+          1510,
+          900,
+          139,
+          151
+        ]
+      ],
+      "svgBounds": {
+        "x": 1402,
+        "y": 900,
+        "width": 247,
+        "height": 151,
+        "centerX": 1525.5,
+        "centerY": 975.5
+      },
+      "sections": [
+        "SEC-ESTE-TALLERES"
+      ],
+      "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "NAV-01",
+      "category": "edi",
+      "name": "Naves largas del oriente",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1758,
+          612,
+          179,
+          174
+        ],
+        [
+          "r",
+          1758,
+          800,
+          179,
+          254
+        ]
+      ],
+      "svgBounds": {
+        "x": 1758,
+        "y": 612,
+        "width": 179,
+        "height": 442,
+        "centerX": 1847.5,
+        "centerY": 833
+      },
+      "sections": [
+        "SEC-ESTE-TALLERES"
+      ],
+      "sectionId": "SEC-ESTE-TALLERES"
+    },
+    {
+      "id": "SUR-01",
+      "category": "edi",
+      "name": "Módulos del sector sur-oeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          674,
+          1150,
+          114,
+          67
+        ],
+        [
+          "r",
+          674,
+          1226,
+          114,
+          75
+        ]
+      ],
+      "svgBounds": {
+        "x": 674,
+        "y": 1150,
+        "width": 114,
+        "height": 151,
+        "centerX": 731,
+        "centerY": 1225.5
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "AUT-01",
+      "category": "edi",
+      "name": "Edificio principal del sector sur-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1412.1512451171875,
+          1125.4127197265625,
+          458,
+          153
+        ]
+      ],
+      "svgBounds": {
+        "x": 1412.1512451171875,
+        "y": 1125.4127197265625,
+        "width": 458,
+        "height": 153,
+        "centerX": 1641.1512451171875,
+        "centerY": 1201.9127197265625
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "VER-01",
+      "category": "ver",
+      "name": "Jardín norte-oeste con senderos",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "p",
+          "424.64,451.8 494.48,451.8 537.93,481.51 503.79,535.97 429.3,540.92 398.26,498.01"
+        ]
+      ],
+      "svgBounds": {
+        "x": 398.26,
+        "y": 451.8,
+        "width": 139.66999999999996,
+        "height": 89.11999999999995,
+        "centerX": 468.09499999999997,
+        "centerY": 496.36
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "VER-02",
+      "category": "ver",
+      "name": "Jardines lineales junto a la zona deportiva",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          624.6959838867188,
+          608.21728515625,
+          82,
+          205
+        ],
+        [
+          "r",
+          560.6959838867188,
+          608.21728515625,
+          52,
+          205
+        ]
+      ],
+      "svgBounds": {
+        "x": 560.6959838867188,
+        "y": 608.21728515625,
+        "width": 146,
+        "height": 205,
+        "centerX": 633.6959838867188,
+        "centerY": 710.71728515625
+      },
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "VER-03",
+      "category": "pat",
+      "name": "Plaza central-este con elementos ornamentales",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "p",
+          "1394,738 1490,738 1538,756 1610,738 1688,748 1688,880 1394,880"
+        ]
+      ],
+      "svgBounds": {
+        "x": 1394,
+        "y": 738,
+        "width": 294,
+        "height": 142,
+        "centerX": 1541,
+        "centerY": 809
+      },
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "MON-01",
+      "category": "ver",
+      "name": "Elemento ornamental de la plaza",
+      "status": "Confirmado por usuario",
+      "shape": [
+        [
+          "c",
+          1545,
+          812,
+          13
+        ]
+      ],
+      "svgBounds": {
+        "x": 1532,
+        "y": 799,
+        "width": 26,
+        "height": 26,
+        "centerX": 1545,
+        "centerY": 812
+      },
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "VER-04",
+      "category": "ver",
+      "name": "Franja verde junto al pabellón centro-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1386,
+          725,
+          305,
+          24
+        ]
+      ],
+      "svgBounds": {
+        "x": 1386,
+        "y": 725,
+        "width": 305,
+        "height": 24,
+        "centerX": 1538.5,
+        "centerY": 737
+      },
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "VER-05",
+      "category": "ver",
+      "name": "Patio de equipos del sector este",
+      "status": "Por verificar",
+      "shape": [],
+      "svgBounds": null,
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "VER-06",
+      "category": "ver",
+      "name": "Franja verde entre talleres del este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1335,
+          885,
+          34,
+          164
+        ]
+      ],
+      "svgBounds": {
+        "x": 1335,
+        "y": 885,
+        "width": 34,
+        "height": 164,
+        "centerX": 1352,
+        "centerY": 967
+      },
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "ACC-01",
+      "name": "Acceso principal SENATI",
+      "category": "access",
+      "status": "Por verificar",
+      "shape": [],
+      "svgBounds": null,
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "NE-01",
+      "category": "edi",
+      "name": "Bloque superior del noreste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1750,
+          172,
+          180,
+          90
+        ]
+      ],
+      "svgBounds": {
+        "x": 1750,
+        "y": 172,
+        "width": 180,
+        "height": 90,
+        "centerX": 1840,
+        "centerY": 217
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "SUR-02",
+      "category": "edi",
+      "name": "Bloque aislado del extremo sur-oeste",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          174,
+          1167,
+          153,
+          133
+        ]
+      ],
+      "svgBounds": {
+        "x": 174,
+        "y": 1167,
+        "width": 153,
+        "height": 133,
+        "centerX": 250.5,
+        "centerY": 1233.5
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-03",
+      "category": "edi",
+      "name": "Bloque sur con cubierta solar",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          848,
+          1151,
+          146,
+          154
+        ]
+      ],
+      "svgBounds": {
+        "x": 848,
+        "y": 1151,
+        "width": 146,
+        "height": 154,
+        "centerX": 921,
+        "centerY": 1228
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-04",
+      "category": "edi",
+      "name": "Módulos técnicos de la franja sur central",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1019,
+          1150,
+          82,
+          63
+        ],
+        [
+          "r",
+          1019,
+          1221,
+          82,
+          75
+        ],
+        [
+          "r",
+          1107,
+          1150,
+          30,
+          146
+        ]
+      ],
+      "svgBounds": {
+        "x": 1019,
+        "y": 1150,
+        "width": 118,
+        "height": 146,
+        "centerX": 1078,
+        "centerY": 1223
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-05",
+      "category": "edi",
+      "name": "Taller del sector sur centro-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1157.97802734375,
+          1132.086669921875,
+          202,
+          152
+        ]
+      ],
+      "svgBounds": {
+        "x": 1157.97802734375,
+        "y": 1132.086669921875,
+        "width": 202,
+        "height": 152,
+        "centerX": 1258.97802734375,
+        "centerY": 1208.086669921875
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "SUR-06",
+      "category": "edi",
+      "name": "Anexo del sector sur-este",
+      "status": "Identificado en imagen",
+      "shape": [
+        [
+          "r",
+          1378,
+          1170,
+          90,
+          118
+        ]
+      ],
+      "svgBounds": {
+        "x": 1378,
+        "y": 1170,
+        "width": 90,
+        "height": 118,
+        "centerX": 1423,
+        "centerY": 1229
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "ARB-NORTE",
+      "category": "tree",
+      "name": "Árboles del lindero norte",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 29,
+      "shape": [
+        [
+          "c",
+          116,
+          112,
+          10
+        ],
+        [
+          "c",
+          163,
+          112,
+          9
+        ],
+        [
+          "c",
+          211,
+          112,
+          10
+        ],
+        [
+          "c",
+          260,
+          112,
+          9
+        ],
+        [
+          "c",
+          307,
+          150,
+          8
+        ],
+        [
+          "c",
+          382,
+          150,
+          8
+        ],
+        [
+          "c",
+          414,
+          151,
+          8
+        ],
+        [
+          "c",
+          603,
+          151,
+          8
+        ],
+        [
+          "c",
+          616,
+          151,
+          8
+        ],
+        [
+          "c",
+          804,
+          151,
+          8
+        ],
+        [
+          "c",
+          816,
+          151,
+          8
+        ],
+        [
+          "c",
+          1005,
+          151,
+          8
+        ],
+        [
+          "c",
+          1020,
+          151,
+          8
+        ],
+        [
+          "c",
+          1209,
+          151,
+          8
+        ],
+        [
+          "c",
+          1225,
+          112,
+          10
+        ],
+        [
+          "c",
+          1276,
+          112,
+          9
+        ],
+        [
+          "c",
+          1327,
+          112,
+          10
+        ],
+        [
+          "c",
+          1378,
+          112,
+          9
+        ],
+        [
+          "c",
+          1430,
+          112,
+          10
+        ],
+        [
+          "c",
+          1482,
+          112,
+          9
+        ],
+        [
+          "c",
+          1534,
+          112,
+          10
+        ],
+        [
+          "c",
+          1586,
+          112,
+          9
+        ],
+        [
+          "c",
+          1638,
+          112,
+          10
+        ],
+        [
+          "c",
+          1690,
+          112,
+          9
+        ],
+        [
+          "c",
+          1742,
+          112,
+          10
+        ],
+        [
+          "c",
+          1794,
+          112,
+          9
+        ],
+        [
+          "c",
+          1846,
+          112,
+          10
+        ],
+        [
+          "c",
+          1898,
+          112,
+          9
+        ],
+        [
+          "c",
+          1930,
+          150,
+          8
+        ]
+      ],
+      "svgBounds": {
+        "x": 106,
+        "y": 102,
+        "width": 1832,
+        "height": 57,
+        "centerX": 1022,
+        "centerY": 130.5
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "ARB-OESTE",
+      "category": "tree",
+      "name": "Árboles del lindero oeste",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 19,
+      "shape": [
+        [
+          "c",
+          122,
+          165,
+          9
+        ],
+        [
+          "c",
+          122,
+          218,
+          10
+        ],
+        [
+          "c",
+          122,
+          270,
+          9
+        ],
+        [
+          "c",
+          122,
+          323,
+          10
+        ],
+        [
+          "c",
+          122,
+          376,
+          9
+        ],
+        [
+          "c",
+          122,
+          429,
+          10
+        ],
+        [
+          "c",
+          122,
+          482,
+          9
+        ],
+        [
+          "c",
+          122,
+          535,
+          10
+        ],
+        [
+          "c",
+          122,
+          590,
+          9
+        ],
+        [
+          "c",
+          122,
+          835,
+          9
+        ],
+        [
+          "c",
+          122,
+          888,
+          10
+        ],
+        [
+          "c",
+          122,
+          941,
+          9
+        ],
+        [
+          "c",
+          122,
+          994,
+          10
+        ],
+        [
+          "c",
+          122,
+          1047,
+          9
+        ],
+        [
+          "c",
+          122,
+          1102,
+          10
+        ],
+        [
+          "c",
+          122,
+          1155,
+          9
+        ],
+        [
+          "c",
+          122,
+          1208,
+          10
+        ],
+        [
+          "c",
+          122,
+          1261,
+          9
+        ],
+        [
+          "c",
+          122,
+          1305,
+          8
+        ]
+      ],
+      "svgBounds": {
+        "x": 112,
+        "y": 156,
+        "width": 20,
+        "height": 1157,
+        "centerX": 122,
+        "centerY": 734.5
+      },
+      "sections": [
+        "SEC-OESTE-SERVICIOS"
+      ],
+      "sectionId": "SEC-OESTE-SERVICIOS"
+    },
+    {
+      "id": "ARB-ESTE",
+      "category": "tree",
+      "name": "Árboles del lindero este",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 23,
+      "shape": [
+        [
+          "c",
+          1930,
+          166,
+          9
+        ],
+        [
+          "c",
+          1930,
+          220,
+          10
+        ],
+        [
+          "c",
+          1930,
+          274,
+          9
+        ],
+        [
+          "c",
+          1930,
+          328,
+          10
+        ],
+        [
+          "c",
+          1930,
+          382,
+          9
+        ],
+        [
+          "c",
+          1930,
+          436,
+          10
+        ],
+        [
+          "c",
+          1930,
+          490,
+          9
+        ],
+        [
+          "c",
+          1930,
+          544,
+          10
+        ],
+        [
+          "c",
+          1930,
+          590,
+          8
+        ],
+        [
+          "c",
+          1930,
+          625,
+          9
+        ],
+        [
+          "c",
+          1930,
+          678,
+          10
+        ],
+        [
+          "c",
+          1930,
+          731,
+          9
+        ],
+        [
+          "c",
+          1930,
+          784,
+          10
+        ],
+        [
+          "c",
+          1930,
+          837,
+          9
+        ],
+        [
+          "c",
+          1930,
+          890,
+          10
+        ],
+        [
+          "c",
+          1930,
+          943,
+          9
+        ],
+        [
+          "c",
+          1930,
+          996,
+          10
+        ],
+        [
+          "c",
+          1930,
+          1049,
+          9
+        ],
+        [
+          "c",
+          1930,
+          1102,
+          10
+        ],
+        [
+          "c",
+          1930,
+          1155,
+          9
+        ],
+        [
+          "c",
+          1930,
+          1208,
+          10
+        ],
+        [
+          "c",
+          1930,
+          1261,
+          9
+        ],
+        [
+          "c",
+          1930,
+          1305,          8
+        ]
+      ],
+      "svgBounds": {
+        "x": 1920,
+        "y": 157,
+        "width": 20,
+        "height": 1156,
+        "centerX": 1930,
+        "centerY": 735
+      },
+      "sections": [
+        "SEC-NORESTE"
+      ],
+      "sectionId": "SEC-NORESTE"
+    },
+    {
+      "id": "ARB-SUR",
+      "category": "tree",
+      "name": "Árboles del lindero sur",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 36,
+      "shape": [
+        [
+          "c",
+          120,
+          1308,
+          8
+        ],
+        [
+          "c",
+          172,
+          1308,
+          7
+        ],
+        [
+          "c",
+          224,
+          1308,
+          8
+        ],
+        [
+          "c",
+          276,
+          1308,
+          7
+        ],
+        [
+          "c",
+          328,
+          1308,
+          8
+        ],
+        [
+          "c",
+          380,
+          1308,
+          7
+        ],
+        [
+          "c",
+          432,
+          1308,
+          8
+        ],
+        [
+          "c",
+          484,
+          1308,
+          7
+        ],
+        [
+          "c",
+          536,
+          1308,
+          8
+        ],
+        [
+          "c",
+          588,
+          1308,
+          7
+        ],
+        [
+          "c",
+          640,
+          1308,
+          8
+        ],
+        [
+          "c",
+          692,
+          1308,
+          7
+        ],
+        [
+          "c",
+          744,
+          1308,
+          8
+        ],
+        [
+          "c",
+          796,
+          1308,
+          7
+        ],
+        [
+          "c",
+          848,
+          1308,
+          8
+        ],
+        [
+          "c",
+          900,
+          1308,
+          7
+        ],
+        [
+          "c",
+          952,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1004,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1056,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1108,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1160,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1212,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1264,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1316,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1368,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1420,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1472,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1524,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1576,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1628,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1680,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1732,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1784,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1836,
+          1308,
+          7
+        ],
+        [
+          "c",
+          1888,
+          1308,
+          8
+        ],
+        [
+          "c",
+          1930,
+          1308,
+          7
+        ]
+      ],
+      "svgBounds": {
+        "x": 112,
+        "y": 1300,
+        "width": 1825,
+        "height": 16,
+        "centerX": 1024.5,
+        "centerY": 1308
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    },
+    {
+      "id": "ARB-PABELLONES",
+      "category": "tree",
+      "name": "Árboles y arbustos entre pabellones del norte",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 60,
+      "shape": [
+        [
+          "c",
+          433,
+          170,
+          7
+        ],
+        [
+          "c",
+          468,
+          170,
+          7
+        ],
+        [
+          "c",
+          503,
+          170,
+          7
+        ],
+        [
+          "c",
+          538,
+          170,
+          7
+        ],
+        [
+          "c",
+          573,
+          170,
+          7
+        ],
+        [
+          "c",
+          433,
+          350,
+          7
+        ],
+        [
+          "c",
+          468,
+          350,
+          7
+        ],
+        [
+          "c",
+          503,
+          350,
+          7
+        ],
+        [
+          "c",
+          538,
+          350,
+          7
+        ],
+        [
+          "c",
+          573,
+          350,
+          7
+        ],
+        [
+          "c",
+          433,
+          548,
+          7
+        ],
+        [
+          "c",
+          468,
+          548,
+          7
+        ],
+        [
+          "c",
+          503,
+          548,
+          7
+        ],
+        [
+          "c",
+          538,
+          548,
+          7
+        ],
+        [
+          "c",
+          573,
+          548,
+          7
+        ],
+        [
+          "c",
+          630,
+          170,
+          7
+        ],
+        [
+          "c",
+          667,
+          170,
+          7
+        ],
+        [
+          "c",
+          704,
+          170,
+          7
+        ],
+        [
+          "c",
+          741,
+          170,
+          7
+        ],
+        [
+          "c",
+          778,
+          170,
+          7
+        ],
+        [
+          "c",
+          630,
+          350,
+          7
+        ],
+        [
+          "c",
+          667,
+          350,
+          7
+        ],
+        [
+          "c",
+          704,
+          350,
+          7
+        ],
+        [
+          "c",
+          741,
+          350,
+          7
+        ],
+        [
+          "c",
+          778,
+          350,
+          7
+        ],
+        [
+          "c",
+          630,
+          548,
+          7
+        ],
+        [
+          "c",
+          667,
+          548,
+          7
+        ],
+        [
+          "c",
+          704,
+          548,
+          7
+        ],
+        [
+          "c",
+          741,
+          548,
+          7
+        ],
+        [
+          "c",
+          778,
+          548,
+          7
+        ],
+        [
+          "c",
+          829,
+          170,
+          7
+        ],
+        [
+          "c",
+          866,
+          170,
+          7
+        ],
+        [
+          "c",
+          903,
+          170,
+          7
+        ],
+        [
+          "c",
+          940,
+          170,
+          7
+        ],
+        [
+          "c",
+          977,
+          170,
+          7
+        ],
+        [
+          "c",
+          829,
+          350,
+          7
+        ],
+        [
+          "c",
+          866,
+          350,
+          7
+        ],
+        [
+          "c",
+          903,
+          350,
+          7
+        ],
+        [
+          "c",
+          940,
+          350,
+          7
+        ],
+        [
+          "c",
+          977,
+          350,
+          7
+        ],
+        [
+          "c",
+          829,
+          548,
+          7
+        ],
+        [
+          "c",
+          866,
+          548,
+          7
+        ],
+        [
+          "c",
+          903,
+          548,
+          7
+        ],
+        [
+          "c",
+          940,
+          548,
+          7
+        ],
+        [
+          "c",
+          977,
+          548,
+          7
+        ],
+        [
+          "c",
+          1032,
+          170,
+          7
+        ],
+        [
+          "c",
+          1069,
+          170,
+          7
+        ],
+        [
+          "c",
+          1106,
+          170,
+          7
+        ],
+        [
+          "c",
+          1143,
+          170,
+          7
+        ],
+        [
+          "c",
+          1180,
+          170,
+          7
+        ],
+        [
+          "c",
+          1032,
+          350,
+          7
+        ],
+        [
+          "c",
+          1069,
+          350,
+          7
+        ],
+        [
+          "c",
+          1106,
+          350,
+          7
+        ],
+        [
+          "c",
+          1143,
+          350,
+          7
+        ],
+        [
+          "c",
+          1180,
+          350,
+          7
+        ],
+        [
+          "c",
+          1032,
+          548,
+          7
+        ],
+        [
+          "c",
+          1069,
+          548,
+          7
+        ],
+        [
+          "c",
+          1106,
+          548,
+          7
+        ],
+        [
+          "c",
+          1143,
+          548,
+          7
+        ],
+        [
+          "c",
+          1180,
+          548,
+          7
+        ]
+      ],
+      "svgBounds": {
+        "x": 426,
+        "y": 163,
+        "width": 761,
+        "height": 392,
+        "centerX": 806.5,
+        "centerY": 359
+      },
+      "sections": [
+        "SEC-NORTE"
+      ],
+      "sectionId": "SEC-NORTE"
+    },
+    {
+      "id": "ARB-DEPORTES",
+      "category": "tree",
+      "name": "Árboles y jardineras del sector deportivo",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 18,
+      "shape": [
+        [
+          "c",
+          548,
+          622,
+          8
+        ],
+        [
+          "c",
+          575,
+          622,
+          8
+        ],
+        [
+          "c",
+          648,
+          622,
+          8
+        ],
+        [
+          "c",
+          674,
+          646,
+          8
+        ],
+        [
+          "c",
+          548,
+          686,
+          8
+        ],
+        [
+          "c",
+          575,
+          715,
+          8
+        ],
+        [
+          "c",
+          650,
+          715,
+          8
+        ],
+        [
+          "c",
+          674,
+          744,
+          8
+        ],
+        [
+          "c",
+          548,
+          778,
+          8
+        ],
+        [
+          "c",
+          575,
+          807,
+          8
+        ],
+        [
+          "c",
+          648,
+          807,
+          8
+        ],
+        [
+          "c",
+          674,
+          780,
+          8
+        ],
+        [
+          "c",
+          995,
+          630,
+          8
+        ],
+        [
+          "c",
+          995,
+          684,
+          8
+        ],
+        [
+          "c",
+          995,
+          738,
+          8
+        ],
+        [
+          "c",
+          995,
+          792,
+          8
+        ],
+        [
+          "c",
+          995,
+          846,
+          8
+        ],
+        [
+          "c",
+          995,
+          900,
+          8
+        ]
+      ],
+      "svgBounds": {
+        "x": 540,
+        "y": 614,
+        "width": 463,
+        "height": 294,
+        "centerX": 771.5,
+        "centerY": 761
+      },
+      "sections": [
+        "SEC-CENTRAL-DEPORTES"
+      ],
+      "sectionId": "SEC-CENTRAL-DEPORTES"
+    },
+    {
+      "id": "ARB-PLAZA-ESTE",
+      "category": "tree",
+      "name": "Árboles y jardineras de la plaza este",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 17,
+      "shape": [
+        [
+          "c",
+          1405,
+          744,
+          8
+        ],
+        [
+          "c",
+          1436,
+          744,
+          8
+        ],
+        [
+          "c",
+          1467,
+          744,
+          8
+        ],
+        [
+          "c",
+          1500,
+          744,
+          8
+        ],
+        [
+          "c",
+          1532,
+          744,
+          8
+        ],
+        [
+          "c",
+          1564,
+          744,
+          8
+        ],
+        [
+          "c",
+          1596,
+          744,
+          8
+        ],
+        [
+          "c",
+          1628,
+          744,
+          8
+        ],
+        [
+          "c",
+          1660,
+          744,
+          8
+        ],
+        [
+          "c",
+          1405,
+          872,
+          8
+        ],
+        [
+          "c",
+          1440,
+          872,
+          8
+        ],
+        [
+          "c",
+          1480,
+          872,
+          8
+        ],
+        [
+          "c",
+          1520,
+          872,
+          8
+        ],
+        [
+          "c",
+          1560,
+          872,
+          8
+        ],
+        [
+          "c",
+          1600,
+          872,
+          8
+        ],
+        [
+          "c",
+          1640,
+          872,
+          8
+        ],
+        [
+          "c",
+          1675,
+          872,
+          8
+        ]
+      ],
+      "svgBounds": {
+        "x": 1397,
+        "y": 736,
+        "width": 286,
+        "height": 144,
+        "centerX": 1540,
+        "centerY": 808
+      },
+      "sections": [
+        "SEC-VERDE-PATIOS"
+      ],
+      "sectionId": "SEC-VERDE-PATIOS"
+    },
+    {
+      "id": "ARB-SUR-INTERIOR",
+      "category": "tree",
+      "name": "Árboles de patios y talleres del sector sur",
+      "status": "Identificado en imagen",
+      "subtype": "copas de árboles y vegetación ornamental",
+      "itemCount": 23,
+      "shape": [
+        [
+          "c",
+          178,
+          1115,
+          8
+        ],
+        [
+          "c",
+          220,
+          1115,
+          8
+        ],
+        [
+          "c",
+          270,
+          1115,
+          8
+        ],
+        [
+          "c",
+          320,
+          1115,
+          8
+        ],
+        [
+          "c",
+          380,
+          1115,
+          8
+        ],
+        [
+          "c",
+          570,
+          1115,
+          8
+        ],
+        [
+          "c",
+          620,
+          1115,
+          8
+        ],
+        [
+          "c",
+          670,
+          1115,
+          8
+        ],
+        [
+          "c",
+          720,
+          1115,
+          8
+        ],
+        [
+          "c",
+          800,
+          1115,
+          8
+        ],
+        [
+          "c",
+          840,
+          1125,
+          7
+        ],
+        [
+          "c",
+          1000,
+          1125,
+          7
+        ],
+        [
+          "c",
+          1150,
+          1125,
+          7
+        ],
+        [
+          "c",
+          1380,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1430,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1490,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1550,
+          1115,
+          7
+        ],        [
+          "c",
+          1600,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1660,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1710,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1760,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1820,
+          1115,
+          7
+        ],
+        [
+          "c",
+          1880,
+          1115,
+          7
+        ]
+      ],
+      "svgBounds": {
+        "x": 170,
+        "y": 1107,
+        "width": 1717,
+        "height": 25,
+        "centerX": 1028.5,
+        "centerY": 1119.5
+      },
+      "sections": [
+        "SEC-SUR-TALLERES"
+      ],
+      "sectionId": "SEC-SUR-TALLERES"
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "VIA-AV-PABLO",
+      "type": "road",
+      "category": "avenue",
+      "name": "PABLO DE OLAVIDE",
+      "points": [
+        [
+          512,
+          24
+        ],
+        [
+          1536,
+          24
+        ]
+      ],
+      "width": 3,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 17,
+      "labelRotation": "horizontal",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            0,
+            54
+          ],
+          [
+            2048,
+            54
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            2048,
+            0
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "VIA-AV-INDUSTRIAL",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. INDUSTRIAL",
+      "points": [
+        [
+          2012,
+          300
+        ],
+        [
+          2012,
+          1120
+        ]
+      ],
+      "width": 3,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 17,
+      "labelRotation": "vertical",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            1974,
+            78
+          ],
+          [
+            1974,
+            1357
+          ]
+        ],
+        [
+          [
+            2048,
+            78
+          ],
+          [
+            2048,
+            1357
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "VIA-CA-ISIDRO",
+      "type": "road",
+      "category": "avenue",
+      "name": "CA. ISIDRO BONIFAZ",
+      "points": [
+        [
+          512,
+          1420
+        ],
+        [
+          1536,
+          1420
+        ]
+      ],
+      "width": 3,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 17,
+      "labelRotation": "horizontal",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            83,
+            1383
+          ],
+          [
+            1945,
+            1383
+          ]
+        ],
+        [
+          [
+            83,
+            1432
+          ],
+          [
+            1945,
+            1432
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "VIA-AV-ALFREDO",
+      "type": "road",
+      "category": "avenue",
+      "name": "AV. ALFREDO MENDIOLA",
+      "points": [
+        [
+          28,
+          300
+        ],
+        [
+          28,
+          1120
+        ]
+      ],
+      "width": 3,
+      "surface": "asphalt",
+      "markings": {
+        "center": "dashed",
+        "edges": true
+      },
+      "label": true,
+      "labelScale": 17,
+      "labelRotation": "vertical",
+      "color": "#686f75",
+      "labelHeight": 1.7,
+      "edgePaths": [
+        [
+          [
+            0,
+            78
+          ],
+          [
+            0,
+            1357
+          ]
+        ],
+        [
+          [
+            56,
+            78
+          ],
+          [
+            56,
+            1357
+          ]
+        ]
+      ],
+      "surfaceOnly": true
+    },
+    {
+      "id": "ACE-AV-PABLO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Pablo de Olavide",
+      "points": [
+        [
+          110,
+          94
+        ],
+        [
+          1935,
+          94
+        ]
+      ],
+      "width": 0.58,
+      "surface": "concrete",
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
+    },
+    {
+      "id": "ACE-AV-INDUSTRIAL",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Industrial",
+      "points": [
+        [
+          1967,
+          106
+        ],
+        [
+          1967,
+          1308
+        ]
+      ],
+      "width": 0.58,
+      "surface": "concrete",
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
+    },
+    {
+      "id": "ACE-CA-ISIDRO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Calle Isidro Bonifaz",
+      "points": [
+        [
+          110,
+          1338
+        ],
+        [
+          1935,
+          1338
+        ]
+      ],
+      "width": 0.58,
+      "surface": "concrete",
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
+    },
+    {
+      "id": "ACE-AV-ALFREDO",
+      "type": "sidewalk",
+      "category": "sidewalk",
+      "name": "Acera Av. Alfredo Mendiola",
+      "points": [
+        [
+          105,
+          106
+        ],
+        [
+          105,
+          1308
+        ]
+      ],
+      "width": 0.58,
+      "surface": "concrete",
+      "color": "#f2b51f",
+      "alignment": "centerline",
+      "note": "Acera perimetral: se dibuja como franja estrecha desde points y width; no usar polígono de relleno independiente."
+    },
+    {
+      "id": "MUR-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro norte · SENATI",
+      "points": [
+        [
+          135,
+          122
+        ],
+        [
+          1937,
+          122
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · tramo norte",
+      "points": [
+        [
+          1937,
+          122
+        ],
+        [
+          1937,
+          539
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE-CENTRAL",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · tramo central",
+      "points": [
+        [
+          1937,
+          597
+        ],
+        [
+          1937,
+          1064
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-ESTE-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro este · tramo sur",
+      "points": [
+        [
+          1937,
+          1122
+        ],
+        [
+          1937,
+          1330
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro sur · SENATI",
+      "points": [
+        [
+          134,
+          1330
+        ],
+        [
+          590,
+          1330
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-OESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · SENATI",
+      "points": [
+        [
+          134,
+          597
+        ],
+        [
+          134,
+          1064
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "CIR-CENTRAL-NORTE",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación central norte",
+      "points": [
+        [
+          176.6830291748047,
+          580.3935012817383
+        ],
+        [
+          1665.16162109375,
+          580.3935012817383
+        ]
+      ],
+      "width": 0.5687617139315713,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#858b8e"
+    },
+    {
+      "id": "CIR-CENTRAL-SUR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación central sur",
+      "points": [
+        [
+          161.55233764648438,
+          1091.1018981933594
+        ],
+        [
+          1911.034912109375,
+          1091.1018981933594
+        ]
+      ],
+      "width": 0.4250394841888687,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#858b8e"
+    },
+    {
+      "id": "CIR-EJE-CENTRAL",
+      "type": "road",
+      "category": "circulation",
+      "name": "Eje de circulación central",
+      "points": [
+        [
+          1127.1328353881836,
+          151.30662536621094
+        ],
+        [
+          1127.1328353881836,
+          1083.7334594726562
+        ]
+      ],
+      "width": 0.5528816035124461,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#858b8e"
+    },
+    {
+      "id": "CIR-ESTE-INTERIOR",
+      "type": "road",
+      "category": "circulation",
+      "name": "Circulación interior este",
+      "points": [
+        [
+          1704.0799980163574,
+          160.54592895507807
+        ],
+        [
+          1704.0799980163574,
+          1098.6469116210938
+        ]
+      ],
+      "width": 0.550141220338078,
+      "surface": "asphalt",
+      "markings": {},
+      "color": "#858b8e"
+    },
+    {
+      "id": "MUR-OESTE-NORTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · tramo norte",
+      "points": [
+        [
+          134,
+          122
+        ],
+        [
+          134,
+          539
+        ]
+      ],
+      "height": 2.55,
+      "thickness": 0.34,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-OESTE-SUR",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro oeste · tramo sur",
+      "points": [
+        [
+          134,
+          1122
+        ],
+        [
+          134,
+          1330
+        ]
+      ],
+      "thickness": 0.34,
+      "height": 2.55,
+      "color": "#07539a"
+    },
+    {
+      "id": "MUR-SUR-ESTE",
+      "type": "wall",
+      "category": "perimeter",
+      "name": "Muro sur · tramo este",
+      "points": [
+        [
+          648,
+          1330
+        ],
+        [
+          1937,
+          1330
+        ]
+      ],
+      "thickness": 0.34,
+      "height": 2.55,
+      "color": "#07539a"
+    }
+  ],
+  "sections": [
+    {
+      "id": "SEC-NORTE",
+      "name": "Pabellones norte",
+      "description": "Ocho pabellones en dos filas, cinco bloques de apoyo oeste y dos bloques noroeste.",
+      "elements": [
+        "PAB-01",
+        "PAB-02",
+        "PAB-03",
+        "PAB-04",
+        "PAB-05",
+        "PAB-06",
+        "PAB-07",
+        "PAB-08",
+        "NO-01",
+        "NO-02",
+        "INF-01",
+        "VER-01",
+        "ARB-NORTE",
+        "ARB-PABELLONES"
+      ]
+    },
+    {
+      "id": "SEC-NORESTE",
+      "name": "Torres y patio este",
+      "description": "Tres torres, patio de salida y pabellón centro-este.",
+      "elements": [
+        "TOR-01",
+        "TOR-02",
+        "TOR-03",
+        "NE-01",
+        "PAB-09",
+        "PAT-02",
+        "ARB-ESTE"
+      ]
+    },
+    {
+      "id": "SEC-CENTRAL-DEPORTES",
+      "name": "Zona deportiva central",
+      "description": "Cancha principal, losa deportiva y aulas prefabricadas.",
+      "elements": [
+        "DEP-01",
+        "DEP-02",
+        "AUL-01",
+        "ARB-DEPORTES"
+      ]
+    },
+    {
+      "id": "SEC-OESTE-SERVICIOS",
+      "name": "Servicios y estacionamiento oeste",
+      "description": "Auditorio, estacionamiento, ingreso principal y servicios.",
+      "elements": [
+        "AUD-01",
+        "EST-02",
+        "PAT-01",
+        "ING-01",
+        "BBVA-01",
+        "LAR-01",
+        "IND-01",
+        "COM-01",
+        "COM-02",
+        "ARB-OESTE"
+      ]
+    },
+    {
+      "id": "SEC-ESTE-TALLERES",
+      "name": "Talleres y bloques del este",
+      "description": "Pabellón centro-este, bloques de talleres, nave solar, naves largas y patios.",
+      "elements": [
+        "CE-01",
+        "CE-02",
+        "CE-03",
+        "SOL-02",
+        "NAV-01",
+        "TUT-01",
+        "VER-04",
+        "VER-05",
+        "VER-06"
+      ]
+    },
+    {
+      "id": "SEC-SUR-TALLERES",
+      "name": "Talleres del sur",
+      "description": "Pirámide y bloques individuales de los talleres del borde sur y edificio principal del extremo este.",
+      "elements": [
+        "PIR-01",
+        "SUR-01",
+        "SUR-02",
+        "SUR-03",
+        "SUR-04",
+        "SUR-05",
+        "SUR-06",
+        "AUT-01",
+        "ARB-SUR",
+        "ARB-SUR-INTERIOR"
+      ]
+    },
+    {
+      "id": "SEC-VERDE-PATIOS",
+      "name": "Áreas verdes y patios",
+      "description": "Jardines, plazas, patios y puntos ornamentales.",
+      "elements": [
+        "VER-01",
+        "VER-02",
+        "VER-03",
+        "MON-01",
+        "VER-04",
+        "VER-05",
+        "VER-06",
+        "ARB-PLAZA-ESTE"
+      ]
+    }
+  ]
+}
