@@ -4,8 +4,9 @@ import { createModularPavilion } from './models/modular-pavilion.js';
 
 // Mundo virtual independiente del editor del croquis.
 // Las coordenadas de campus.json son píxeles gráficos, no metros.
-// Esta escala es únicamente visual y deberá calibrarse con una medida real del campus.
-const MAP = { width: 2048, height: 1462, cx: 1024, cy: 731, scale: 0.10 };
+// Escala visual ampliada para dar más presencia al campus en el mundo 3D.
+// No representa metros ni modifica el sistema de coordenadas del croquis.
+const MAP = { width: 2048, height: 1462, cx: 1024, cy: 731, scale: 0.20 };
 const toWorld = (x, y) => ({
   x: (Number(x) - MAP.cx) * MAP.scale,
   z: (Number(y) - MAP.cy) * MAP.scale
@@ -19,9 +20,9 @@ const scene = new THREE.Scene();
 const daySky = new THREE.Color(0x9fc5dc);
 const nightSky = new THREE.Color(0x081526);
 scene.background = daySky.clone();
-scene.fog = new THREE.Fog(daySky, 90, 300);
+scene.fog = new THREE.Fog(daySky, 180, 620);
 
-const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.1, 600);
+const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.1, 1200);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 850 ? 1.25 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
@@ -35,13 +36,13 @@ document.querySelector('#world-scene').appendChild(renderer.domElement);
 const ambient = new THREE.HemisphereLight(0xe9f5ff, 0x63704e, 1.45);
 scene.add(ambient);
 const sun = new THREE.DirectionalLight(0xfff0d7, 2.35);
-sun.position.set(-75, 110, -65);
+sun.position.set(-150, 220, -130);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -130;
-sun.shadow.camera.right = 130;
-sun.shadow.camera.top = 130;
-sun.shadow.camera.bottom = -130;
+sun.shadow.camera.left = -230;
+sun.shadow.camera.right = 230;
+sun.shadow.camera.top = 180;
+sun.shadow.camera.bottom = -180;
 sun.shadow.normalBias = 0.035;
 scene.add(sun);
 
@@ -51,6 +52,7 @@ scene.add(worldRoot);
 
 const mats = {
   campus: new THREE.MeshStandardMaterial({ color: 0xe4d3b1, roughness: 1 }),
+  exteriorTerrain: new THREE.MeshStandardMaterial({ color: 0x667b5d, roughness: 1 }),
   road: new THREE.MeshStandardMaterial({ color: 0x424a51, roughness: 0.98 }),
   roadLine: new THREE.MeshStandardMaterial({ color: 0xecece5, roughness: 0.9 }),
   sidewalk: new THREE.MeshStandardMaterial({ color: 0xf2b51f, roughness: 0.96 }),
@@ -82,7 +84,7 @@ let walking = true;
 let cameraMode = 'third';
 let yaw = 0;
 let pitch = 0.22;
-let cameraDistance = 7.8;
+let cameraDistance = 15.6;
 let lookPointer = null;
 let lastPointerX = 0;
 let lastPointerY = 0;
@@ -544,7 +546,24 @@ function addExteriorAsphaltRing(infrastructure = []) {
   worldRoot.add(asphalt);
 }
 
+function addExpandedExteriorTerrain() {
+  // Continuidad visual provisional fuera del croquis. No representa
+  // edificios ni una geografía real; es un espacio exterior de expansión.
+  const width = MAP.width * MAP.scale * 2.4;
+  const depth = MAP.height * MAP.scale * 2.4;
+  const terrain = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, depth),
+    mats.exteriorTerrain
+  );
+  terrain.rotation.x = -Math.PI / 2;
+  terrain.position.set(0, -0.24, 0);
+  terrain.receiveShadow = true;
+  terrain.name = 'Terreno exterior ampliado · provisional, fuera del croquis';
+  worldRoot.add(terrain);
+}
+
 function buildGround(data) {
+  addExpandedExteriorTerrain();
   const bounds = getCampusPerimeterBounds(data.infrastructure || []);
   if (bounds) {
     flatPolygonPixels([
@@ -740,7 +759,7 @@ function updatePlayer(delta) {
   let moved = false;
   if (move.lengthSq() > 0) {
     move.normalize();
-    const speed = (keyState.ShiftLeft || keyState.ShiftRight ? 7.2 : 4.2) * delta;
+    const speed = (keyState.ShiftLeft || keyState.ShiftRight ? 14.4 : 8.4) * delta;
     moved = movePlayerWithCollision(move, speed);
     // La orientación depende del control de cámara, nunca del resultado del choque.
     player.rotation.y = yaw;
@@ -849,7 +868,7 @@ function installControls() {
   renderer.domElement.addEventListener('wheel', event => {
     if (cameraMode !== 'third') return;
     event.preventDefault();
-    cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.008, 3.4, 13);
+    cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.016, 6.8, 26);
   }, { passive: false });
 
   const clearInputs = () => {
@@ -901,6 +920,24 @@ function installControls() {
     player.position.set(p.x, 0.02, p.z);
     yaw = 0;
   });
+  document.querySelector('#go-prefab').addEventListener('click', () => {
+    // Punto despejado al este de AUL-01, junto a la circulación del campus.
+    const p = toWorld(1125, 731);
+    const target = new THREE.Vector3(p.x, 0.02, p.z);
+    if (playerBlocked(target)) {
+      document.querySelector('#world-status').textContent = 'No se encontró un punto libre junto a PF.';
+      return;
+    }
+    walking = true;
+    player.position.copy(target);
+    yaw = -Math.PI / 2;
+    player.rotation.y = yaw;
+    cameraMode = 'third';
+    cameraDistance = 18;
+    player.visible = true;
+    document.querySelector('#camera-toggle').textContent = 'Cámara: 3ª persona';
+    document.querySelector('#world-status').textContent = 'Acceso rápido · Prefabricadas (PF)';
+  });
   document.querySelector('#fullscreen-toggle').addEventListener('click', async () => {
     try {
       if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
@@ -915,18 +952,33 @@ function addStudentModularPavilion(data) {
   const element = (data.elements || []).find(item => item.id === 'AUL-01');
   if (!element?.svgBounds) return;
 
-  // Se posiciona usando el centro y la huella existentes en el croquis.
-  // La escala se obtiene de la huella, NO se modifica el croquis para adaptarlo.
+  // La huella AUL-01 es más larga en el eje vertical del croquis.
+  // El modelo fuente mide 66 x 16.2 unidades; se gira y ajusta en planta
+  // al rectángulo existente, sin desplazar ni alterar las coordenadas del croquis.
   const bounds = element.svgBounds;
   const position = toWorld(bounds.centerX, bounds.centerY);
+  const sourceLength = 66;
+  const sourceDepth = 16.2;
+  const scaleAlongLength = (bounds.height * MAP.scale) / sourceLength;
+  const scaleAlongDepth = (bounds.width * MAP.scale) / sourceDepth;
   const model = createModularPavilion(THREE, {
     position,
-    rotation: 0,
+    rotation: Math.PI / 2,
     scale: 1
   });
-  model.name = 'AUL-01 · Pabellón modular (referencia académica)';
+  // El origen del modelo del alumno está en un extremo. Compensamos el
+  // pivote para centrarlo exactamente en el centro de AUL-01.
+  model.scale.set(scaleAlongLength, 1, scaleAlongDepth);
+  model.position.z += sourceLength * scaleAlongLength / 2;
+  model.name = 'AUL-01 · Pabellón modular · modelo académico ajustado a huella';
   model.userData.campusElementId = element.id;
-  model.userData.sourceStatus = 'Modelo importado de repositorio académico; contraste visual pendiente';
+  model.userData.sourceStatus = 'Geometría importada; ubicación alineada al croquis; dimensiones reales por contrastar';
+  model.userData.planFit = {
+    width: bounds.width,
+    height: bounds.height,
+    scaleAlongLength,
+    scaleAlongDepth
+  };
   worldRoot.add(model);
 
   // Se conserva la colisión de la huella del croquis como referencia.
