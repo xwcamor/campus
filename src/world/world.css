@@ -11,6 +11,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081526;fon
 .world-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .world-actions button,.back-link{min-height:35px;border:1px solid #52708a;border-radius:8px;padding:8px 11px;background:#155b91;color:#fff;font-size:11px;font-weight:750;text-decoration:none;cursor:pointer}
 .world-actions button:hover,.back-link:hover{background:#237bb5}
+.world-actions button.quick-prefab{background:#b87a19;border-color:#e2ae54;color:#fff7e6;font-weight:850}
+.world-actions button.quick-prefab:hover{background:#d08d20}
 .back-link{display:inline-flex;align-items:center;background:#40586b}
 .network-status{font-size:10px;color:#a8c6d8;padding:0 5px}
 .world-status{position:fixed;z-index:3;top:86px;left:18px;padding:7px 11px;border:1px solid #456078;border-radius:8px;background:#102a43dc;color:#f2f6fa;font-size:11px;font-weight:750;pointer-events:none}
