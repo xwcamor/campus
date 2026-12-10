@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
 import { createCroquisEditor } from './croquis-editor.js';
 
-const VIEW = { w: 2048, h: 1432, scale: 0.05, cx: 1024, cy: 716 };
+const VIEW = { w: 2048, h: 1462, scale: 0.05, cx: 1024, cy: 731 };
 const world = (x, y) => ({ x: (x - VIEW.cx) * VIEW.scale, z: (y - VIEW.cy) * VIEW.scale });
 const scene = new THREE.Scene();
 const dayColor = new THREE.Color(0xdbe5ec), nightColor = new THREE.Color(0x101c2c);
@@ -401,8 +401,9 @@ function addElement(el) {
   const isGreen = el.category === 'ver';
   const isSports = el.category === 'dep';
   const isCourtyard = el.category === 'pat' || ['PAT-01','PAT-02'].includes(el.id);
+  const isParking = el.id === 'EST-02';
   const isSoccer = el.id === 'DEP-01';
-  const group = isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
+  const group = isParking ? layerGroups.roadsInterior : isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
   const h = isCourtyard ? 0.12 : heightFor(el);
   const material = isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
 
