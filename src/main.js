@@ -76,9 +76,9 @@ const treeTrunkGeometry = new THREE.CylinderGeometry(0.055, 0.085, 0.52, 7);
 const treeCrownGeometry = new THREE.SphereGeometry(1, 10, 8);
 const matTurf = new THREE.MeshStandardMaterial({ color: 0x318d4f, roughness: 1 });
 const matCourt = new THREE.MeshStandardMaterial({ color: 0x969d9f, roughness: 0.96 });
-const matPaving = new THREE.MeshStandardMaterial({ color: 0xb8b7ae, roughness: 0.96 });
+const matPaving = new THREE.MeshStandardMaterial({ color: 0xe7d5b3, roughness: 0.96 });
 const matCampusGround = new THREE.MeshStandardMaterial({ color: 0xe7d5b3, roughness: 1 });
-const matSidewalkExterior = new THREE.MeshStandardMaterial({ color: 0xf39a23, roughness: 0.96 });
+const matSidewalkExterior = new THREE.MeshStandardMaterial({ color: 0xf2b51f, roughness: 0.96 });
 const matStone = new THREE.MeshStandardMaterial({ color: 0x76756f, roughness: 0.98 });
 const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: true, opacity: 0.96 });
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
@@ -685,7 +685,7 @@ function renderInfrastructure(items=[]){
     if(pts.length<2)continue;
     if(feature.type==='road')renderRoadFeature(feature);
     else if(feature.type==='sidewalk'){
-      if(feature.surfaceArea?.length>=3)addInfrastructureArea(feature.surfaceArea,matPaving,.035,feature.name||feature.id,layerGroups.sidewalks);
+      if(feature.surfaceArea?.length>=3)addInfrastructureArea(feature.surfaceArea,matSidewalkExterior,.035,feature.name||feature.id,layerGroups.sidewalks);
       else for(let i=0;i<pts.length-1;i++)addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
     }else if(feature.type==='wall'||feature.type==='fence'){
       const isWall=feature.type==='wall',color=feature.color||'#07539a';
@@ -969,25 +969,58 @@ function installExteriorTraffic(){
   const truck=index===0;
   const g=new THREE.Group();
   g.name=truck?'Camión exterior · '+lane.name:'Vehículo exterior · '+lane.name;
-  const length=truck?4.8:2.8,width=truck?1.24:1.1;
-  const body=new THREE.Mesh(new THREE.BoxGeometry(length,truck?.95:.68,width),paints[(index+lanes.indexOf(lane))%paints.length]);
-  body.position.y=truck?.95:.59;body.castShadow=true;g.add(body);
+  const paint=paints[(index+lanes.indexOf(lane))%paints.length];
+  const length=truck?4.7:2.8,width=truck?1.24:1.1;
+  const headlamp=new THREE.MeshStandardMaterial({color:0xfff1bd,emissive:0x5a4b27,roughness:.3});
+  const tailLamp=new THREE.MeshStandardMaterial({color:0xb91f26,emissive:0x3a0505,roughness:.4});
+
   if(truck){
-   const trailer=new THREE.Mesh(new THREE.BoxGeometry(3.15,1.42,1.28),paints[(index+2)%paints.length]);
-   trailer.position.set(.98,1.93,0);trailer.castShadow=true;g.add(trailer);
+   // Frente de la tractora hacia X negativo; el remolque queda detrás, hacia X positivo.
+   const chassis=new THREE.Mesh(new THREE.BoxGeometry(4.25,.28,.92),rubber);
+   chassis.position.set(.20,.63,0);g.add(chassis);
+   const cab=new THREE.Mesh(new THREE.BoxGeometry(1.42,1.42,1.20),paint);
+   cab.position.set(-1.34,1.13,0);cab.castShadow=true;g.add(cab);
+   const windscreen=new THREE.Mesh(new THREE.BoxGeometry(.045,.48,.94),glass);
+   windscreen.position.set(-2.055,1.48,0);g.add(windscreen);
+   const trailer=new THREE.Mesh(new THREE.BoxGeometry(2.72,1.48,1.30),paints[(index+2)%paints.length]);
+   trailer.position.set(1.03,1.66,0);trailer.castShadow=true;trailer.receiveShadow=true;g.add(trailer);
+   const trailerRear=new THREE.Mesh(new THREE.BoxGeometry(.045,.72,1.02),tailLamp);
+   trailerRear.position.set(2.405,1.56,0);g.add(trailerRear);
+   for(const x of [-1.75,-.50,.55,1.65]){
+    for(const side of [-1,1]){
+     const z=side*.68;
+     const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.14,12),rubber);
+     wheel.rotation.x=Math.PI/2;wheel.position.set(x,.30,z);g.add(wheel);
+     const rim=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.15,10),alloy);
+     rim.rotation.x=Math.PI/2;rim.position.copy(wheel.position);g.add(rim);
+    }
+   }
+   for(const side of [-1,1]){
+    const light=new THREE.Mesh(new THREE.BoxGeometry(.05,.18,.20),headlamp);
+    light.position.set(-2.075,.72,side*.43);g.add(light);
+   }
   }else{
-   const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.24,.65,width*.92),glass);
-   cabin.position.set(-.06,1.22,0);g.add(cabin);
+   const body=new THREE.Mesh(new THREE.BoxGeometry(length,.60,width),paint);
+   body.position.y=.57;body.castShadow=true;body.receiveShadow=true;g.add(body);
+   const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.34,.57,.91),glass);
+   cabin.position.set(-.22,1.06,0);g.add(cabin);
+   const hood=new THREE.Mesh(new THREE.BoxGeometry(.55,.22,.94),paint);
+   hood.position.set(-1.02,.86,0);g.add(hood);
+   for(const side of [-1,1]){
+    const front=new THREE.Mesh(new THREE.BoxGeometry(.045,.15,.22),headlamp);
+    front.position.set(-1.415,.70,side*.34);g.add(front);
+    const rear=new THREE.Mesh(new THREE.BoxGeometry(.045,.15,.22),tailLamp);
+    rear.position.set(1.415,.70,side*.34);g.add(rear);
+   }
+   for(const x of [-.88,.88])for(const side of [-1,1]){
+    const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.14,12),rubber);
+    wheel.rotation.x=Math.PI/2;wheel.position.set(x,.27,side*.53);g.add(wheel);
+    const rim=new THREE.Mesh(new THREE.CylinderGeometry(.115,.115,.15,10),alloy);
+    rim.rotation.x=Math.PI/2;rim.position.copy(wheel.position);g.add(rim);
+   }
   }
-  const wheelX=truck?[-1.72,-.52,1.72]:[-.82,.82];
-  for(const wx of wheelX)for(const side of [-1,1]){
-   const wz=side*width*.47;
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.14,12),rubber);
-   wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.29,wz);g.add(wheel);
-   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.15,10),alloy);
-   rim.rotation.x=Math.PI/2;rim.position.copy(wheel.position);g.add(rim);
-  }
-  g.userData.traffic={lane,t:(index+.5)/lane.count,speed:truck?.019:.035+(index%2)*.006};
+  // Distancia inicial regular y velocidad idéntica por carril: nadie alcanza al vehículo precedente.
+  g.userData.traffic={lane,t:(index+.5)/lane.count,speed:.03,frontAxis:'-X'};
   root.add(g);
  }
  lanes.forEach(lane=>{for(let i=0;i<lane.count;i++)makeVehicle(lane,i);});
@@ -1000,8 +1033,9 @@ function installExteriorTraffic(){
    const direction=v.lane.pb.clone().sub(v.lane.pa).normalize();
    position.y=0;
    g.position.set(position.x,.01,position.z);
-   // La longitud del vehículo está sobre su eje local X; este yaw la alinea al carril.
-   g.rotation.y=Math.atan2(-direction.z,direction.x);
+   // Todos los modelos miran hacia su eje local -X (cabina/faros delante, remolque detrás).
+   // La rotación suma 180° respecto al eje anterior, sin alterar el sentido ni el avance.
+   g.rotation.y=Math.atan2(direction.z,-direction.x);
   }
  }
  return update;
