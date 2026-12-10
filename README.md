@@ -22,7 +22,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
 - `src/style.css`: estilos de la interfaz.
-- `public/data/campus.json`: 45 entidades y huellas del croquis v2 4K.
+- `public/data/campus.json`: 51 entidades y huellas gráficas del croquis final.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
@@ -101,18 +101,9 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 
 ## Instalar el croquis ilustrado v2 y conservar v1
 
-Descarga el paquete `campus-croquis-assets-v2.zip` entregado con esta actualización y extráelo **en la raíz del repositorio** (por ejemplo, `C:\\laragon\\www\\campus`). Debe conservar la estructura de carpetas:
+El único recurso de imagen que debe existir para el visor es el archivo final del usuario. Debe guardarse con esta ruta exacta dentro del proyecto (por ejemplo, en `C:\\laragon\\www\\campus`):
 
-- `public/data/croquis-v2.webp`: croquis ilustrado final activo, 2048 × 1462. No debe sustituirse por otra imagen.
-- `public/data/versions/`: respaldos JSON de inventarios anteriores; no son recursos visuales del mapa.
-- `public/data/versions/croquis-v2-original.webp`: imagen fuente v2 con las flechas de circulación.
+- `public/data/croquis-v2.webp`: imagen final de 2048 × 1462. Es el recurso único que carga el visor.
+- `public/data/versions/`: únicamente respaldos JSON del inventario; no almacena mapas alternativos.
 
-Después de extraerlo, sube esos binarios a `main` para que también estén disponibles en GitHub y Vercel:
-
-```bash
-git add public/data/croquis-v2.webp public/data/campus.json
-git commit -m "Add CAD croquis v2 and preserve v1 reference"
-git push origin main
-```
-
-Mientras el archivo CAD no esté en `public/data`, el visor usa temporalmente el mapa antiguo como respaldo.
+**Estado de esta rama:** la imagen final está recibida y se usa como fuente para las coordenadas, pero el binario todavía no se ha incorporado a GitHub. Por eso la compilación valida el modelo de datos, aunque el plano superpuesto no aparecerá hasta agregar ese archivo. No hay fallback a imágenes antiguas.
