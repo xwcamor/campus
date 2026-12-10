@@ -108,6 +108,15 @@ El perfil visual del muro (azul SENATI, altura y espesor modelados existentes) s
 - La importación acepta un `campus.json` con `elements` e `infrastructure`; valida IDs, puntos y la referencia de lienzo 2048 × 1462. Si el JSON referencia otra imagen o dimensiones, se rechaza para evitar desalineaciones.
 - Importar reemplaza la distribución de trabajo dentro del editor; no modifica GitHub ni el archivo de la aplicación hasta exportar el JSON. La acción se puede deshacer.
 
+
+## Editor: desplazamiento, volteo, herramientas y uniones
+
+- Las flechas del teclado desplazan el elemento seleccionado 1 píxel gráfico por pulsación; `Shift` + flecha desplaza 10 píxeles y `Alt` permite ajuste fino de 0.25 píxeles.
+- Voltear horizontal/vertical refleja todos los componentes. Los carros y puertas guardan orientación y muestran una punta de dirección en el editor; al voltearlos, también cambia el sentido. Un único rectángulo o círculo simétrico conserva naturalmente su silueta.
+- El selector de dibujo incluye carro, pista exterior, pista interior, pared/muro, puerta, reja, edificio y vereda. Las pistas, paredes, rejas y veredas se trazan como líneas; carros, puertas y edificios se dibujan como áreas rectangulares.
+- Los nuevos tramos lineales ajustan sus extremos a puntos finales cercanos. Los objetos permanecen independientes y editables; no se fusionan en el JSON.
+- En 3D, los encuentros entre pistas conectadas reciben remates cilíndricos bajos y los muros conectados reciben conectores redondeados. Cada tramo sigue siendo independiente en el editor.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
