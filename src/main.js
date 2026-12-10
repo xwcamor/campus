@@ -98,7 +98,8 @@ const matTrimBlue = new THREE.MeshStandardMaterial({ color: 0x1b5c91, roughness:
 const matSenatiBlue = new THREE.MeshStandardMaterial({ color: 0x07539a, roughness: 0.82 });
 const matConcrete = new THREE.MeshStandardMaterial({ color: 0xb8b9b3, roughness: 0.95 });
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(VIEW.w*VIEW.scale+5, VIEW.h*VIEW.scale+5), new THREE.MeshStandardMaterial({ color: 0xc8d0ce, roughness: 1 }));
+// El terreno coincide exactamente con el lienzo del croquis; fuera de él se usa el fondo de escena.
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(VIEW.w*VIEW.scale, VIEW.h*VIEW.scale), new THREE.MeshBasicMaterial({ color: 0xdbe5ec, fog: false }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.22; ground.receiveShadow = true; scene.add(ground);
 const satPlane = new THREE.Mesh(new THREE.PlaneGeometry(VIEW.w*VIEW.scale, VIEW.h*VIEW.scale), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 1, depthWrite: false }));
 satPlane.rotation.x = -Math.PI / 2; satPlane.position.y = -0.12; satPlane.visible = false; scene.add(satPlane);
@@ -946,45 +947,63 @@ function installExteriorTraffic(){
  const glass=new THREE.MeshStandardMaterial({color:0x8bc4df,roughness:.18,metalness:.22,transparent:true,opacity:.72});
  const rubber=new THREE.MeshStandardMaterial({color:0x111417,roughness:.9});
  const alloy=new THREE.MeshStandardMaterial({color:0xaab2b8,metalness:.7,roughness:.3});
- const lanes=[
-  {a:[80,24],b:[1960,24],count:6},
-  {a:[1960,1405],b:[80,1405],count:6},
-  {a:[2012,110],b:[2012,1325],count:5},
-  {a:[28,1325],b:[28,110],count:5}
- ].map(item=>{
+
+ // Rutas separadas por carril y orientadas según las flechas dibujadas en croquis-v2.webp.
+ // En las avenidas horizontales: carril exterior hacia el oeste (←), carril interior al este (→).
+ // En los laterales: oeste exterior al sur (↓) e interior al norte (↑);
+ // este interior al sur (↓) y exterior al norte (↑).
+ const laneDefinitions=[
+  {name:'Pablo de Olavide · carril norte ←',a:[1960,20],b:[80,20],count:3},
+  {name:'Pablo de Olavide · carril interior →',a:[80,49],b:[1960,49],count:3},
+  {name:'Isidro Bonifaz · carril interior ←',a:[1960,1400],b:[80,1400],count:3},
+  {name:'Isidro Bonifaz · carril sur →',a:[80,1430],b:[1960,1430],count:3},
+  {name:'Alfredo Mendiola · carril exterior ↓',a:[28,110],b:[28,1325],count:3},
+  {name:'Alfredo Mendiola · carril interior ↑',a:[62,1325],b:[62,110],count:3},
+  {name:'Industrial · carril interior ↓',a:[1982,110],b:[1982,1325],count:3},
+  {name:'Industrial · carril exterior ↑',a:[2018,1325],b:[2018,110],count:3}
+ ];
+ const lanes=laneDefinitions.map(item=>{
   const a=world(...item.a),b=world(...item.b);
   return {...item,pa:new THREE.Vector3(a.x,0,a.z),pb:new THREE.Vector3(b.x,0,b.z)};
  });
- function makeVehicle(lane,i){
-  const truck=i%4===0,g=new THREE.Group();g.name=truck?'Trailer':'Vehículo exterior';
-  const length=truck?5.7:3.4,width=1.48;
-  const body=new THREE.Mesh(new THREE.BoxGeometry(length,truck?1.05:.7,width),paints[(i+lanes.indexOf(lane))%paints.length]);
-  body.position.y=truck?1.05:.62;body.castShadow=true;g.add(body);
+
+ function makeVehicle(lane,index){
+  const truck=index===0;
+  const g=new THREE.Group();
+  g.name=truck?'Camión exterior · '+lane.name:'Vehículo exterior · '+lane.name;
+  const length=truck?4.8:2.8,width=truck?1.24:1.1;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(length,truck?.95:.68,width),paints[(index+lanes.indexOf(lane))%paints.length]);
+  body.position.y=truck?.95:.59;body.castShadow=true;g.add(body);
   if(truck){
-   const trailer=new THREE.Mesh(new THREE.BoxGeometry(3.8,1.62,1.58),paints[(i+2)%paints.length]);
-   trailer.position.set(1.25,2.08,0);trailer.castShadow=true;g.add(trailer);
+   const trailer=new THREE.Mesh(new THREE.BoxGeometry(3.15,1.42,1.28),paints[(index+2)%paints.length]);
+   trailer.position.set(.98,1.93,0);trailer.castShadow=true;g.add(trailer);
   }else{
-   const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.48,.72,width*.94),glass);
-   cabin.position.set(-.08,1.3,0);g.add(cabin);
+   const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.24,.65,width*.92),glass);
+   cabin.position.set(-.06,1.22,0);g.add(cabin);
   }
-  for(const wx of (truck?[-2.15,-.65,2.5]:[-1.0,1.0]))for(const wz of [-.78,.78]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.17,12),rubber);wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.32,wz);g.add(wheel);
-   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.18,10),alloy);rim.rotation.x=Math.PI/2;rim.position.copy(wheel.position);g.add(rim);
+  const wheelX=truck?[-1.72,-.52,1.72]:[-.82,.82];
+  for(const wx of wheelX)for(const side of [-1,1]){
+   const wz=side*width*.47;
+   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.14,12),rubber);
+   wheel.rotation.x=Math.PI/2;wheel.position.set(wx,.29,wz);g.add(wheel);
+   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.15,10),alloy);
+   rim.rotation.x=Math.PI/2;rim.position.copy(wheel.position);g.add(rim);
   }
-  g.userData.traffic={lane,t:(i*.171)%1,speed:truck?.019:.035+(i%3)*.009,dir:i%2?1:-1};
+  g.userData.traffic={lane,t:(index+.5)/lane.count,speed:truck?.019:.035+(index%2)*.006};
   root.add(g);
  }
  lanes.forEach(lane=>{for(let i=0;i<lane.count;i++)makeVehicle(lane,i);});
+
  function update(dt){
   for(const g of root.children){
-   const v=g.userData.traffic;v.t=(v.t+v.speed*dt)%1;
-   const t=v.dir>0?v.t:1-v.t,pos=v.lane.pa.clone().lerp(v.lane.pb,t);
-   const tangent=v.lane.pb.clone().sub(v.lane.pa).normalize();
-   const normal=new THREE.Vector3(-tangent.z,0,tangent.x);
-   pos.addScaledVector(normal,v.dir>0?1.65:-1.65);
-   g.position.set(pos.x,.01,pos.z);
-   const direction=tangent.clone().multiplyScalar(v.dir);
-   g.rotation.y=Math.atan2(direction.x,direction.z);
+   const v=g.userData.traffic;
+   v.t=(v.t+v.speed*dt)%1;
+   const position=v.lane.pa.clone().lerp(v.lane.pb,v.t);
+   const direction=v.lane.pb.clone().sub(v.lane.pa).normalize();
+   position.y=0;
+   g.position.set(position.x,.01,position.z);
+   // La longitud del vehículo está sobre su eje local X; este yaw la alinea al carril.
+   g.rotation.y=Math.atan2(-direction.z,direction.x);
   }
  }
  return update;
