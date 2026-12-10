@@ -221,6 +221,11 @@ body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:
 .editor-direction-marker{fill:#ffd343;stroke:#102a43;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
 .editor-object.selected .editor-direction-marker{fill:#fff1a8}
 .editor-drawing-area{fill:rgba(255,211,67,.18);stroke:#ffd343;stroke-width:2;stroke-dasharray:7 4;vector-effect:non-scaling-stroke}
+.editor-object-lamp circle{fill:#f2b51f;stroke:#28343c;stroke-width:2;vector-effect:non-scaling-stroke}
+.editor-object-lamp.selected circle{fill:#ffe08a;stroke:#102a43;stroke-width:2.5}
+.editor-lamp-cross{stroke:#28343c;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.editor-lamp-core{fill:#fff7d0!important;stroke:#28343c;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+.editor-drawing-point{fill:rgba(242,181,31,.35);stroke:#ffd343;stroke-width:3;stroke-dasharray:5 3;vector-effect:non-scaling-stroke}
 .editor-object-layer{pointer-events:auto}
 .editor-object-layer .editor-object,.editor-object-layer .editor-infrastructure{pointer-events:all}
 .editor-add-tools select{font-weight:700}
