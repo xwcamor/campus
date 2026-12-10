@@ -18,6 +18,13 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
    ```
 3. Abre la dirección local que muestre Vite, normalmente http://localhost:5173.
 
+## Mundo virtual ampliado
+
+- La escala horizontal del mundo 3D se amplió para dar más presencia al campus; sigue siendo una escala gráfica y no equivale a metros.
+- El terreno que continúa más allá del croquis es provisional y no representa edificios ni ubicaciones reales.
+- El botón **Ir a PF** lleva al jugador a un punto despejado junto a las aulas prefabricadas.
+- El pabellón modular de referencia académica se adapta a la huella AUL-01; su geometría y ubicación final requieren contraste con fotografías o medidas.
+
 ## Estructura del proyecto
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
