@@ -16,19 +16,33 @@
       "shape": [
         [
           "r",
-          1815,
-          190,
-          130,
-          76
+          1760,
+          263,
+          51,
+          75
+        ],
+        [
+          "r",
+          1818,
+          263,
+          51,
+          75
+        ],
+        [
+          "r",
+          1875,
+          263,
+          54,
+          75
         ]
       ],
       "svgBounds": {
-        "x": 1815,
-        "y": 190,
-        "width": 130,
-        "height": 76,
-        "centerX": 1880,
-        "centerY": 228
+        "x": 1760,
+        "y": 263,
+        "width": 169,
+        "height": 75,
+        "centerX": 1844.5,
+        "centerY": 300.5
       },
       "sections": [
         "SEC-NORESTE"
@@ -43,19 +57,33 @@
       "shape": [
         [
           "r",
-          1815,
-          273,
-          130,
+          1760,
+          345,
+          51,
+          76
+        ],
+        [
+          "r",
+          1818,
+          345,
+          51,
+          76
+        ],
+        [
+          "r",
+          1875,
+          345,
+          54,
           76
         ]
       ],
       "svgBounds": {
-        "x": 1815,
-        "y": 273,
-        "width": 130,
+        "x": 1760,
+        "y": 345,
+        "width": 169,
         "height": 76,
-        "centerX": 1880,
-        "centerY": 311
+        "centerX": 1844.5,
+        "centerY": 383
       },
       "sections": [
         "SEC-NORESTE"
@@ -70,19 +98,33 @@
       "shape": [
         [
           "r",
-          1815,
-          356,
-          130,
+          1760,
+          428,
+          51,
+          82
+        ],
+        [
+          "r",
+          1818,
+          428,
+          51,
+          82
+        ],
+        [
+          "r",
+          1875,
+          428,
+          54,
           82
         ]
       ],
       "svgBounds": {
-        "x": 1815,
-        "y": 356,
-        "width": 130,
+        "x": 1760,
+        "y": 428,
+        "width": 169,
         "height": 82,
-        "centerX": 1880,
-        "centerY": 397
+        "centerX": 1844.5,
+        "centerY": 469
       },
       "sections": [
         "SEC-NORESTE"
@@ -97,16 +139,16 @@
       "shape": [
         [
           "p",
-          "1764,438 1945,438 1945,553 1764,553"
+          "1755,515 1940,515 1940,580 1755,580"
         ]
       ],
       "svgBounds": {
-        "x": 1764,
-        "y": 438,
-        "width": 181,
-        "height": 115,
-        "centerX": 1854.5,
-        "centerY": 495.5
+        "x": 1755,
+        "y": 515,
+        "width": 185,
+        "height": 65,
+        "centerX": 1847.5,
+        "centerY": 547.5
       },
       "sections": [
         "SEC-NORESTE"
@@ -121,19 +163,19 @@
       "shape": [
         [
           "r",
-          245,
-          1115,
-          355,
-          165
+          320,
+          1145,
+          320,
+          160
         ]
       ],
       "svgBounds": {
-        "x": 245,
-        "y": 1115,
-        "width": 355,
-        "height": 165,
-        "centerX": 422.5,
-        "centerY": 1197.5
+        "x": 320,
+        "y": 1145,
+        "width": 320,
+        "height": 160,
+        "centerX": 480,
+        "centerY": 1225
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -148,47 +190,40 @@
       "shape": [
         [
           "r",
-          1000,
-          600,
-          96,
-          50
+          1034,
+          612,
+          84,
+          48
         ],
         [
           "r",
-          1000,
-          659,
-          96,
-          50
+          1034,
+          670,
+          84,
+          48
         ],
         [
           "r",
-          1000,
-          718,
-          96,
-          50
+          1034,
+          728,
+          84,
+          48
         ],
         [
           "r",
-          1000,
-          777,
-          96,
-          50
-        ],
-        [
-          "r",
-          1000,
-          836,
-          96,
-          50
+          1034,
+          786,
+          84,
+          48
         ]
       ],
       "svgBounds": {
-        "x": 1000,
-        "y": 600,
-        "width": 96,
-        "height": 286,
-        "centerX": 1048,
-        "centerY": 743
+        "x": 1034,
+        "y": 612,
+        "width": 84,
+        "height": 222,
+        "centerX": 1076,
+        "centerY": 723
       },
       "sections": [
         "SEC-CENTRAL-DEPORTES"
@@ -203,19 +238,19 @@
       "shape": [
         [
           "r",
-          710,
-          718,
+          712,
+          735,
           274,
-          344
+          329
         ]
       ],
       "svgBounds": {
-        "x": 710,
-        "y": 718,
+        "x": 712,
+        "y": 735,
         "width": 274,
-        "height": 344,
-        "centerX": 847,
-        "centerY": 890
+        "height": 329,
+        "centerX": 849,
+        "centerY": 899.5
       },
       "sections": [
         "SEC-CENTRAL-DEPORTES"
@@ -230,19 +265,19 @@
       "shape": [
         [
           "r",
-          710,
-          600,
-          274,
-          112
+          708,
+          612,
+          278,
+          103
         ]
       ],
       "svgBounds": {
-        "x": 710,
-        "y": 600,
-        "width": 274,
-        "height": 112,
+        "x": 708,
+        "y": 612,
+        "width": 278,
+        "height": 103,
         "centerX": 847,
-        "centerY": 656
+        "centerY": 663.5
       },
       "sections": [
         "SEC-CENTRAL-DEPORTES"
@@ -257,19 +292,26 @@
       "shape": [
         [
           "r",
-          585,
-          127,
-          235,
-          119
+          427,
+          181,
+          165,
+          78
+        ],
+        [
+          "r",
+          420,
+          274,
+          175,
+          67
         ]
       ],
       "svgBounds": {
-        "x": 585,
-        "y": 127,
-        "width": 235,
-        "height": 119,
-        "centerX": 702.5,
-        "centerY": 186.5
+        "x": 420,
+        "y": 181,
+        "width": 175,
+        "height": 160,
+        "centerX": 507.5,
+        "centerY": 261
       },
       "sections": [
         "SEC-NORTE"
@@ -284,19 +326,26 @@
       "shape": [
         [
           "r",
-          585,
-          274,
-          235,
-          117
+          427,
+          378,
+          165,
+          78
+        ],
+        [
+          "r",
+          420,
+          470,
+          175,
+          68
         ]
       ],
       "svgBounds": {
-        "x": 585,
-        "y": 274,
-        "width": 235,
-        "height": 117,
-        "centerX": 702.5,
-        "centerY": 332.5
+        "x": 420,
+        "y": 378,
+        "width": 175,
+        "height": 160,
+        "centerX": 507.5,
+        "centerY": 458
       },
       "sections": [
         "SEC-NORTE"
@@ -311,19 +360,26 @@
       "shape": [
         [
           "r",
-          860,
-          127,
-          240,
-          119
+          626,
+          181,
+          170,
+          78
+        ],
+        [
+          "r",
+          619,
+          274,
+          181,
+          67
         ]
       ],
       "svgBounds": {
-        "x": 860,
-        "y": 127,
-        "width": 240,
-        "height": 119,
-        "centerX": 980,
-        "centerY": 186.5
+        "x": 619,
+        "y": 181,
+        "width": 181,
+        "height": 160,
+        "centerX": 709.5,
+        "centerY": 261
       },
       "sections": [
         "SEC-NORTE"
@@ -338,19 +394,26 @@
       "shape": [
         [
           "r",
-          860,
-          274,
-          240,
-          117
+          626,
+          378,
+          170,
+          78
+        ],
+        [
+          "r",
+          619,
+          470,
+          181,
+          68
         ]
       ],
       "svgBounds": {
-        "x": 860,
-        "y": 274,
-        "width": 240,
-        "height": 117,
-        "centerX": 980,
-        "centerY": 332.5
+        "x": 619,
+        "y": 378,
+        "width": 181,
+        "height": 160,
+        "centerX": 709.5,
+        "centerY": 458
       },
       "sections": [
         "SEC-NORTE"
@@ -365,19 +428,26 @@
       "shape": [
         [
           "r",
-          1150,
-          127,
-          250,
-          119
+          825,
+          181,
+          171,
+          78
+        ],
+        [
+          "r",
+          818,
+          274,
+          183,
+          67
         ]
       ],
       "svgBounds": {
-        "x": 1150,
-        "y": 127,
-        "width": 250,
-        "height": 119,
-        "centerX": 1275,
-        "centerY": 186.5
+        "x": 818,
+        "y": 181,
+        "width": 183,
+        "height": 160,
+        "centerX": 909.5,
+        "centerY": 261
       },
       "sections": [
         "SEC-NORTE"
@@ -392,19 +462,26 @@
       "shape": [
         [
           "r",
-          1150,
-          274,
-          250,
-          117
+          825,
+          378,
+          171,
+          78
+        ],
+        [
+          "r",
+          818,
+          470,
+          183,
+          68
         ]
       ],
       "svgBounds": {
-        "x": 1150,
-        "y": 274,
-        "width": 250,
-        "height": 117,
-        "centerX": 1275,
-        "centerY": 332.5
+        "x": 818,
+        "y": 378,
+        "width": 183,
+        "height": 160,
+        "centerX": 909.5,
+        "centerY": 458
       },
       "sections": [
         "SEC-NORTE"
@@ -419,19 +496,26 @@
       "shape": [
         [
           "r",
-          1440,
-          127,
-          240,
-          119
+          1028,
+          181,
+          172,
+          78
+        ],
+        [
+          "r",
+          1021,
+          274,
+          182,
+          67
         ]
       ],
       "svgBounds": {
-        "x": 1440,
-        "y": 127,
-        "width": 240,
-        "height": 119,
-        "centerX": 1560,
-        "centerY": 186.5
+        "x": 1021,
+        "y": 181,
+        "width": 182,
+        "height": 160,
+        "centerX": 1112,
+        "centerY": 261
       },
       "sections": [
         "SEC-NORTE"
@@ -446,19 +530,26 @@
       "shape": [
         [
           "r",
-          1440,
-          274,
-          240,
-          117
+          1028,
+          378,
+          172,
+          78
+        ],
+        [
+          "r",
+          1021,
+          470,
+          182,
+          68
         ]
       ],
       "svgBounds": {
-        "x": 1440,
-        "y": 274,
-        "width": 240,
-        "height": 117,
-        "centerX": 1560,
-        "centerY": 332.5
+        "x": 1021,
+        "y": 378,
+        "width": 182,
+        "height": 160,
+        "centerX": 1112,
+        "centerY": 458
       },
       "sections": [
         "SEC-NORTE"
@@ -473,19 +564,19 @@
       "shape": [
         [
           "r",
-          1390,
-          600,
-          320,
-          112
+          1174,
+          615,
+          189,
+          98
         ]
       ],
       "svgBounds": {
-        "x": 1390,
-        "y": 600,
-        "width": 320,
-        "height": 112,
-        "centerX": 1550,
-        "centerY": 656
+        "x": 1174,
+        "y": 615,
+        "width": 189,
+        "height": 98,
+        "centerX": 1268.5,
+        "centerY": 664
       },
       "sections": [
         "SEC-NORESTE"
@@ -500,47 +591,47 @@
       "shape": [
         [
           "r",
-          145,
-          135,
-          92,
-          51
+          178,
+          205,
+          89,
+          68
         ],
         [
           "r",
-          145,
-          207,
-          92,
-          51
+          178,
+          287,
+          89,
+          66
         ],
         [
           "r",
-          145,
-          279,
-          92,
-          51
+          178,
+          369,
+          89,
+          66
         ],
         [
           "r",
-          145,
-          351,
-          92,
-          51
+          178,
+          450,
+          89,
+          65
         ],
         [
           "r",
-          145,
-          423,
-          92,
-          51
+          178,
+          514,
+          89,
+          22
         ]
       ],
       "svgBounds": {
-        "x": 145,
-        "y": 135,
-        "width": 92,
-        "height": 339,
-        "centerX": 191,
-        "centerY": 304.5
+        "x": 178,
+        "y": 205,
+        "width": 89,
+        "height": 331,
+        "centerX": 222.5,
+        "centerY": 370.5
       },
       "sections": [
         "SEC-NORTE"
@@ -555,19 +646,26 @@
       "shape": [
         [
           "r",
-          432,
+          482,
           610,
-          92,
-          185
+          95,
+          200
+        ],
+        [
+          "r",
+          487,
+          616,
+          85,
+          178
         ]
       ],
       "svgBounds": {
-        "x": 432,
+        "x": 482,
         "y": 610,
-        "width": 92,
-        "height": 185,
-        "centerX": 478,
-        "centerY": 702.5
+        "width": 95,
+        "height": 200,
+        "centerX": 529.5,
+        "centerY": 710
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -582,19 +680,19 @@
       "shape": [
         [
           "r",
-          110,
-          600,
-          300,
-          220
+          162,
+          611,
+          270,
+          207
         ]
       ],
       "svgBounds": {
-        "x": 110,
-        "y": 600,
-        "width": 300,
-        "height": 220,
-        "centerX": 260,
-        "centerY": 710
+        "x": 162,
+        "y": 611,
+        "width": 270,
+        "height": 207,
+        "centerX": 297,
+        "centerY": 714.5
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -609,19 +707,19 @@
       "shape": [
         [
           "r",
-          286,
-          258,
-          115,
-          120
+          307,
+          361,
+          98,
+          69
         ]
       ],
       "svgBounds": {
-        "x": 286,
-        "y": 258,
-        "width": 115,
-        "height": 120,
-        "centerX": 343.5,
-        "centerY": 318
+        "x": 307,
+        "y": 361,
+        "width": 98,
+        "height": 69,
+        "centerX": 356,
+        "centerY": 395.5
       },
       "sections": [
         "SEC-NORTE"
@@ -636,26 +734,26 @@
       "shape": [
         [
           "r",
-          282,
-          130,
-          125,
-          65
+          300,
+          185,
+          104,
+          77
         ],
         [
           "r",
-          289,
-          211,
-          70,
-          32
+          311,
+          280,
+          66,
+          43
         ]
       ],
       "svgBounds": {
-        "x": 282,
-        "y": 130,
-        "width": 125,
-        "height": 113,
-        "centerX": 344.5,
-        "centerY": 186.5
+        "x": 300,
+        "y": 185,
+        "width": 104,
+        "height": 138,
+        "centerX": 352,
+        "centerY": 254
       },
       "sections": [
         "SEC-NORTE"
@@ -670,16 +768,16 @@
       "shape": [
         [
           "p",
-          "125,827 407,827 407,1055 145,1055 125,1005"
+          "166,827 408,827 408,1057 166,1057"
         ]
       ],
       "svgBounds": {
-        "x": 125,
+        "x": 166,
         "y": 827,
-        "width": 282,
-        "height": 228,
-        "centerX": 266,
-        "centerY": 941
+        "width": 242,
+        "height": 230,
+        "centerX": 287,
+        "centerY": 942
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -694,19 +792,19 @@
       "shape": [
         [
           "c",
-          96,
-          785,
+          95,
+          780,
           9,
           "entry"
         ]
       ],
       "svgBounds": {
-        "x": 87,
-        "y": 776,
+        "x": 86,
+        "y": 771,
         "width": 18,
         "height": 18,
-        "centerX": 96,
-        "centerY": 785
+        "centerX": 95,
+        "centerY": 780
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -721,19 +819,19 @@
       "shape": [
         [
           "r",
-          235,
-          875,
-          165,
-          126
+          260,
+          874,
+          187,
+          122
         ]
       ],
       "svgBounds": {
-        "x": 235,
-        "y": 875,
-        "width": 165,
-        "height": 126,
-        "centerX": 317.5,
-        "centerY": 938
+        "x": 260,
+        "y": 874,
+        "width": 187,
+        "height": 122,
+        "centerX": 353.5,
+        "centerY": 935
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -748,19 +846,19 @@
       "shape": [
         [
           "r",
-          260,
-          1005,
-          260,
-          50
+          314,
+          1000,
+          229,
+          54
         ]
       ],
       "svgBounds": {
-        "x": 260,
-        "y": 1005,
-        "width": 260,
-        "height": 50,
-        "centerX": 390,
-        "centerY": 1030
+        "x": 314,
+        "y": 1000,
+        "width": 229,
+        "height": 54,
+        "centerX": 428.5,
+        "centerY": 1027
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -775,19 +873,19 @@
       "shape": [
         [
           "r",
-          530,
-          850,
-          155,
-          200
+          585,
+          846,
+          128,
+          204
         ]
       ],
       "svgBounds": {
-        "x": 530,
-        "y": 850,
-        "width": 155,
-        "height": 200,
-        "centerX": 607.5,
-        "centerY": 950
+        "x": 585,
+        "y": 846,
+        "width": 128,
+        "height": 204,
+        "centerX": 649,
+        "centerY": 948
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -802,19 +900,19 @@
       "shape": [
         [
           "r",
-          548,
-          875,
-          120,
-          65
+          584,
+          846,
+          128,
+          58
         ]
       ],
       "svgBounds": {
-        "x": 548,
-        "y": 875,
-        "width": 120,
-        "height": 65,
-        "centerX": 608,
-        "centerY": 907.5
+        "x": 584,
+        "y": 846,
+        "width": 128,
+        "height": 58,
+        "centerX": 648,
+        "centerY": 875
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -829,33 +927,33 @@
       "shape": [
         [
           "r",
-          680,
+          714,
           860,
-          24,
-          36
+          25,
+          38
         ],
         [
           "r",
-          680,
-          910,
-          24,
-          36
+          714,
+          915,
+          25,
+          38
         ],
         [
           "r",
-          680,
-          960,
-          24,
-          36
+          714,
+          970,
+          25,
+          38
         ]
       ],
       "svgBounds": {
-        "x": 680,
+        "x": 714,
         "y": 860,
-        "width": 24,
-        "height": 136,
-        "centerX": 692,
-        "centerY": 928
+        "width": 25,
+        "height": 148,
+        "centerX": 726.5,
+        "centerY": 934
       },
       "sections": [
         "SEC-OESTE-SERVICIOS"
@@ -870,19 +968,19 @@
       "shape": [
         [
           "r",
-          1000,
-          895,
-          100,
-          135
+          1575,
+          750,
+          108,
+          103
         ]
       ],
       "svgBounds": {
-        "x": 1000,
-        "y": 895,
-        "width": 100,
-        "height": 135,
-        "centerX": 1050,
-        "centerY": 962.5
+        "x": 1575,
+        "y": 750,
+        "width": 108,
+        "height": 103,
+        "centerX": 1629,
+        "centerY": 801.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -897,19 +995,19 @@
       "shape": [
         [
           "r",
-          1160,
-          600,
-          180,
-          120
+          1174,
+          730,
+          189,
+          121
         ]
       ],
       "svgBounds": {
-        "x": 1160,
-        "y": 600,
-        "width": 180,
-        "height": 120,
-        "centerX": 1250,
-        "centerY": 660
+        "x": 1174,
+        "y": 730,
+        "width": 189,
+        "height": 121,
+        "centerX": 1268.5,
+        "centerY": 790.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -924,19 +1022,19 @@
       "shape": [
         [
           "r",
-          1160,
-          735,
-          180,
-          130
+          1174,
+          899,
+          189,
+          160
         ]
       ],
       "svgBounds": {
-        "x": 1160,
-        "y": 735,
-        "width": 180,
-        "height": 130,
-        "centerX": 1250,
-        "centerY": 800
+        "x": 1174,
+        "y": 899,
+        "width": 189,
+        "height": 160,
+        "centerX": 1268.5,
+        "centerY": 979
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -951,19 +1049,19 @@
       "shape": [
         [
           "r",
-          1160,
-          895,
-          180,
-          145
+          1393,
+          615,
+          294,
+          111
         ]
       ],
       "svgBounds": {
-        "x": 1160,
-        "y": 895,
-        "width": 180,
-        "height": 145,
-        "centerX": 1250,
-        "centerY": 967.5
+        "x": 1393,
+        "y": 615,
+        "width": 294,
+        "height": 111,
+        "centerX": 1540,
+        "centerY": 670.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -978,26 +1076,26 @@
       "shape": [
         [
           "r",
-          1390,
-          895,
-          250,
-          145
+          1402,
+          900,
+          105,
+          151
         ],
         [
           "r",
-          1645,
-          905,
-          48,
-          135
+          1510,
+          900,
+          139,
+          151
         ]
       ],
       "svgBounds": {
-        "x": 1390,
-        "y": 895,
-        "width": 303,
-        "height": 145,
-        "centerX": 1541.5,
-        "centerY": 967.5
+        "x": 1402,
+        "y": 900,
+        "width": 247,
+        "height": 151,
+        "centerX": 1525.5,
+        "centerY": 975.5
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1012,26 +1110,26 @@
       "shape": [
         [
           "r",
-          1750,
-          600,
-          185,
-          165
+          1758,
+          612,
+          179,
+          174
         ],
         [
           "r",
-          1750,
-          785,
-          185,
-          245
+          1758,
+          800,
+          179,
+          254
         ]
       ],
       "svgBounds": {
-        "x": 1750,
-        "y": 600,
-        "width": 185,
-        "height": 430,
-        "centerX": 1842.5,
-        "centerY": 815
+        "x": 1758,
+        "y": 612,
+        "width": 179,
+        "height": 442,
+        "centerX": 1847.5,
+        "centerY": 833
       },
       "sections": [
         "SEC-ESTE-TALLERES"
@@ -1046,26 +1144,26 @@
       "shape": [
         [
           "r",
-          630,
-          1110,
-          155,
-          75
+          674,
+          1150,
+          114,
+          67
         ],
         [
           "r",
-          630,
-          1205,
-          155,
+          674,
+          1226,
+          114,
           75
         ]
       ],
       "svgBounds": {
-        "x": 630,
-        "y": 1110,
-        "width": 155,
-        "height": 170,
-        "centerX": 707.5,
-        "centerY": 1195
+        "x": 674,
+        "y": 1150,
+        "width": 114,
+        "height": 151,
+        "centerX": 731,
+        "centerY": 1225.5
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1080,19 +1178,19 @@
       "shape": [
         [
           "r",
-          1490,
-          1110,
-          430,
-          175
+          1450,
+          1150,
+          475,
+          153
         ]
       ],
       "svgBounds": {
-        "x": 1490,
-        "y": 1110,
-        "width": 430,
-        "height": 175,
-        "centerX": 1705,
-        "centerY": 1197.5
+        "x": 1450,
+        "y": 1150,
+        "width": 475,
+        "height": 153,
+        "centerX": 1687.5,
+        "centerY": 1226.5
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1107,16 +1205,16 @@
       "shape": [
         [
           "p",
-          "280,300 355,295 505,345 500,495 450,520 300,500"
+          "298,431 343,431 371,449 349,482 301,485 281,459"
         ]
       ],
       "svgBounds": {
-        "x": 280,
-        "y": 295,
-        "width": 225,
-        "height": 225,
-        "centerX": 392.5,
-        "centerY": 407.5
+        "x": 281,
+        "y": 431,
+        "width": 90,
+        "height": 54,
+        "centerX": 326,
+        "centerY": 458
       },
       "sections": [
         "SEC-NORTE"
@@ -1131,26 +1229,26 @@
       "shape": [
         [
           "r",
-          405,
-          600,
-          100,
-          220
+          602,
+          612,
+          82,
+          205
         ],
         [
           "r",
-          535,
-          600,
-          145,
-          220
+          538,
+          612,
+          52,
+          205
         ]
       ],
       "svgBounds": {
-        "x": 405,
-        "y": 600,
-        "width": 275,
-        "height": 220,
-        "centerX": 542.5,
-        "centerY": 710
+        "x": 538,
+        "y": 612,
+        "width": 146,
+        "height": 205,
+        "centerX": 611,
+        "centerY": 714.5
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1165,16 +1263,16 @@
       "shape": [
         [
           "p",
-          "1390,748 1708,748 1708,875 1390,875"
+          "1394,738 1490,738 1538,756 1610,738 1688,748 1688,880 1394,880"
         ]
       ],
       "svgBounds": {
-        "x": 1390,
-        "y": 748,
-        "width": 318,
-        "height": 127,
-        "centerX": 1549,
-        "centerY": 811.5
+        "x": 1394,
+        "y": 738,
+        "width": 294,
+        "height": 142,
+        "centerX": 1541,
+        "centerY": 809
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1215,19 +1313,19 @@
       "shape": [
         [
           "r",
-          1390,
-          713,
-          320,
-          31
+          1386,
+          725,
+          305,
+          24
         ]
       ],
       "svgBounds": {
-        "x": 1390,
-        "y": 713,
-        "width": 320,
-        "height": 31,
-        "centerX": 1550,
-        "centerY": 728.5
+        "x": 1386,
+        "y": 725,
+        "width": 305,
+        "height": 24,
+        "centerX": 1538.5,
+        "centerY": 737
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1243,18 +1341,18 @@
         [
           "r",
           1390,
-          878,
-          320,
-          165
+          883,
+          304,
+          172
         ]
       ],
       "svgBounds": {
         "x": 1390,
-        "y": 878,
-        "width": 320,
-        "height": 165,
-        "centerX": 1550,
-        "centerY": 960.5
+        "y": 883,
+        "width": 304,
+        "height": 172,
+        "centerX": 1542,
+        "centerY": 969
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1269,19 +1367,19 @@
       "shape": [
         [
           "r",
-          1338,
+          1335,
           885,
-          32,
-          158
+          34,
+          164
         ]
       ],
       "svgBounds": {
-        "x": 1338,
+        "x": 1335,
         "y": 885,
-        "width": 32,
-        "height": 158,
-        "centerX": 1354,
-        "centerY": 964
+        "width": 34,
+        "height": 164,
+        "centerX": 1352,
+        "centerY": 967
       },
       "sections": [
         "SEC-VERDE-PATIOS"
@@ -1308,26 +1406,19 @@
       "shape": [
         [
           "r",
-          1780,
-          112,
-          155,
-          67
-        ],
-        [
-          "r",
-          1885,
-          145,
-          50,
-          38
+          1750,
+          172,
+          180,
+          90
         ]
       ],
       "svgBounds": {
-        "x": 1780,
-        "y": 112,
-        "width": 155,
-        "height": 71,
-        "centerX": 1857.5,
-        "centerY": 147.5
+        "x": 1750,
+        "y": 172,
+        "width": 180,
+        "height": 90,
+        "centerX": 1840,
+        "centerY": 217
       },
       "sections": [
         "SEC-NORESTE"
@@ -1342,19 +1433,19 @@
       "shape": [
         [
           "r",
-          130,
-          1165,
-          112,
-          120
+          174,
+          1167,
+          153,
+          133
         ]
       ],
       "svgBounds": {
-        "x": 130,
-        "y": 1165,
-        "width": 112,
-        "height": 120,
-        "centerX": 186,
-        "centerY": 1225
+        "x": 174,
+        "y": 1167,
+        "width": 153,
+        "height": 133,
+        "centerX": 250.5,
+        "centerY": 1233.5
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1369,19 +1460,19 @@
       "shape": [
         [
           "r",
-          815,
-          1110,
-          190,
-          175
+          848,
+          1151,
+          146,
+          154
         ]
       ],
       "svgBounds": {
-        "x": 815,
-        "y": 1110,
-        "width": 190,
-        "height": 175,
-        "centerX": 910,
-        "centerY": 1197.5
+        "x": 848,
+        "y": 1151,
+        "width": 146,
+        "height": 154,
+        "centerX": 921,
+        "centerY": 1228
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1396,26 +1487,33 @@
       "shape": [
         [
           "r",
-          1015,
-          1110,
-          125,
-          78
+          1019,
+          1150,
+          82,
+          63
         ],
         [
           "r",
-          1015,
-          1196,
-          125,
-          84
+          1019,
+          1221,
+          82,
+          75
+        ],
+        [
+          "r",
+          1107,
+          1150,
+          30,
+          146
         ]
       ],
       "svgBounds": {
-        "x": 1015,
-        "y": 1110,
-        "width": 125,
-        "height": 170,
-        "centerX": 1077.5,
-        "centerY": 1195
+        "x": 1019,
+        "y": 1150,
+        "width": 118,
+        "height": 146,
+        "centerX": 1078,
+        "centerY": 1223
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1430,19 +1528,19 @@
       "shape": [
         [
           "r",
-          1160,
-          1110,
-          205,
-          165
+          1175,
+          1151,
+          202,
+          152
         ]
       ],
       "svgBounds": {
-        "x": 1160,
-        "y": 1110,
-        "width": 205,
-        "height": 165,
-        "centerX": 1262.5,
-        "centerY": 1192.5
+        "x": 1175,
+        "y": 1151,
+        "width": 202,
+        "height": 152,
+        "centerX": 1276,
+        "centerY": 1227
       },
       "sections": [
         "SEC-SUR-TALLERES"
@@ -1457,19 +1555,19 @@
       "shape": [
         [
           "r",
-          1375,
-          1130,
-          105,
-          125
+          1378,
+          1170,
+          90,
+          118
         ]
       ],
       "svgBounds": {
-        "x": 1375,
-        "y": 1130,
-        "width": 105,
-        "height": 125,
-        "centerX": 1427.5,
-        "centerY": 1192.5
+        "x": 1378,
+        "y": 1170,
+        "width": 90,
+        "height": 118,
+        "centerX": 1423,
+        "centerY": 1229
       },
       "sections": [
         "SEC-SUR-TALLERES"
