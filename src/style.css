@@ -200,3 +200,13 @@ body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:
 }
 #walk-pad #walk-gate,#walk-pad #walk-vehicle-gate{width:auto;min-width:124px;height:34px;font-size:11px;background:#355d7e}
 @media(max-width:900px){#walk-pad #walk-gate,#walk-pad #walk-vehicle-gate{min-width:124px}}
+
+
+/* Editor de croquis: imagen completa, sin recorte ni máscara exterior. */
+#croquis-svg{background:#dbe5ec}
+#croquis-svg image{pointer-events:none}
+.editor-element-bounds{white-space:pre-line;padding:8px;border-radius:7px;background:#0a2238;color:#a9c9e2;font-size:11px;line-height:1.5}
+.editor-properties[hidden],#editor-element-properties[hidden]{display:none!important}
+#editor-import-file{display:none}
+.editor-toolbar-actions button{white-space:nowrap}
+@media(max-width:900px){.editor-toolbar-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
