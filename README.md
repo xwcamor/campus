@@ -116,3 +116,9 @@ El único recurso de imagen que debe existir para el visor es el archivo final d
 - Avenidas y calles exteriores: gris asfalto. Aceras exteriores: amarillo-naranja `#f2b51f`, también en las cuatro superficies poligonales.
 - Muros perimetrales: azul SENATI. Superficies peatonales interiores y patios: beige. Circulación vehicular interior: gris.
 - El tráfico exterior usa ocho trayectorias (dos por avenida) y 24 vehículos, en grupos de tres por carril con velocidad uniforme y separación estable. El frente de cada vehículo se orienta según la dirección de avance.
+
+
+## Editor del croquis
+- La referencia del editor es la imagen completa `public/data/croquis-v2.webp` en un lienzo exacto de 2048 × 1462, sin máscaras que tapen las avenidas exteriores.
+- El editor muestra las huellas de edificios/áreas y la infraestructura; al seleccionar una entidad aparecen sus propiedades.
+- Se puede importar un `campus.json` local. Se valida la dimensión de referencia y los identificadores; el archivo importado queda en la sesión del editor hasta exportarlo.
