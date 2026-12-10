@@ -56,6 +56,7 @@ const matGreen = new THREE.MeshStandardMaterial({ color: 0x70a66b, roughness: 1 
 const matTurf = new THREE.MeshStandardMaterial({ color: 0x318d4f, roughness: 1 });
 const matCourt = new THREE.MeshStandardMaterial({ color: 0x969d9f, roughness: 0.96 });
 const matPaving = new THREE.MeshStandardMaterial({ color: 0xb8b7ae, roughness: 0.96 });
+const matSidewalkExterior = new THREE.MeshStandardMaterial({ color: 0xf39a23, roughness: 0.96 });
 const matStone = new THREE.MeshStandardMaterial({ color: 0x76756f, roughness: 0.98 });
 const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: true, opacity: 0.96 });
 const matFencePost = new THREE.MeshStandardMaterial({ color: 0x2b353a, metalness: 0.55, roughness: 0.56 });
@@ -498,7 +499,7 @@ function addExteriorAsphaltRing(items=[]){
 function addSidewalk(x1,y1,x2,y2,width=0.58) {
   const a=world(x1,y1), b=world(x2,y2), dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz);
   if(len<0.1)return;
-  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(width,0.06,len),matPaving);
+  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(width,0.06,len),matSidewalkExterior);
   sidewalk.name='Acera exterior · Av. Pablo de Olavide';
   sidewalk.position.set((a.x+b.x)/2,0.045,(a.z+b.z)/2);
   sidewalk.rotation.y=Math.atan2(dx,dz);
