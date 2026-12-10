@@ -192,7 +192,6 @@ export function createModularPavilion(THREE, options = {}) {
       for(const z of[-D-.5,D+.5])R(2,'blue',-.5,L+.5,H,H+.2,z-.06,z+.06);
       for(const x of[-.5,L+.5])R(2,'blue',x-.06,x+.06,H,H+.2,-D-.5,D+.5);
       for(let x=0;x<L;x+=.6)R(2,'roof',x,x+.05,H+.15,H+.2,-D-.5,D+.5);
-      label(1,'PABELLÓN MODULAR',L/2,1.9,-D-.08,Math.PI,5.2,.42,'#1646a0');
     }
   }
   floor(0);floor(1);
@@ -210,6 +209,79 @@ export function createModularPavilion(THREE, options = {}) {
   bayStairs(49,55);
   rail(0,-2.4,0,-CW);
   rail(0,L,L+2.4,-CW);
+
+  // Aires acondicionados adaptados de js/04e-aires.js del proyecto alumno.
+  // Se instancian por piso: dos unidades interiores y dos condensadoras por aula.
+  const indoorBodyMat=material(0xf4f6f7,.35,.08);
+  const indoorOutletMat=material(0x35414a,.55);
+  const outdoorBodyMat=material(0xdde2e7,.48,.3);
+  const outdoorGrilleMat=material(0x555e67,.62,.28);
+  const outdoorRingMat=material(0xe0e4e8,.5,.35);
+  const ledMat=new THREE.MeshBasicMaterial({color:0x39dca0});
+  const movedBox=(w,h,d,x=0,y=0,z=0)=>{
+    const geometry=new THREE.BoxGeometry(w,h,d);
+    geometry.translate(x,y,z);
+    return geometry;
+  };
+  const fanDisc=new THREE.CircleGeometry(.19,18);
+  fanDisc.rotateY(Math.PI/2);fanDisc.translate(.146,0,0);
+  const fanRing=new THREE.TorusGeometry(.22,.012,6,20);
+  fanRing.rotateY(Math.PI/2);fanRing.translate(.148,0,0);
+  const fanSpokeA=movedBox(.012,.40,.018,.151,0,0);
+  const fanSpokeB=movedBox(.012,.018,.40,.151,0,0);
+  const outdoorFront=new THREE.PlaneGeometry(.8,.52);
+  outdoorFront.rotateY(Math.PI/2);outdoorFront.translate(.143,0,0);
+  const indoorBody=movedBox(.92,.27,.2);
+  const indoorOutlet=movedBox(.82,.026,.018,0,-.105,.11);
+  const indoorLed=movedBox(.035,.018,.012,.31,.035,.111);
+  const outdoorCase=movedBox(.27,.56,.84);
+  const outdoorFootA=movedBox(.30,.045,.055,0,-.305,-.27);
+  const outdoorFootB=movedBox(.30,.045,.055,0,-.305,.27);
+  const addInstances=(parent,geometry,mat,placements,name)=>{
+    if(!placements.length)return;
+    const mesh=new THREE.InstancedMesh(geometry,mat,placements.length);
+    const dummy=new THREE.Object3D();
+    placements.forEach(([x,y,z,ry],index)=>{
+      dummy.position.set(x,y,z);dummy.rotation.set(0,ry,0);dummy.updateMatrix();
+      mesh.setMatrixAt(index,dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate=true;
+    mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
+    mesh.name=name;parent.add(mesh);
+  };
+  for(const f of[0,1]){
+    const indoor=[],outdoor=[];
+    for(const r of rooms.filter(item=>item.f===f)){
+      const dir=Math.sign(r.X(1)-r.X(0));
+      for(const v of[1.8,4.2])indoor.push([r.X(.062),2.31,r.Z(v),dir>0?0:Math.PI]);
+      for(const u of[1.7,3.8])outdoor.push([r.X(u),2.45,r.s*(D+.07),-r.s*Math.PI/2]);
+    }
+    addInstances(floors[f],indoorBody,indoorBodyMat,indoor,'Aires split interiores · '+(f+1));
+    addInstances(floors[f],indoorOutlet,indoorOutletMat,indoor,'Salidas de aire · '+(f+1));
+    addInstances(floors[f],indoorLed,ledMat,indoor,'Indicadores de aire · '+(f+1));
+    addInstances(floors[f],outdoorCase,outdoorBodyMat,outdoor,'Condensadoras de aire · '+(f+1));
+    addInstances(floors[f],outdoorFront,outdoorGrilleMat,outdoor,'Rejillas de condensadoras · '+(f+1));
+    addInstances(floors[f],fanDisc,outdoorGrilleMat,outdoor,'Ventiladores de condensadoras · '+(f+1));
+    addInstances(floors[f],fanRing,outdoorRingMat,outdoor,'Aros de ventiladores · '+(f+1));
+    addInstances(floors[f],fanSpokeA,outdoorRingMat,outdoor,'Aspas verticales · '+(f+1));
+    addInstances(floors[f],fanSpokeB,outdoorRingMat,outdoor,'Aspas horizontales · '+(f+1));
+    addInstances(floors[f],outdoorFootA,outdoorRingMat,outdoor,'Soportes de condensadoras · '+(f+1));
+    addInstances(floors[f],outdoorFootB,outdoorRingMat,outdoor,'Soportes de condensadoras · '+(f+1));
+  }
+
+  // Rótulo SENATI en la fachada, inspirado en el letrero que usa el alumno.
+  const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;
+  const signCtx=signCanvas.getContext('2d');
+  signCtx.fillStyle='#e2b24a';signCtx.fillRect(0,0,512,128);
+  signCtx.strokeStyle='#b88a2a';signCtx.lineWidth=6;signCtx.strokeRect(3,3,506,122);
+  signCtx.strokeStyle='#1b2a5c';signCtx.lineWidth=8;signCtx.beginPath();
+  for(let i=0;i<6;i++){const angle=Math.PI/6+i*Math.PI/3,x=61+43*Math.cos(angle),y=64+43*Math.sin(angle);if(i===0)signCtx.moveTo(x,y);else signCtx.lineTo(x,y);}
+  signCtx.closePath();signCtx.stroke();
+  signCtx.fillStyle='#1b2a5c';signCtx.font='900 58px Arial';signCtx.textAlign='center';signCtx.textBaseline='middle';signCtx.fillText('S',61,65);
+  signCtx.font='900 65px Arial';signCtx.textAlign='left';signCtx.fillText('SENATI',125,68);
+  const signTexture=new THREE.CanvasTexture(signCanvas);signTexture.colorSpace=THREE.SRGBColorSpace;
+  const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.85),new THREE.MeshBasicMaterial({map:signTexture}));
+  signMesh.position.set(6,1.9,D+.07);floors[1].add(signMesh);
 
   const unitBox=new THREE.BoxGeometry(1,1,1),matrix=new THREE.Matrix4(),quat=new THREE.Quaternion();
   for(let f=0;f<3;f++){
