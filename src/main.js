@@ -504,11 +504,17 @@ function addInfrastructureArea(points,material,height=0.025,name='',group=layerG
   return mesh;
 }
 function addExteriorAsphaltRing(items=[]){
-  const north=items.find(f=>f.id==='MUR-NORTE'),east=items.find(f=>f.id==='MUR-ESTE');
-  const south=items.find(f=>f.id==='MUR-SUR'),west=items.find(f=>f.id==='MUR-OESTE');
-  if(!north?.points?.length||!east?.points?.length||!south?.points?.length||!west?.points?.length)return;
+  // Los muros se dividen en tramos para dejar libres las cinco puertas moradas.
+  // El contorno del área se calcula con todos los extremos, sin exigir un muro continuo por lado.
+  const wallPoints=items
+    .filter(feature=>feature.type==='wall'&&feature.category==='perimeter')
+    .flatMap(feature=>feature.points||[]);
+  if(wallPoints.length<4)return;
+  const xs=wallPoints.map(point=>Number(point[0]));
+  const ys=wallPoints.map(point=>Number(point[1]));
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const outer=[[0,0],[VIEW.w,0],[VIEW.w,VIEW.h],[0,VIEW.h]];
-  const boundary=[north.points[0],north.points[north.points.length-1],east.points[east.points.length-1],south.points[south.points.length-1]];
+  const boundary=[[minX,minY],[maxX,minY],[maxX,maxY],[minX,maxY]];
   const toXY=([x,y])=>{const p=world(x,y);return [p.x,-p.z];};
   const shape=new THREE.Shape();
   outer.map(toXY).forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));
@@ -702,14 +708,14 @@ function renderInfrastructure(items=[]){
       if(feature.capEnd)addGatePillar(pts[pts.length-1][0],pts[pts.length-1][1],Number(feature.height)||2.55);
     }
   }
-  const p=world(118,545),entry=makeLabel('INGRESO PRINCIPAL');
+  const p=world(134,568),entry=makeLabel('INGRESO PRINCIPAL');
   entry.position.set(p.x+1.2,3.3,p.z);layerGroups.details.add(entry);labels.push(entry);
 }
 
 function addCampusMainGate(){
-  const center=world(83,550),gate=new THREE.Group();
-  gate.name='Acceso principal SENATI · referencia pabellón modular';
-  gate.position.set(center.x,0,center.z);gate.rotation.y=Math.PI/2;campus.add(gate);
+  const center=world(134,568),gate=new THREE.Group();
+  gate.name='Acceso principal SENATI · alineado con puerta oeste del croquis';
+  gate.position.set(center.x,0,center.z);gate.rotation.y=Math.PI/2;gate.scale.set(.5,1,1);campus.add(gate);
   const blue=new THREE.MeshStandardMaterial({color:0x07539a,roughness:.55,metalness:.18});
   const darkBlue=new THREE.MeshStandardMaterial({color:0x0c2f57,roughness:.5,metalness:.25});
   const glass=new THREE.MeshStandardMaterial({color:0x9fd4eb,transparent:true,opacity:.34,roughness:.14,metalness:.16});
@@ -1083,9 +1089,16 @@ const playerObstacles=data.elements.filter(element=>solidCategories.has(element.
   .filter(rect=>[rect.x,rect.y,rect.width,rect.height].every(Number.isFinite));
 function playerBlocked(position){
   const mapX=position.x/VIEW.scale+VIEW.cx,mapY=position.z/VIEW.scale+VIEW.cy;
-  if(mapX<104||mapX>1943||mapY<102||mapY>1355)return true;
-  if(mapX<108&&!((mapY>=550&&mapY<=600)||(mapY>=1070&&mapY<=1120)))return true;
-  
+  // Límites físicos visuales del perímetro azul actualizado en el croquis.
+  if(mapX<102||mapX>1965||mapY<96||mapY>1355)return true;
+  const westGate=(mapY>=539&&mapY<=597)||(mapY>=1064&&mapY<=1122);
+  const eastGate=westGate;
+  const southGate=mapX>=590&&mapX<=648;
+  if(mapX<134&&!westGate)return true;
+  if(mapX>1937&&!eastGate)return true;
+  if(mapY<122)return true;
+  if(mapY>1330&&!southGate)return true;
+
   const margin=7;
   return playerObstacles.some(rect=>mapX>rect.x-margin&&mapX<rect.x+rect.width+margin&&mapY>rect.y-margin&&mapY<rect.y+rect.height+margin);
 }
