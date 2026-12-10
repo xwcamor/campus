@@ -22,7 +22,7 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 - `src/main.js`: escena, geometría de edificios, cámara y controles.
 - `src/style.css`: estilos de la interfaz.
-- `public/data/campus.json`: 51 entidades y huellas gráficas del croquis final.
+- `public/data/campus.json`: 59 registros de elementos y 19 tramos de infraestructura; incluye 225 copas de árboles agrupadas por sector.
 - `index.html`: interfaz de entrada.
 - `package.json`: dependencias y comandos.
 - `INICIAR.bat`: inicio rápido para Windows.
@@ -56,11 +56,13 @@ Requisitos: Node.js 20.19+ o 22.12+ y npm.
 - **PAT-01 Patio Oeste** y **PAT-02 Patio Este** son explanadas abiertas, no edificios.
 - El perímetro distingue zócalos/muros bajos, malla metálica, postes y pasos de acceso. Los tramos no confirmados son aproximaciones.
 - **PIR-01** tiene basamento, frente triangular acristalado, cubierta a dos aguas, nervios, escalinata y coronación escalonada.
+- El arbolado se representa con 225 copas instanciadas agrupadas en ocho sectores; las geometrías comparten materiales y mallas para limitar el número de llamadas de dibujo.
+- Las cubiertas solares se muestran en `SOL-02` y `SUR-03`; los arcos de `DEP-01` utilizan las coordenadas de la cancha en el lienzo actual.
 - **COM-02** sigue dentro de **IND-01**; **COM-01** conserva sus tres puestos separados.
 
 ## Criterios de modelado
 
-El nuevo croquis 4K es la autoridad para la ubicación y proporciones en planta. El modelo 3D se genera desde las huellas identificadas en `public/data/campus.json`, no desde la imagen satelital antigua. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
+El croquis ilustrado final de 2048 × 1462 píxeles es la autoridad para la ubicación y proporciones en planta. El modelo 3D se genera desde las huellas identificadas en `public/data/campus.json`, no desde la imagen satelital antigua. Sus coordenadas son unidades gráficas, no metros ni coordenadas georreferenciadas. Las alturas, las fachadas y los cerramientos son aproximados y deben contrastarse con fotografías y medidas del campus. Las referencias de los otros proyectos sirven para orientar la apariencia y los recursos, no para cambiar la posición del croquis.
 
 ## Repositorios de referencia e integración
 
@@ -74,7 +76,7 @@ El nuevo croquis 4K es la autoridad para la ubicación y proporciones en planta.
 - La rama oficial de trabajo es `main`. Las instrucciones para asistentes de IA están en `AGENTS.md`.
 - Antes de modificar el croquis ejecuta `npm run validate:campus`.
 - Para comprobar la compilación ejecuta `npm run build`.
-- El archivo activo de distribución es `public/data/campus.json`; el respaldo inmutable del croquis v2 4K está en `public/data/versions/campus-v1.7.json`.
+- El archivo activo de distribución es `public/data/campus.json`; se conserva el respaldo anterior a este detalle en `public/data/versions/campus-v2.0-before-detail-pass.json`.
 - El croquis usa coordenadas gráficas de 2048 × 1462. No representa metros ni está georreferenciado; no se debe inventar una escala métrica.
 - El proyecto Vercel oficial es `campus`, pero **no se despliega automáticamente**. Solo se publica cuando el usuario lo solicita expresamente.
 - Los cambios locales se prueban en `http://localhost:5173` con `npm run dev`.
@@ -106,4 +108,4 @@ El único recurso de imagen que debe existir para el visor es el archivo final d
 - `public/data/croquis-v2.webp`: imagen final de 2048 × 1462. Es el recurso único que carga el visor.
 - `public/data/versions/`: únicamente respaldos JSON del inventario; no almacena mapas alternativos.
 
-**Estado de esta rama:** la imagen final está recibida y se usa como fuente para las coordenadas, pero el binario todavía no se ha incorporado a GitHub. Por eso la compilación valida el modelo de datos, aunque el plano superpuesto no aparecerá hasta agregar ese archivo. No hay fallback a imágenes antiguas.
+**Estado de esta rama:** `public/data/croquis-v2.webp` está incorporado en `main` y es la referencia visual activa. El inventario contiene 59 registros, de los cuales ocho representan agrupaciones vegetales con 225 copas estimadas visualmente. Las ubicaciones y radios de las copas están expresados en píxeles; son aproximaciones de lectura visual, no un inventario botánico. No se asignan metros ni georreferenciación.
