@@ -6,7 +6,7 @@ import { createModularPavilion } from './models/modular-pavilion.js';
 // Las coordenadas de campus.json son píxeles gráficos, no metros.
 // Escala visual ampliada para dar más presencia al campus en el mundo 3D.
 // No representa metros ni modifica el sistema de coordenadas del croquis.
-const MAP = { width: 2048, height: 1462, cx: 1024, cy: 731, scale: 0.20 };
+const MAP = { width: 2048, height: 1462, cx: 1024, cy: 731, scale: 0.28 };
 const toWorld = (x, y) => ({
   x: (Number(x) - MAP.cx) * MAP.scale,
   z: (Number(y) - MAP.cy) * MAP.scale
@@ -84,7 +84,7 @@ let walking = true;
 let cameraMode = 'third';
 let yaw = 0;
 let pitch = 0.22;
-let cameraDistance = 15.6;
+let cameraDistance = 5.2;
 let lookPointer = null;
 let lastPointerX = 0;
 let lastPointerY = 0;
@@ -628,14 +628,21 @@ function pointInPolygon(x, y, polygon) {
 }
 
 const solidFootprints = [];
-const PLAYER_COLLISION_RADIUS_PX = 4.5;
+const PLAYER_COLLISION_RADIUS_PX = 1.15;
 let campusWalkBounds = null;
+let prefabModel = null;
+let playerGroundHeight = 0.02;
+let jumpHeight = 0;
+let jumpVelocity = 0;
+const PREFAB_FLOOR_LOCAL_HEIGHT = 3;
 
 function collectCollisionFootprints(elements) {
   const solid = new Set(['tor', 'pab', 'edi', 'aul', 'pir', 'com']);
   solidFootprints.length = 0;
   for (const element of elements) {
-    if (!solid.has(element.category)) continue;
+    // AUL-01 usa colisiones interiores del pabellón modular (paredes y barandas),
+    // no una huella maciza: así las puertas y los pasillos siguen transitables.
+    if (!solid.has(element.category) || element.id === 'AUL-01') continue;
     for (const shape of element.shape || []) {
       const points = primitivePoints(shape);
       if (points.length >= 3) {
@@ -666,26 +673,82 @@ function pointNearPolygon(x, y, points, radius) {
   return false;
 }
 
-function playerBlocked(position) {
+function prefabLocalPosition(position) {
+  if (!prefabModel) return null;
+  prefabModel.updateWorldMatrix(true, false);
+  return prefabModel.worldToLocal(new THREE.Vector3(position.x, 0, position.z));
+}
+
+function isInsideLocalRect(point, rect, padding = 0) {
+  return point.x >= rect[0] + padding && point.x <= rect[1] - padding
+    && point.z >= rect[2] + padding && point.z <= rect[3] - padding;
+}
+
+function prefabGroundHeight(position, currentHeight = 0) {
+  if (!prefabModel) return 0;
+  const local = prefabLocalPosition(position);
+  if (!local) return 0;
+  const scale = prefabModel.scale.x || 1;
+  const zones = prefabModel.userData.stairZones || [];
+  for (const [x0, x1, direction, endZ] of zones) {
+    const directedZ = local.z * direction;
+    if (local.x > x0 + 0.18 && local.x < x1 - 0.18
+      && directedZ > 2.1 && directedZ < endZ + 0.9) {
+      const height = THREE.MathUtils.clamp((endZ - directedZ) / 5.4, 0, 1) * PREFAB_FLOOR_LOCAL_HEIGHT;
+      return height * scale;
+    }
+  }
+  return currentHeight > PREFAB_FLOOR_LOCAL_HEIGHT * scale * 0.5
+    ? PREFAB_FLOOR_LOCAL_HEIGHT * scale : 0;
+}
+
+function playerBlocked(position, floorLevel = 0) {
   const map = fromWorld(position);
   const radius = PLAYER_COLLISION_RADIUS_PX;
   const boundary = campusWalkBounds || { minX: 134, maxX: 1937, minY: 122, maxY: 1330 };
-
-  // El jugador debe permanecer dentro del perímetro SENATI en todo momento.
-  // Las aberturas de los portones son visuales/interactivas, pero no habilitan
-  // caminar sobre las avenidas exteriores ni sobre el fondo celeste del croquis.
   if (
     map.x < boundary.minX + radius ||
     map.x > boundary.maxX - radius ||
     map.y < boundary.minY + radius ||
     map.y > boundary.maxY - radius
   ) return true;
-  return solidFootprints.some(({ points, bounds }) => {
+
+  const blockedByCampusBuilding = solidFootprints.some(({ points, bounds }) => {
     if (!bounds ||
       map.x < bounds.minX - radius || map.x > bounds.maxX + radius ||
       map.y < bounds.minY - radius || map.y > bounds.maxY + radius) return false;
     return pointNearPolygon(map.x, map.y, points, radius);
   });
+  if (blockedByCampusBuilding) return true;
+
+  if (prefabModel) {
+    const local = prefabLocalPosition(position);
+    const scale = prefabModel.scale.x || 1;
+    const radiusLocal = (radius * MAP.scale) / scale;
+    const footprint = [-2.7, 68.7, -8.55, 8.55];
+    const insidePrefab = local.x >= footprint[0] - radiusLocal && local.x <= footprint[1] + radiusLocal
+      && local.z >= footprint[2] - radiusLocal && local.z <= footprint[3] + radiusLocal;
+    if (insidePrefab) {
+      const stairZones = prefabModel.userData.stairZones || [];
+      const floorTwoAreas = prefabModel.userData.floorTwoAreas || [];
+      const onStair = stairZones.some(([x0, x1, direction, endZ]) => {
+        const directedZ = local.z * direction;
+        return local.x > x0 - radiusLocal && local.x < x1 + radiusLocal
+          && directedZ > 2.1 - radiusLocal && directedZ < endZ + 0.9;
+      });
+      if (floorLevel === 1 && !onStair
+        && !floorTwoAreas.some(rect => isInsideLocalRect(local, rect, -radiusLocal))) return true;
+      const colliders = prefabModel.userData.colliders || [];
+      const radiusSquared = radiusLocal * radiusLocal;
+      for (const collider of colliders) {
+        if (collider.floor !== floorLevel) continue;
+        const dx = Math.max(collider.minX - local.x, 0, local.x - collider.maxX);
+        const dz = Math.max(collider.minZ - local.z, 0, local.z - collider.maxZ);
+        if (dx * dx + dz * dz < radiusSquared) return true;
+      }
+    }
+  }
+  return false;
 }
 
 function movePlayerWithCollision(movement, distance) {
@@ -694,18 +757,21 @@ function movePlayerWithCollision(movement, distance) {
   const dx = movement.x * distance / stepCount;
   const dz = movement.z * distance / stepCount;
   let moved = false;
-
+  const tryPosition = candidate => {
+    const nextGround = prefabGroundHeight(candidate, playerGroundHeight);
+    const floorLevel = nextGround > (PREFAB_FLOOR_LOCAL_HEIGHT * (prefabModel?.scale.x || 1)) * 0.5 ? 1 : 0;
+    if (playerBlocked(candidate, floorLevel)) return false;
+    playerGroundHeight = nextGround;
+    player.position.set(candidate.x, playerGroundHeight + jumpHeight + 0.02, candidate.z);
+    return true;
+  };
   for (let step = 0; step < stepCount; step++) {
     const current = player.position.clone();
     const complete = current.clone().add(new THREE.Vector3(dx, 0, dz));
-    if (!playerBlocked(complete)) {
-      player.position.copy(complete);
+    if (tryPosition(complete)) {
       moved = true;
       continue;
     }
-
-    // Desliza solo por el eje libre. No modifica yaw ni invierte el mapeo
-    // de los controles; el personaje nunca cambia la orientación por chocar.
     const axes = Math.abs(dx) >= Math.abs(dz)
       ? [['x', dx], ['z', dz]]
       : [['z', dz], ['x', dx]];
@@ -714,8 +780,7 @@ function movePlayerWithCollision(movement, distance) {
       if (Math.abs(amount) < 0.000001) continue;
       const candidate = player.position.clone();
       candidate[axis] += amount;
-      if (!playerBlocked(candidate)) {
-        player.position.copy(candidate);
+      if (tryPosition(candidate)) {
         moved = true;
         axisMoved = true;
       }
@@ -759,12 +824,18 @@ function updatePlayer(delta) {
   let moved = false;
   if (move.lengthSq() > 0) {
     move.normalize();
-    const speed = (keyState.ShiftLeft || keyState.ShiftRight ? 14.4 : 8.4) * delta;
+    const speed = (keyState.ShiftLeft || keyState.ShiftRight ? 5.8 : 2.3) * delta;
     moved = movePlayerWithCollision(move, speed);
     // La orientación depende del control de cámara, nunca del resultado del choque.
     player.rotation.y = yaw;
   }
 
+  if (jumpVelocity !== 0 || jumpHeight > 0) {
+    jumpVelocity -= 14 * delta;
+    jumpHeight = Math.max(0, jumpHeight + jumpVelocity * delta);
+    if (jumpHeight === 0) jumpVelocity = 0;
+    player.position.y = playerGroundHeight + jumpHeight + 0.02;
+  }
   const limbs = player.userData.limbs;
   if (moved) {
     const phase = performance.now() * 0.010 * ((keyState.ShiftLeft || keyState.ShiftRight) ? 1.35 : 1);
@@ -868,7 +939,7 @@ function installControls() {
   renderer.domElement.addEventListener('wheel', event => {
     if (cameraMode !== 'third') return;
     event.preventDefault();
-    cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.016, 6.8, 26);
+    cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.012, 2.2, 12);
   }, { passive: false });
 
   const clearInputs = () => {
@@ -881,6 +952,11 @@ function installControls() {
     if (event.target.closest?.(ignored)) return;
     if (event.code === 'KeyV') {
       toggleCameraMode();
+      event.preventDefault();
+      return;
+    }
+    if (event.code === 'Space') {
+      if (!event.repeat && jumpHeight < 0.01) jumpVelocity = 4.6;
       event.preventDefault();
       return;
     }
@@ -917,23 +993,34 @@ function installControls() {
   document.querySelector('#camera-toggle').addEventListener('click', toggleCameraMode);
   document.querySelector('#reset-player').addEventListener('click', () => {
     const p = toWorld(190, 568);
+    playerGroundHeight = 0;
+    jumpHeight = 0;
+    jumpVelocity = 0;
     player.position.set(p.x, 0.02, p.z);
     yaw = 0;
   });
   document.querySelector('#go-prefab').addEventListener('click', () => {
-    // Punto despejado al este de AUL-01, junto a la circulación del campus.
-    const p = toWorld(1125, 731);
-    const target = new THREE.Vector3(p.x, 0.02, p.z);
-    if (playerBlocked(target)) {
-      document.querySelector('#world-status').textContent = 'No se encontró un punto libre junto a PF.';
+    if (!prefabModel) {
+      document.querySelector('#world-status').textContent = 'El pabellón prefabricado aún no está disponible.';
+      return;
+    }
+    // Inicio a pie frente a la escalera central del modelo fuente del alumno.
+    prefabModel.updateWorldMatrix(true, false);
+    const target = prefabModel.localToWorld(new THREE.Vector3(31, 0, -9.05));
+    target.y = 0.02;
+    if (playerBlocked(target, 0)) {
+      document.querySelector('#world-status').textContent = 'No se encontró un punto libre frente a la escalera de PF.';
       return;
     }
     walking = true;
+    playerGroundHeight = 0;
+    jumpHeight = 0;
+    jumpVelocity = 0;
     player.position.copy(target);
-    yaw = -Math.PI / 2;
+    yaw = Math.PI / 2;
     player.rotation.y = yaw;
     cameraMode = 'third';
-    cameraDistance = 18;
+    cameraDistance = 5.2;
     player.visible = true;
     document.querySelector('#camera-toggle').textContent = 'Cámara: 3ª persona';
     document.querySelector('#world-status').textContent = 'Acceso rápido · Prefabricadas (PF)';
@@ -969,6 +1056,8 @@ function addStudentModularPavilion(data) {
   // x=68.4; su centro geométrico está en x=33. Este ajuste centra la planta.
   model.position.z += 33 * modelScale;
   model.name = 'AUL-01 · Pabellón prefabricado de dos niveles';
+  model.updateWorldMatrix(true, false);
+  prefabModel = model;
   model.userData.campusElementId = element.id;
   model.userData.sourceStatus = 'Modelo académico alineado con croquis; dimensiones físicas por contrastar';
   model.userData.planFit = {
@@ -978,7 +1067,10 @@ function addStudentModularPavilion(data) {
     sourceOverallDepth,
     uniformScale: modelScale,
     expectedWidth: sourceOverallDepth * modelScale,
-    expectedLength: sourceOverallLength * modelScale
+    expectedLength: sourceOverallLength * modelScale,
+    sourceLevels: 2,
+    stairZones: model.userData.stairZones.length,
+    walkableSecondFloorAreas: model.userData.floorTwoAreas.length
   };
   worldRoot.add(model);
 
