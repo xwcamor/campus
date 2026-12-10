@@ -226,6 +226,7 @@ export function createModularPavilion(THREE, options = {}) {
   const rotatedParents=floors.map(group=>{const parent=new THREE.Group();parent.position.x=L;parent.rotation.y=Math.PI;group.add(parent);return parent;});
   // Puertas de aulas: hojas abatibles de 0.90 m, con visor y manija; se mantienen interactivas con F.
   for(const r of rooms){
+    label(r.f,r.name,r.X(.85),2.45,r.s*(CW-.09),r.s>0?Math.PI:0,.95,.24,r.lab?'#b98200':'#0d3b9c');
     const direction=Math.sign(r.X(1)-r.X(0))||1,hinge=new THREE.Group(),hingeX=r.X(.4),hingeZ=r.s*CW,width=.9;
     hinge.position.set(hingeX,0,hingeZ);
     const closedAngle=direction>0?0:Math.PI,openAngle=Math.atan2(-r.s,0),panel=new THREE.Group();
