@@ -97,7 +97,7 @@ Consulta `docs/CROQUIS-Y-ARQUITECTURA.md` para el procedimiento de cambios y val
 - Modo Recorrer en tercera persona con cámara que sigue al avatar, WASD/flechas, Shift y cruceta táctil; arrastra para mirar y V alterna primera/tercera persona.
 - Coches y trailers de varios colores circulan por las cuatro avenidas exteriores.
 - Acceso principal orientado perpendicular al muro oeste, con pórtico azul, caseta acristalada, puerta peatonal abatible, portón vehicular corredizo y pluma; G abre la puerta y H acciona portón/pluma.
-- El muro oeste conserva la abertura de ingreso; el acceso se orienta perpendicular al muro, con caseta, puerta abatible, portón corredizo y pluma.
+- El muro perimetral sigue el trazo azul de `croquis-v2.webp` y conserva cinco aberturas moradas. El acceso principal 3D está centrado en la abertura oeste superior, con caseta, puerta abatible, portón corredizo y pluma.
 - Personaje, tráfico y acceso son modelos procedurales. La siguiente mejora es completar colisiones con edificios, animar la pluma y ampliar las interacciones del acceso.
 
 
