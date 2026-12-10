@@ -80,10 +80,10 @@ Las cuatro aceras exteriores usan el mismo material amarillo-naranja tanto en su
 
 Las cuatro aceras exteriores se dibujan ahora como franjas lineales centradas en los puntos de referencia ya registrados en `campus.json`, usando su ancho de **0.58 unidades Three.js** (aproximadamente 11.6 píxeles gráficos en el lienzo 2048 × 1462). Se eliminaron los polígonos rectangulares heredados que se extendían sobre la calzada y sobre la línea azul del muro.
 
-- `ACE-AV-PABLO`: eje en Y=83, desde X=110 hasta X=1935.
+- `ACE-AV-PABLO`: eje en Y=94, desde X=110 hasta X=1935.
 - `ACE-AV-INDUSTRIAL`: eje en X=1967, desde Y=106 hasta Y=1308.
-- `ACE-CA-ISIDRO`: eje en Y=1334, desde X=110 hasta X=1935.
-- `ACE-AV-ALFREDO`: eje en X=82, desde Y=106 hasta Y=1308.
+- `ACE-CA-ISIDRO`: eje en Y=1356, desde X=110 hasta X=1935.
+- `ACE-AV-ALFREDO`: eje en X=105, desde Y=106 hasta Y=1308.
 
 El color de acera queda definido como amarillo-naranja `#f2b51f`, separado del gris de las avenidas y del azul del muro SENATI. En el editor, las aceras también se muestran como líneas con el mismo ancho, en lugar de polígonos amplios.
 
@@ -319,3 +319,11 @@ La imagen final suministrada por el usuario es la única referencia visual del c
 La leyenda visual define: gris oscuro para vías exteriores, naranja para vereda exterior, azul para muro perimetral, morado para puertas, gris para pistas internas, beige para caminos peatonales, verde para jardines y cancha de fútbol, beige/marrón para edificaciones, gris para losa deportiva y gris con vehículos para estacionamiento.
 
 Los bloques que no cuentan con identificación nominal confirmada se describen por sector o posición y mantienen el estado `Identificado en imagen` o `Por verificar`. Los respaldos JSON de `public/data/versions/` se conservan únicamente como historial de datos. Las imágenes antiguas del campus no se usan como textura ni como respaldo automático.
+
+## Ajustes de geometría recibidos del usuario
+
+El inventario activo se actualizó con el archivo `campus (4).json`, que conserva el mismo croquis de referencia (2048 × 1462), los 59 elementos, 21 tramos de infraestructura y siete secciones. No se añadieron ni eliminaron entidades.
+
+En esta revisión se modificaron las huellas de 18 elementos y las coordenadas/ancho de siete tramos de infraestructura. Entre los cambios se encuentran la distribución de los pabellones norte, los bloques de apoyo y noroeste, las aulas prefabricadas, jardines y áreas del sector sur, además de las circulaciones interiores y tres ejes de vereda perimetral.
+
+Las coordenadas siguen siendo píxeles del croquis y no representan medidas métricas ni georreferenciación. Se conserva una copia del inventario anterior en `public/data/versions/campus-v2.2-before-user-adjustments-2026-12-10.json`.
