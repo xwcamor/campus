@@ -27,7 +27,7 @@ El archivo `public/data/versions/campus-v1.7.json` conserva una copia exacta del
 
 ## Regla de coordenadas
 
-El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1432 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
+El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
 
 Hasta contar con una medida real de referencia:
 
@@ -139,7 +139,7 @@ Antes de iniciar los ajustes visuales se guardó una copia completa de la distri
 
 ## Perímetro y calles exteriores según la referencia marcada por el usuario
 
-La nueva referencia visual del 9 de diciembre de 2026 establece que el rectángulo azul es el límite de SENATI y que la franja exterior amarilla corresponde a la circulación vial. Las coordenadas siguientes son aproximaciones en el lienzo gráfico, no levantamientos topográficos.
+La referencia visual vigente suministrada por el usuario establece que el rectángulo azul es el límite de SENATI y que la franja exterior amarilla corresponde a la circulación vial. Las coordenadas siguientes son aproximaciones en el lienzo gráfico, no levantamientos topográficos.
 
 - El muro azul se alinea con el rectángulo interior señalado: oeste `x=63`, este `x=807`, norte `y=43`, sur `y=614`. Se mantiene la abertura peatonal oeste entre `y=242` y `y=274`.
 - La pista exterior se representa como calzada asfaltada continua con eje central discontinuo y líneas de borde.
@@ -198,11 +198,11 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - Las cuatro avenidas mantienen sus ejes de circulación, bordes pintados y rótulos grandes.
 - El editor 2D muestra la calzada gris exterior y permite seleccionar aceras, muros y líneas viales. La geometría exterior se mantiene dentro del terreno base ampliado a `124 × 100` unidades.
 
-## Croquis v2 · mapa ilustrado 4K (2048 × 1432)
+## Croquis ilustrado final del usuario (2048 × 1462)
 
 - Mapa maestro: `public/data/croquis-v2.webp`; la imagen anterior se conserva en `public/data/versions/croquis-v1.webp`.
 - La distribución previa se respalda en `public/data/versions/campus-v1.json`.
-- Sistema gráfico: `2048 × 1432`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
+- Sistema gráfico: `2048 × 1462`; escala de escena Three.js: `0.05` unidades por píxel del croquis.
 - Se conservan los 44 IDs y nombres de entidades y se asignan a siete sectores: norte, noreste, deportes central, servicios oeste, talleres este, talleres sur y áreas verdes.
 - Se actualizan las cuatro paredes perimetrales, las calles exteriores y sus aceras; se mantienen cuatro recorridos internos.
 - Las capas de pista exterior, pista interior y aceras tienen visibilidad independiente.
@@ -218,3 +218,12 @@ La captura superior del usuario muestra que las cuatro franjas exteriores deben 
 - El ingreso se reorienta sobre la abertura del muro oeste, perpendicular a la pared, con caseta, puerta peatonal abatible (G), portón vehicular corredizo y pluma (H). Su diseño toma como referencia el proyecto de aulas modulares de cxrloz-star.
 - Las cuatro circulaciones interiores comparten ancho `0.82` en unidades de escena; el validador comprueba que ese valor sea uniforme.
 - El mapa CAD y las referencias v1/v2 se distribuyen en el paquete binario aparte; deben añadirse a Git antes de compilar para producción.
+
+
+## Referencia visual única y coordenadas finales
+
+La imagen final suministrada por el usuario es la única referencia visual del campus. Su lienzo es de **2048 × 1462 píxeles**. El inventario `public/data/campus.json` usa coordenadas gráficas en ese mismo lienzo; `metricScale` permanece en `null` y `georeferenced` en `false`. Por tanto, las coordenadas no son metros ni equivalen a un levantamiento topográfico.
+
+La leyenda visual define: gris oscuro para vías exteriores, naranja para vereda exterior, azul para muro perimetral, morado para puertas, gris para pistas internas, beige para caminos peatonales, verde para jardines y cancha de fútbol, beige/marrón para edificaciones, gris para losa deportiva y gris con vehículos para estacionamiento.
+
+Los bloques que no cuentan con identificación nominal confirmada se describen por sector o posición y mantienen el estado `Identificado en imagen` o `Por verificar`. Los respaldos JSON de `public/data/versions/` se conservan únicamente como historial de datos. Las imágenes antiguas del campus no se usan como textura ni como respaldo automático.
