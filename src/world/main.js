@@ -282,6 +282,7 @@ function createBuildingBlock(element, pixelPoints, parent) {
 }
 
 function createElement(element) {
+  if (element.id === 'COM-02') return null; // Subárea contenida dentro de IND-01.
   const category = element.category || '';
   const parent = new THREE.Group();
   parent.name = element.id + ' · ' + (element.name || category);
@@ -947,7 +948,6 @@ function buildWorld(data) {
   buildGround(data);
   for (const element of data.elements || []) createElement(element);
   addTreeClusters(data.elements || []);
-  addInfrastructure(data.infrastructure || []);
   (data.elements || []).filter(element => ['DEP-01','DEP-02'].includes(element.id)).forEach(addCourtMarkings);
   addMainGate();
   addDecorativeCampusItems();
