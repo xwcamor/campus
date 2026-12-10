@@ -15,15 +15,34 @@ const INFRA_DEFAULTS = {
   fence:{width:.12,color:"#252c31",height:2.65}
 };
 const DRAW_TOOLS = {
-  car:{kind:"element",geometry:"area",category:"car",prefix:"CAR",label:"Carro"},
-  "road-exterior":{kind:"infrastructure",geometry:"line",type:"road",category:"avenue",prefix:"VIA-EXT",label:"Pista exterior",defaults:INFRA_DEFAULTS.road,markings:{center:"dashed",edges:true}},
-  "road-interior":{kind:"infrastructure",geometry:"line",type:"road",category:"circulation",prefix:"VIA-INT",label:"Pista interior",defaults:{width:.82,color:"#686f75",height:0},markings:{}},
-  wall:{kind:"infrastructure",geometry:"line",type:"wall",category:"perimeter",prefix:"MUR",label:"Pared / muro",defaults:INFRA_DEFAULTS.wall},
-  door:{kind:"element",geometry:"area",category:"access",prefix:"PUE",label:"Puerta"},
-  fence:{kind:"infrastructure",geometry:"line",type:"fence",category:"perimeter",prefix:"REJ",label:"Reja",defaults:INFRA_DEFAULTS.fence},
-  building:{kind:"element",geometry:"area",category:"edi",prefix:"EDIF",label:"Edificio"},
-  sidewalk:{kind:"infrastructure",geometry:"line",type:"sidewalk",category:"sidewalk",prefix:"ACE",label:"Vereda",defaults:INFRA_DEFAULTS.sidewalk},
-  lamp:{kind:"element",geometry:"point",category:"lamp",prefix:"POSTE",label:"Poste de luz",radius:9}
+  "road-exterior":{kind:"infrastructure",geometry:"line",type:"road",category:"avenue",prefix:"VIA-EXT",label:"Avenida / calle exterior",defaults:INFRA_DEFAULTS.road,markings:{center:"dashed",edges:true}},
+  "road-interior":{kind:"infrastructure",geometry:"line",type:"road",category:"circulation",prefix:"VIA-INT",label:"Circulación interna",defaults:{width:.82,color:"#686f75",height:0},markings:{}},
+  sidewalk:{kind:"infrastructure",geometry:"line",type:"sidewalk",category:"sidewalk",prefix:"ACE",label:"Vereda / acera",defaults:INFRA_DEFAULTS.sidewalk},
+  wall:{kind:"infrastructure",geometry:"line",type:"wall",category:"perimeter",prefix:"MUR",label:"Muro perimetral",defaults:INFRA_DEFAULTS.wall},
+  fence:{kind:"infrastructure",geometry:"line",type:"fence",category:"perimeter",prefix:"REJ",label:"Reja perimetral",defaults:INFRA_DEFAULTS.fence},
+  tower:{kind:"element",geometry:"area",category:"tor",prefix:"TOR",label:"Torre"},
+  pavilion:{kind:"element",geometry:"area",category:"pab",prefix:"PAB",label:"Pabellón"},
+  prefab:{kind:"element",geometry:"area",category:"aul",prefix:"AUL",label:"Aula prefabricada"},
+  building:{kind:"element",geometry:"area",category:"edi",prefix:"EDIF",label:"Edificio / taller"},
+  singular:{kind:"element",geometry:"area",category:"pir",prefix:"ESP",label:"Edificio singular"},
+  sports:{kind:"element",geometry:"area",category:"dep",prefix:"DEP",label:"Cancha / losa deportiva"},
+  green:{kind:"element",geometry:"area",category:"ver",prefix:"VER",label:"Área verde / jardín"},
+  courtyard:{kind:"element",geometry:"area",category:"pat",prefix:"PAT",label:"Patio / plaza"},
+  services:{kind:"element",geometry:"area",category:"com",prefix:"COM",label:"Comedor / servicios"},
+  parking:{kind:"element",geometry:"area",category:"pat",prefix:"EST",label:"Estacionamiento"},
+  car:{kind:"element",geometry:"area",category:"car",prefix:"CAR",label:"Vehículo / carro"},
+  lamp:{kind:"element",geometry:"point",category:"lamp",prefix:"POSTE",label:"Poste de luz (marcador)",radius:9}
+};
+const ELEMENT_CATEGORY_LABELS = {
+  tor:"Torre",pab:"Pabellón",aul:"Aula prefabricada",edi:"Edificio / taller",pir:"Edificio singular",
+  dep:"Cancha / área deportiva",ver:"Área verde / jardín",pat:"Patio / estacionamiento",
+  com:"Comedor / servicios",cir:"Acceso / circulación",access:"Acceso pendiente",car:"Vehículo",
+  lamp:"Poste de luz (marcador)"
+};
+const ELEMENT_GROUPS = {
+  tor:"Torres",pab:"Pabellones",aul:"Aulas prefabricadas",edi:"Edificios y talleres",pir:"Edificios singulares",
+  dep:"Deportes",ver:"Áreas verdes y jardines",pat:"Patios y estacionamientos",com:"Comedor y servicios",
+  cir:"Accesos y circulación",access:"Accesos pendientes",car:"Vehículos",lamp:"Postes de luz (marcadores)"
 };
 
 function clone(value) {
@@ -201,6 +220,8 @@ function listLabel(element) {
 export function createCroquisEditor({root,initialData}) {
   const svg=root.querySelector('#croquis-svg');
   const list=root.querySelector('#editor-elements');
+  const listCount=root.querySelector('#editor-elements-count');
+  const propertiesSection=root.querySelector('#editor-properties-section');
   const search=root.querySelector('#editor-search');
   const status=root.querySelector('#editor-status');
   const undoButton=root.querySelector('#editor-undo');
@@ -451,6 +472,15 @@ export function createCroquisEditor({root,initialData}) {
     drawSelection(selectionLayer,selectedId?getElement(selectedId):null);
     svg.appendChild(selectionLayer);
   }
+  function infrastructureMeta(item){
+    if(item.type==='road')return item.category==='avenue'
+      ? {typeLabel:'AVENIDA / CALLE',group:'Avenidas y calles'}
+      : {typeLabel:'CIRCULACIÓN INTERNA',group:'Circulaciones internas'};
+    if(item.type==='sidewalk')return {typeLabel:'VEREDA / ACERA',group:'Veredas y aceras'};
+    if(item.type==='wall')return {typeLabel:'MURO',group:'Muros perimetrales'};
+    if(item.type==='fence')return {typeLabel:'REJA',group:'Rejas perimetrales'};
+    return {typeLabel:'INFRAESTRUCTURA',group:'Otras infraestructuras'};
+  }
   function renderList() {
     list.replaceChildren();
     const query=search.value.trim().toLocaleLowerCase('es');
@@ -458,21 +488,70 @@ export function createCroquisEditor({root,initialData}) {
       ...(working.elements||[]).map(item=>({item,kind:'element'})),
       ...(working.infrastructure||[]).map(item=>({item,kind:'infrastructure'}))
     ];
+    const groups=new Map();
+    let visibleCount=0;
     for(const entry of entries){
-      const item=entry.item,kind=entry.kind;
-      const typeLabel=kind==='element'
-        ? ({lamp:'POSTE DE LUZ'}[item.category]||(item.category||'OBJ').toLocaleUpperCase('es'))
-        : ({road:'VÍA',sidewalk:'ACERA',wall:'MURO',fence:'REJA'}[item.type]||'TRAZO');
-      const label='['+typeLabel+'] '+listLabel(item);
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='editor-element'+(item.id===selectedId&&kind===selectedKind?' active':'');
-      button.textContent=label;
-      button.dataset.id=item.id;button.dataset.kind=kind;
-      button.dataset.search=label.toLocaleLowerCase('es');
-      button.hidden=!!query&&!button.dataset.search.includes(query);
-      button.addEventListener('click',()=>select(item.id,kind));
-      list.appendChild(button);
+      const meta=entry.kind==='infrastructure'
+        ? infrastructureMeta(entry.item)
+        : {typeLabel:ELEMENT_CATEGORY_LABELS[entry.item.category]||String(entry.item.category||'ELEMENTO').toLocaleUpperCase('es'),
+           group:ELEMENT_GROUPS[entry.item.category]||'Otros elementos'};
+      const item=entry.item;
+      const searchable=[meta.group,meta.typeLabel,item.id,item.name,item.category,item.type].join(' ').toLocaleLowerCase('es');
+      if(query&&!searchable.includes(query))continue;
+      if(!groups.has(meta.group))groups.set(meta.group,[]);
+      groups.get(meta.group).push({...entry,meta});
+      visibleCount++;
+    }
+    listCount.textContent=query?visibleCount+' / '+entries.length+' objetos':entries.length+' objetos';
+    if(!visibleCount){
+      const empty=document.createElement('p');
+      empty.className='editor-empty-list';
+      empty.textContent=query?'No se encontraron objetos con ese filtro.':'Todavía no hay objetos registrados.';
+      list.appendChild(empty);
+      return;
+    }
+    let groupIndex=0;
+    for(const [group,items] of groups){
+      const details=document.createElement('details');
+      details.className='editor-element-group';
+      details.open=!!query||items.some(entry=>entry.item.id===selectedId&&entry.kind===selectedKind)||groupIndex===0;
+      const summary=document.createElement('summary');
+      const groupName=document.createElement('span');
+      groupName.textContent=group;
+      const count=document.createElement('span');
+      count.className='editor-group-count';
+      count.textContent=String(items.length);
+      summary.append(groupName,count);
+      details.appendChild(summary);
+      const body=document.createElement('div');
+      body.className='editor-element-group-items';
+      for(const entry of items){
+        const item=entry.item,kind=entry.kind;
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='editor-element'+(item.id===selectedId&&kind===selectedKind?' active':'');
+        button.dataset.id=item.id;
+        button.dataset.kind=kind;
+        const type=document.createElement('span');
+        type.className='editor-element-type';
+        type.textContent=entry.meta.typeLabel;
+        const name=document.createElement('span');
+        name.className='editor-element-name';
+        name.textContent=(item.id?item.id+' · ':'')+(item.name||'Elemento sin nombre');
+        button.append(type,name);
+        if(!getBounds(item)){
+          const pending=document.createElement('span');
+          pending.className='editor-element-no-shape';
+          pending.textContent='Sin huella';
+          button.appendChild(pending);
+        }
+        button.dataset.search=([entry.meta.group,entry.meta.typeLabel,item.id,item.name||''].join(' ')).toLocaleLowerCase('es');
+        button.addEventListener('click',()=>select(item.id,kind));
+        body.appendChild(button);
+      }
+      details.appendChild(body);
+      list.appendChild(details);
+      groupIndex++;
     }
   }
   function syncProperties(){
@@ -484,19 +563,24 @@ export function createCroquisEditor({root,initialData}) {
     rotateRightButton.hidden=!canRotate;
     properties.hidden=!feature;
     elementProperties.hidden=!element;
+    propertiesSection.hidden=!selected;
+    if(selected)propertiesSection.open=true;
 
     if(feature){
       featureNameInput.value=feature.name||'';
-      featureTypeInput.value=feature.type||'road';
-      featureWidthInput.value=feature.type==='wall'||feature.type==='fence'?(feature.thickness??.34):(feature.width??2.4);
-      featureHeightInput.value=feature.height??(feature.type==='fence'?2.65:2.55);
+      featureTypeInput.value=feature.type==='road'?(feature.category==='avenue'?'road-exterior':'road-interior'):(feature.type||'road-interior');
+      const tool=DRAW_TOOLS[featureTypeInput.value];
+      featureWidthInput.value=feature.type==='wall'||feature.type==='fence'?(feature.thickness??tool?.defaults?.width??.34):(feature.width??tool?.defaults?.width??.82);
+      featureHeightInput.value=feature.height??tool?.defaults?.height??2.55;
       featureMarkingsInput.value=feature.markings?.edges?'center-edges':feature.markings?.center==='dashed'?'center':'none';
+      featureHeightInput.disabled=feature.type!=='wall'&&feature.type!=='fence';
+      featureMarkingsInput.disabled=feature.type!=='road';
     }
     if(element){
       const bounds=getBounds(element);
       elementIdInput.value=element.id||'';
       elementNameInput.value=element.name||'';
-      elementCategoryInput.value=element.category||'';
+      elementCategoryInput.value=(ELEMENT_CATEGORY_LABELS[element.category]||element.category||'Sin tipo')+' ('+(element.category||'—')+')';
       elementStatusInput.value=element.status||'Por verificar';
       elementBoundsOutput.textContent=bounds
         ? 'Posición: X '+fmt(bounds.x)+' · Y '+fmt(bounds.y)+' px\\nTamaño: '+fmt(bounds.width)+' × '+fmt(bounds.height)+' px'
@@ -507,7 +591,7 @@ export function createCroquisEditor({root,initialData}) {
     selectedId=id;selectedKind=kind;
     renderCanvas();renderList();syncProperties();
     const item=getElement(id);
-    setStatus(item?(kind==='infrastructure'?'Tramo: ':'Edificio: ')+listLabel(item)+' seleccionado.':'Selecciona una vía, muro, reja o edificio.');
+    setStatus(item?(kind==='infrastructure'?'Infraestructura: ':'Elemento: ')+listLabel(item)+' seleccionado.':'Selecciona un objeto del croquis o del inventario agrupado por tipo.');
   }
   function beginGesture(mode,event,handle=null) {
     const point=getSvgPoint(event);
@@ -659,7 +743,7 @@ export function createCroquisEditor({root,initialData}) {
       undoStack.push(before);if(undoStack.length>40)undoStack.shift();redoStack=[];
       setStatus(pointTool?'Creado: '+(name||tool.label)+' en el croquis.':'Creado: '+(name||tool.label)+'. Sus extremos se ajustaron a conexiones cercanas si había alguna.');
     }else setStatus(area?'Dibujo cancelado: define un ancho y alto mayores a 5 px.':'Dibujo cancelado: traza un tramo más largo.');
-    cancelDrawingPreview();drawingMode=false;drawToggle.textContent='Dibujar';drawToggle.classList.remove('active');
+    cancelDrawingPreview();drawingMode=false;drawToggle.textContent='Dibujar objeto';drawToggle.classList.remove('active');
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
   }
   zoomInButton.addEventListener('click',()=>zoomFromCenter(ZOOM_STEP));
@@ -687,7 +771,7 @@ export function createCroquisEditor({root,initialData}) {
     if(selectedId){
       selectedId=null;
       renderCanvas();renderList();syncProperties();
-      setStatus('Sin selección. Haz clic en un edificio, vía, vereda o muro para ver sus propiedades.');
+      setStatus('Sin selección. Elige un tipo y pulsa Dibujar objeto, o selecciona un elemento del inventario.');
     }
   });
   svg.addEventListener('pointermove',event=>{
@@ -705,10 +789,10 @@ export function createCroquisEditor({root,initialData}) {
   drawToggle.addEventListener('click',()=>{
     drawingMode=!drawingMode;
     drawToggle.classList.toggle('active',drawingMode);
-    drawToggle.textContent=drawingMode?'Cancelar dibujo':'Dibujar tramo';
+    drawToggle.textContent=drawingMode?'Cancelar dibujo':'Dibujar objeto';
     const activeTool=DRAW_TOOLS[newTypeInput.value]||DRAW_TOOLS['road-interior'];
     setStatus(drawingMode
-      ? activeTool.geometry==='point'?'Haz clic en el croquis para colocar un poste de luz.':'Arrastra sobre el croquis para dibujar el nuevo tramo.'
+      ? activeTool.geometry==='point'?'Haz clic para colocar '+activeTool.label.toLocaleLowerCase('es')+'.':activeTool.geometry==='line'?'Arrastra para trazar '+activeTool.label.toLocaleLowerCase('es')+'.':'Arrastra para dibujar '+activeTool.label.toLocaleLowerCase('es')+'.'
       :'Modo de dibujo desactivado.');
     if(drawingMode)properties.hidden=true;else cancelDrawingPreview();
   });
@@ -784,28 +868,46 @@ export function createCroquisEditor({root,initialData}) {
   }
   rotateLeftButton.addEventListener('click',()=>rotateSelected(-Math.PI/2));
   rotateRightButton.addEventListener('click',()=>rotateSelected(Math.PI/2));
+  function updateFeatureTypeFields(){
+    const tool=DRAW_TOOLS[featureTypeInput.value];
+    if(!tool||tool.kind!=='infrastructure')return;
+    featureWidthInput.value=tool.defaults.width;
+    featureHeightInput.value=tool.defaults.height??2.55;
+    featureHeightInput.disabled=tool.type!=='wall'&&tool.type!=='fence';
+    featureMarkingsInput.disabled=tool.type!=='road';
+    featureMarkingsInput.value=tool.type==='road'?(tool.markings?.edges?'center-edges':tool.markings?.center==='dashed'?'center':'none'):'none';
+  }
+  featureTypeInput.addEventListener('change',updateFeatureTypeFields);
   featureApplyButton.addEventListener('click',()=>{
     const feature=selectedKind==='infrastructure'?getElement(selectedId):null;
     if(!feature)return;
+    const tool=DRAW_TOOLS[featureTypeInput.value];
+    if(!tool||tool.kind!=='infrastructure'){setStatus('Selecciona un tipo de infraestructura válido.');return;}
     undoStack.push(clone(working));if(undoStack.length>40)undoStack.shift();redoStack=[];
     feature.name=featureNameInput.value.trim()||feature.name;
-    const previousType=feature.type,nextType=featureTypeInput.value;
-    feature.type=nextType;
-    const amount=Math.max(.05,Number(featureWidthInput.value)||INFRA_DEFAULTS[nextType].width);
-    if(nextType==='wall'||nextType==='fence'){
-      feature.thickness=amount;feature.height=Math.max(.1,Number(featureHeightInput.value)||INFRA_DEFAULTS[nextType].height);
-      feature.color=nextType==='wall'?'#07539a':'#252c31';
-      if(nextType==='wall')delete feature.baseHeight;else feature.baseHeight=feature.baseHeight??.72;
+    feature.type=tool.type;
+    feature.category=tool.category;
+    const amount=Math.max(.05,Number(featureWidthInput.value)||tool.defaults.width);
+    if(tool.type==='wall'||tool.type==='fence'){
+      feature.thickness=amount;
+      feature.height=Math.max(.1,Number(featureHeightInput.value)||tool.defaults.height);
+      feature.color=tool.defaults.color;
       delete feature.width;
+      if(tool.type==='wall')delete feature.baseHeight;
+      else feature.baseHeight=feature.baseHeight??.72;
+      delete feature.markings;
     }else{
-      feature.width=amount;delete feature.thickness;delete feature.height;delete feature.baseHeight;
-      feature.surface=nextType==='road'?'asphalt':'concrete';
-      feature.color=nextType==='road'?'#66727b':'#b8b7ae';
+      feature.width=amount;
+      delete feature.thickness;delete feature.height;delete feature.baseHeight;
+      feature.surface=tool.type==='road'?'asphalt':'concrete';
+      feature.color=tool.defaults.color;
+      if(tool.type==='road'){
+        const marking=featureMarkingsInput.value;
+        feature.markings=marking==='center-edges'?{center:'dashed',edges:true}:marking==='center'?{center:'dashed',edges:false}:{};
+      }else delete feature.markings;
     }
-    const marking=featureMarkingsInput.value;
-    feature.markings=marking==='center-edges'?{center:'dashed',edges:true}:marking==='center'?{center:'dashed',edges:false}:{};
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
-    setStatus('Propiedades actualizadas: '+listLabel(feature)+'.');
+    setStatus('Actualizado: '+tool.label+' · '+listLabel(feature)+'.');
   });
   function validateImportedCampus(value){
     if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('El JSON debe contener un objeto de campus.');
@@ -892,7 +994,7 @@ export function createCroquisEditor({root,initialData}) {
     isOpen=true;root.hidden=false;selectedId=null;selectedKind='infrastructure';drawingMode=false;cancelDrawingPreview();
     renderCanvas();renderList();syncProperties();updateHistoryButtons();
     resetZoom();
-    setStatus('Croquis completo 2048 × 1462. Rueda para acercar/alejar (hasta 800 %); Espacio + arrastrar o botón central para desplazarte. Selecciona un objeto para editarlo.');
+    setStatus('Croquis completo 2048 × 1462. El inventario está agrupado por tipo y cada herramienta guarda su categoría real. Rueda para zoom; Espacio + arrastrar para desplazarte.');
     document.body.classList.add('croquis-editor-open');
     svg.focus();
   }
