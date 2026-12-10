@@ -53,6 +53,10 @@ const mats = {
   cir: new THREE.MeshStandardMaterial({ color: 0x477eaa, roughness: 0.75 })
 };
 const matGreen = new THREE.MeshStandardMaterial({ color: 0x70a66b, roughness: 1 });
+const matTreeCanopy = new THREE.MeshStandardMaterial({ color: 0x3d813d, roughness: 1 });
+const matTreeTrunk = new THREE.MeshStandardMaterial({ color: 0x755039, roughness: 1 });
+const treeTrunkGeometry = new THREE.CylinderGeometry(0.055, 0.085, 0.52, 7);
+const treeCrownGeometry = new THREE.SphereGeometry(1, 10, 8);
 const matTurf = new THREE.MeshStandardMaterial({ color: 0x318d4f, roughness: 1 });
 const matCourt = new THREE.MeshStandardMaterial({ color: 0x969d9f, roughness: 0.96 });
 const matPaving = new THREE.MeshStandardMaterial({ color: 0xb8b7ae, roughness: 0.96 });
@@ -194,7 +198,7 @@ function addRoofEquipment(el, shape, height, group) {
       unit.position.set(x,height+.36,cz); unit.castShadow=true; group.add(unit);
     }
   }
-  if(el.id==='SOL-02') {
+  if(['SOL-02','SUR-03'].includes(el.id)) {
     const rows=2, cols=Math.max(3,Math.min(9,Math.floor(w/2.1)));
     for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
       const panel=new THREE.Mesh(new THREE.BoxGeometry(w/cols*.76,.09,d/rows*.62),matSolar);
@@ -399,14 +403,15 @@ function addTowerConnections() {
 
 function addElement(el) {
   if (el.id === 'COM-02' || el.id === 'MON-01') return; // sub-área dentro de IND-01 / punto ornamental
-  const isGreen = el.category === 'ver';
+  const isTree = el.category === 'tree';
+  const isGreen = el.category === 'ver' || isTree;
   const isSports = el.category === 'dep';
   const isCourtyard = el.category === 'pat' || ['PAT-01','PAT-02'].includes(el.id);
   const isParking = el.id === 'EST-02';
   const isSoccer = el.id === 'DEP-01';
   const group = isParking ? layerGroups.roadsInterior : isCourtyard ? layerGroups.courtyards : isGreen ? layerGroups.green : isSports ? layerGroups.sports : layerGroups.buildings;
   const h = (isCourtyard || isParking) ? 0.12 : heightFor(el);
-  const material = isParking ? matRoad : isCourtyard ? matPaving : isSoccer ? matTurf : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
+  const material = isParking ? matRoad : isCourtyard ? matPaving : isSoccer ? matTurf : isTree ? matTreeCanopy : isGreen ? matGreen : isSports ? matCourt : (mats[el.category] || mats.edi);
 
   if(el.id==='PIR-01'){
     addPyramidBuilding(el,group);
@@ -415,6 +420,7 @@ function addElement(el) {
     return;
   }
   const primitives = (el.shape || []).filter(s => ['r','p','c'].includes(s[0]));
+  if(isTree)return; // Las copas se dibujan como instancias compartidas para mantener el rendimiento.
   if(el.id!=='COM-01'){
     for (const s of primitives) {
       let sh;
@@ -438,7 +444,9 @@ function addElement(el) {
   }
   if(el.id==='COM-01') addFoodStallDetails(el,group);
   if (!isGreen && !isSports && !isCourtyard && h>2) {
-    const firstShape = primitives.find(s=>s[0]==='r' || s[0]==='p');
+    const firstShape = el.id==='SOL-02'
+      ? (primitives.filter(s=>s[0]==='r').at(-1) || primitives.find(s=>s[0]==='r' || s[0]==='p'))
+      : primitives.find(s=>s[0]==='r' || s[0]==='p');
     if(firstShape && el.id!=='COM-01'){
       const sh = firstShape[0]==='r' ? rectShape(Number(firstShape[1]),Number(firstShape[2]),Number(firstShape[3]),Number(firstShape[4])) : shapePolygon(String(firstShape[1]).trim().split(/\s+/).map(pair=>pair.split(',').map(Number)));
       addRoofEquipment(el,sh,h,group);
@@ -513,6 +521,27 @@ const croquisEditor = createCroquisEditor({
 });
 document.querySelector('#edit-croquis').onclick = () => croquisEditor.open();
 data.elements.forEach(addElement);
+function addTreeClusters(elements){
+  const trees=elements.filter(el=>el.category==='tree').flatMap(el=>(el.shape||[]).filter(shape=>shape[0]==='c'));
+  if(!trees.length)return;
+  const trunks=new THREE.InstancedMesh(treeTrunkGeometry,matTreeTrunk,trees.length);
+  const crowns=new THREE.InstancedMesh(treeCrownGeometry,matTreeCanopy,trees.length);
+  const marker=new THREE.Object3D();
+  trees.forEach((shape,index)=>{
+    const p=world(Number(shape[1]),Number(shape[2]));
+    const radius=Math.max(.18,Number(shape[3])*VIEW.scale);
+    marker.position.set(p.x,.26,p.z);marker.rotation.set(0,0,0);marker.scale.set(1,1,1);marker.updateMatrix();
+    trunks.setMatrixAt(index,marker.matrix);
+    marker.position.set(p.x,.72,p.z);marker.scale.set(radius,radius*.78,radius);marker.updateMatrix();
+    crowns.setMatrixAt(index,marker.matrix);
+  });
+  trunks.instanceMatrix.needsUpdate=true;crowns.instanceMatrix.needsUpdate=true;
+  trunks.castShadow=true;trunks.receiveShadow=true;crowns.castShadow=true;crowns.receiveShadow=true;
+  trunks.computeBoundingSphere();crowns.computeBoundingSphere();
+  trunks.name='Troncos · árboles del campus';crowns.name='Copas · árboles del campus';
+  layerGroups.green.add(trunks,crowns);
+}
+addTreeClusters(data.elements);
 addTowerConnections();
 // COM-02 se identifica dentro de IND-01: no se levanta como edificio separado.
 const comedor = data.elements.find(e => e.id === 'COM-02');
@@ -555,7 +584,7 @@ function addSoccerGoal(x,y,depth=1.1){
   const bars=[[[p.x-w/2,.12,p.z],[p.x-w/2,h,p.z]],[[p.x+w/2,.12,p.z],[p.x+w/2,h,p.z]],[[p.x-w/2,h,p.z],[p.x+w/2,h,p.z]],[[p.x-w/2,.12,p.z],[p.x-w/2,.12,p.z+depth]],[[p.x+w/2,.12,p.z],[p.x+w/2,.12,p.z+depth]]];
   for(const [a,b] of bars)addBeamBetween(a,b,.035,m,layerGroups.details);
 }
-addSoccerGoal(336,314,1.05);addSoccerGoal(336,470,-1.05);
+addSoccerGoal(849,739,1.05);addSoccerGoal(849,1060,-1.05);
 // Infraestructura editable desde campus.json: pistas, veredas, muros y rejas.
 function addBoundarySegment(x1,y1,x2,y2,{baseHeight=1.05,totalHeight=2.75,mesh=true,solid=false,stone=true,thickness=.22,wallMaterial=null}={}){
   const a=world(x1,y1),b=world(x2,y2),dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
