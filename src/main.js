@@ -1084,6 +1084,7 @@ function showWholeCampus3D(){
   orbit.update();
 }
 document.querySelector('#world-overview').addEventListener('click',showWholeCampus3D);
+document.querySelector('#world-enter').addEventListener('click',()=>{window.location.href='/world.html';});
 
 
 function installExteriorTraffic(){
