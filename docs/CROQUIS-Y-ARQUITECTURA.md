@@ -87,6 +87,17 @@ Las cuatro aceras exteriores se dibujan ahora como franjas lineales centradas en
 
 El color de acera queda definido como amarillo-naranja `#f2b51f`, separado del gris de las avenidas y del azul del muro SENATI. En el editor, las aceras también se muestran como líneas con el mismo ancho, en lugar de polígonos amplios.
 
+
+## Alineación del muro azul con el croquis activo
+
+Se midió directamente `croquis_q78.webp` (2048 × 1462), que es la imagen activa renombrada como `public/data/croquis-v2.webp`. La franja azul del muro está alrededor de estas líneas centrales gráficas: norte Y≈122, oeste X≈134, este X≈1937 y sur Y≈1330. Las coordenadas anteriores (95,95), (1952,95), (1952,1318) y (95,1318) estaban desplazadas respecto al trazo azul visible.
+
+Se alinearon los muros con ese trazo y se conservaron los cinco accesos morados como interrupciones: dos en el oeste (Y≈539–597 y 1064–1122), dos en el este (los mismos intervalos) y uno en el sur (X≈590–648). El muro este se dividió en tres elementos para respetar sus dos accesos.
+
+El acceso principal 3D existente se centró en la apertura oeste superior (X≈134, Y≈568) y se redujo a la mitad en su eje longitudinal para ajustarlo al vano ilustrado. Los límites de colisión del modo Recorrer también siguen el nuevo perímetro y dejan libres los pasos.
+
+El perfil visual del muro (azul SENATI, altura y espesor modelados existentes) se mantiene; este ajuste corrige ubicación y continuidad de los tramos, no afirma dimensiones físicas en metros.
+
 ## Regla de coordenadas
 
 El croquis expresa coordenadas de dibujo, no metros. La transformación a coordenadas Three.js está centralizada actualmente en `VIEW` y `world()` dentro de `src/main.js`. El mapa superpuesto y las huellas 3D deben compartir exactamente el lienzo 2048 × 1462 del nuevo croquis. La escala visual actual del código no es una escala topográfica ni una medida física comprobada.
