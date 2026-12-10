@@ -975,9 +975,9 @@ const playerObstacles=data.elements.filter(element=>solidCategories.has(element.
   .filter(rect=>[rect.x,rect.y,rect.width,rect.height].every(Number.isFinite));
 function playerBlocked(position){
   const mapX=position.x/VIEW.scale+VIEW.cx,mapY=position.z/VIEW.scale+VIEW.cy;
-  if(mapX<60||mapX>1980||mapY<60||mapY>1380)return true;
-  if(mapX<91&&!(mapY>=480&&mapY<=620))return true;
-  if(mapX>1937||mapY<88||mapY>1347)return true;
+  if(mapX<104||mapX>1943||mapY<102||mapY>1355)return true;
+  if(mapX<108&&!((mapY>=550&&mapY<=600)||(mapY>=1070&&mapY<=1120)))return true;
+  
   const margin=7;
   return playerObstacles.some(rect=>mapX>rect.x-margin&&mapX<rect.x+rect.width+margin&&mapY>rect.y-margin&&mapY<rect.y+rect.height+margin);
 }
