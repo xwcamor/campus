@@ -60,6 +60,7 @@ const treeCrownGeometry = new THREE.SphereGeometry(1, 10, 8);
 const matTurf = new THREE.MeshStandardMaterial({ color: 0x318d4f, roughness: 1 });
 const matCourt = new THREE.MeshStandardMaterial({ color: 0x969d9f, roughness: 0.96 });
 const matPaving = new THREE.MeshStandardMaterial({ color: 0xb8b7ae, roughness: 0.96 });
+const matCampusGround = new THREE.MeshStandardMaterial({ color: 0xe7d5b3, roughness: 1 });
 const matSidewalkExterior = new THREE.MeshStandardMaterial({ color: 0xf39a23, roughness: 0.96 });
 const matStone = new THREE.MeshStandardMaterial({ color: 0x76756f, roughness: 0.98 });
 const matFence = new THREE.LineBasicMaterial({ color: 0x252c31, transparent: true, opacity: 0.96 });
@@ -515,6 +516,9 @@ function addSidewalk(x1,y1,x2,y2,width=0.58) {
   layerGroups.sidewalks.add(sidewalk);
 }
 const data = await (await fetch('/data/campus.json')).json();
+// Superficie interior beige: representa los espacios peatonales abiertos del croquis.
+// Se mantiene debajo de la imagen de referencia para que la comparación no quede tapada.
+addInfrastructureArea([[95,95],[1952,95],[1952,1318],[95,1318]],matCampusGround,-0.14,'Base peatonal beige · interior SENATI',layerGroups.sidewalks);
 const croquisEditor = createCroquisEditor({
   root: document.querySelector('#croquis-editor'),
   initialData: data
