@@ -49,7 +49,6 @@ worldRoot.name = 'SENATI · Mundo virtual';
 scene.add(worldRoot);
 
 const mats = {
-  grass: new THREE.MeshStandardMaterial({ color: 0x648b57, roughness: 1 }),
   campus: new THREE.MeshStandardMaterial({ color: 0xe4d3b1, roughness: 1 }),
   road: new THREE.MeshStandardMaterial({ color: 0x424a51, roughness: 0.98 }),
   roadLine: new THREE.MeshStandardMaterial({ color: 0xecece5, roughness: 0.9 }),
@@ -600,15 +599,59 @@ function createInstancedDetails() {
   }
 }
 
-function buildGround(data) {
-  const outer = new THREE.Mesh(new THREE.PlaneGeometry(280, 230), mats.grass);
-  outer.rotation.x = -Math.PI / 2;
-  outer.position.y = -0.24;
-  outer.receiveShadow = true;
-  outer.name = 'Terreno exterior';
-  worldRoot.add(outer);
+function getCampusPerimeterBounds(infrastructure = []) {
+  const wallPoints = (infrastructure || [])
+    .filter(feature => feature.type === 'wall' && feature.category === 'perimeter')
+    .flatMap(feature => feature.points || [])
+    .filter(point => Array.isArray(point) && point.length >= 2 && point.every(Number.isFinite));
+  if (wallPoints.length < 4) return null;
+  const xs = wallPoints.map(point => Number(point[0]));
+  const ys = wallPoints.map(point => Number(point[1]));
+  return {
+    minX: Math.min(...xs), maxX: Math.max(...xs),
+    minY: Math.min(...ys), maxY: Math.max(...ys)
+  };
+}
 
-  flatPolygonPixels([[134, 122], [1937, 122], [1937, 1330], [134, 1330]], mats.campus, -0.12, worldRoot, 'Superficie peatonal SENATI');
+function addExteriorAsphaltRing(infrastructure = []) {
+  const bounds = getCampusPerimeterBounds(infrastructure);
+  if (!bounds) return;
+  // El exterior de la huella SENATI es el anillo de calzada gris contenido
+  // en el lienzo del croquis; no se pinta un prado genérico alrededor.
+  const outer = [[0, 0], [MAP.width, 0], [MAP.width, MAP.height], [0, MAP.height]];
+  const inner = [
+    [bounds.minX, bounds.minY], [bounds.maxX, bounds.minY],
+    [bounds.maxX, bounds.maxY], [bounds.minX, bounds.maxY]
+  ];
+  const toShapePoint = ([x, y]) => {
+    const p = toWorld(x, y);
+    return [p.x, -p.z];
+  };
+  const shape = new THREE.Shape();
+  outer.map(toShapePoint).forEach(([x, y], index) => index ? shape.lineTo(x, y) : shape.moveTo(x, y));
+  shape.closePath();
+  const hole = new THREE.Path();
+  inner.map(toShapePoint).forEach(([x, y], index) => index ? hole.lineTo(x, y) : hole.moveTo(x, y));
+  hole.closePath();
+  shape.holes.push(hole);
+  const geometry = new THREE.ShapeGeometry(shape);
+  geometry.rotateX(-Math.PI / 2);
+  const asphalt = new THREE.Mesh(geometry, mats.road);
+  asphalt.position.y = -0.16;
+  asphalt.receiveShadow = true;
+  asphalt.name = 'Avenidas y calzadas exteriores · según croquis';
+  worldRoot.add(asphalt);
+}
+
+function buildGround(data) {
+  const bounds = getCampusPerimeterBounds(data.infrastructure || []);
+  if (bounds) {
+    flatPolygonPixels([
+      [bounds.minX, bounds.minY], [bounds.maxX, bounds.minY],
+      [bounds.maxX, bounds.maxY], [bounds.minX, bounds.maxY]
+    ], mats.campus, -0.12, worldRoot, 'Superficie peatonal beige · interior SENATI');
+  }
+  addExteriorAsphaltRing(data.infrastructure || []);
   addInfrastructure(data.infrastructure || []);
 }
 
@@ -665,15 +708,41 @@ function pointInPolygon(x, y, polygon) {
 }
 
 const solidFootprints = [];
+const PLAYER_COLLISION_RADIUS_PX = 4.5;
+
 function collectCollisionFootprints(elements) {
   const solid = new Set(['tor', 'pab', 'edi', 'aul', 'pir', 'com']);
+  solidFootprints.length = 0;
   for (const element of elements) {
     if (!solid.has(element.category)) continue;
     for (const shape of element.shape || []) {
       const points = primitivePoints(shape);
-      if (points.length >= 3) solidFootprints.push(points);
+      if (points.length >= 3) {
+        solidFootprints.push({ points, bounds: shapeBounds(points), id: element.id });
+      }
     }
   }
+}
+
+function segmentDistanceSquared(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay;
+  const lengthSquared = dx * dx + dy * dy;
+  const t = lengthSquared > 0
+    ? THREE.MathUtils.clamp(((px - ax) * dx + (py - ay) * dy) / lengthSquared, 0, 1)
+    : 0;
+  const closestX = ax + dx * t, closestY = ay + dy * t;
+  const ox = px - closestX, oy = py - closestY;
+  return ox * ox + oy * oy;
+}
+
+function pointNearPolygon(x, y, points, radius) {
+  if (pointInPolygon(x, y, points)) return true;
+  const radiusSquared = radius * radius;
+  for (let index = 0; index < points.length; index++) {
+    const a = points[index], b = points[(index + 1) % points.length];
+    if (segmentDistanceSquared(x, y, a[0], a[1], b[0], b[1]) <= radiusSquared) return true;
+  }
+  return false;
 }
 
 function playerBlocked(position) {
@@ -681,18 +750,55 @@ function playerBlocked(position) {
   const westOpening = (map.y >= 539 && map.y <= 597) || (map.y >= 1064 && map.y <= 1122);
   const eastOpening = westOpening;
   const southOpening = map.x >= 590 && map.x <= 648;
-  if (map.x < 134 && !westOpening) return true;
-  if (map.x > 1937 && !eastOpening) return true;
-  if (map.y < 122) return true;
-  if (map.y > 1330 && !southOpening) return true;
+  if (map.x < 134 + PLAYER_COLLISION_RADIUS_PX && !westOpening) return true;
+  if (map.x > 1937 - PLAYER_COLLISION_RADIUS_PX && !eastOpening) return true;
+  if (map.y < 122 + PLAYER_COLLISION_RADIUS_PX) return true;
+  if (map.y > 1330 - PLAYER_COLLISION_RADIUS_PX && !southOpening) return true;
 
-  const margin = 5.5;
-  return solidFootprints.some(polygon => {
-    const bounds = shapeBounds(polygon);
-    if (!bounds || map.x < bounds.minX - margin || map.x > bounds.maxX + margin ||
-      map.y < bounds.minY - margin || map.y > bounds.maxY + margin) return false;
-    return pointInPolygon(map.x, map.y, polygon);
+  const radius = PLAYER_COLLISION_RADIUS_PX;
+  return solidFootprints.some(({ points, bounds }) => {
+    if (!bounds ||
+      map.x < bounds.minX - radius || map.x > bounds.maxX + radius ||
+      map.y < bounds.minY - radius || map.y > bounds.maxY + radius) return false;
+    return pointNearPolygon(map.x, map.y, points, radius);
   });
+}
+
+function movePlayerWithCollision(movement, distance) {
+  if (distance <= 0) return false;
+  const stepCount = Math.max(1, Math.ceil(distance / 0.10));
+  const dx = movement.x * distance / stepCount;
+  const dz = movement.z * distance / stepCount;
+  let moved = false;
+
+  for (let step = 0; step < stepCount; step++) {
+    const current = player.position.clone();
+    const complete = current.clone().add(new THREE.Vector3(dx, 0, dz));
+    if (!playerBlocked(complete)) {
+      player.position.copy(complete);
+      moved = true;
+      continue;
+    }
+
+    // Desliza solo por el eje libre. No modifica yaw ni invierte el mapeo
+    // de los controles; el personaje nunca cambia la orientación por chocar.
+    const axes = Math.abs(dx) >= Math.abs(dz)
+      ? [['x', dx], ['z', dz]]
+      : [['z', dz], ['x', dx]];
+    let axisMoved = false;
+    for (const [axis, amount] of axes) {
+      if (Math.abs(amount) < 0.000001) continue;
+      const candidate = player.position.clone();
+      candidate[axis] += amount;
+      if (!playerBlocked(candidate)) {
+        player.position.copy(candidate);
+        moved = true;
+        axisMoved = true;
+      }
+    }
+    if (!axisMoved) break;
+  }
+  return moved;
 }
 
 function updateLampLighting() {
@@ -728,6 +834,7 @@ function setNightMode(enabled) {
   updateLampLighting();
 }
 
+const cameraRaycaster = new THREE.Raycaster();
 const player = createPlayer();
 const spawn = toWorld(190, 568);
 player.position.set(spawn.x, 0.02, spawn.z);
@@ -748,24 +855,9 @@ function updatePlayer(delta) {
   if (move.lengthSq() > 0) {
     move.normalize();
     const speed = (keyState.ShiftLeft || keyState.ShiftRight ? 7.2 : 4.2) * delta;
-    const current = player.position.clone();
-    const next = current.clone().addScaledVector(move, speed);
-    if (!playerBlocked(next)) {
-      player.position.copy(next);
-      moved = true;
-    } else {
-      const slideX = current.clone().add(new THREE.Vector3(move.x * speed, 0, 0));
-      const slideZ = current.clone().add(new THREE.Vector3(0, 0, move.z * speed));
-      if (Math.abs(move.x) > 0.001 && !playerBlocked(slideX)) {
-        player.position.x = slideX.x;
-        moved = true;
-      }
-      if (Math.abs(move.z) > 0.001 && !playerBlocked(slideZ)) {
-        player.position.z = slideZ.z;
-        moved = true;
-      }
-    }
-    if (moved) player.rotation.y = yaw;
+    moved = movePlayerWithCollision(move, speed);
+    // La orientación depende del control de cámara, nunca del resultado del choque.
+    player.rotation.y = yaw;
   }
 
   const limbs = player.userData.limbs;
@@ -784,6 +876,28 @@ function updatePlayer(delta) {
   }
 }
 
+function cameraPositionWithoutClipping(target, desired) {
+  const offset = desired.clone().sub(target);
+  const maxDistance = offset.length();
+  if (maxDistance <= 0.001) return desired;
+  const direction = offset.normalize();
+  cameraRaycaster.set(target, direction);
+  cameraRaycaster.near = 0.25;
+  cameraRaycaster.far = maxDistance;
+  const intersections = cameraRaycaster.intersectObjects(worldRoot.children, true);
+  const hit = intersections.find(intersection => {
+    let current = intersection.object;
+    while (current) {
+      if (current === player) return false;
+      current = current.parent;
+    }
+    return intersection.distance > 0.35;
+  });
+  if (!hit) return desired;
+  const safeDistance = Math.max(1.2, hit.distance - 0.45);
+  return target.clone().addScaledVector(direction, Math.min(maxDistance, safeDistance));
+}
+
 function updateCamera(delta) {
   const target = player.position.clone().add(new THREE.Vector3(0, 1.35, 0));
   const forward = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
@@ -792,7 +906,8 @@ function updateCamera(delta) {
     const horizontal = cameraDistance * Math.cos(pitch);
     const vertical = 0.8 + cameraDistance * Math.sin(pitch);
     const desired = target.clone().add(new THREE.Vector3(-forward.x * horizontal, vertical, -forward.z * horizontal));
-    camera.position.lerp(desired, 1 - Math.exp(-10 * delta));
+    const safePosition = cameraPositionWithoutClipping(target, desired);
+    camera.position.lerp(safePosition, 1 - Math.exp(-14 * delta));
     camera.lookAt(target);
   } else {
     player.visible = false;
@@ -856,6 +971,11 @@ function installControls() {
     cameraDistance = THREE.MathUtils.clamp(cameraDistance + event.deltaY * 0.008, 3.4, 13);
   }, { passive: false });
 
+  const clearInputs = () => {
+    Object.keys(keyState).forEach(key => { keyState[key] = false; });
+    Object.keys(touchState).forEach(key => { touchState[key] = false; });
+    lookPointer = null;
+  };
   const ignored = 'INPUT,TEXTAREA,SELECT,[contenteditable="true"]';
   addEventListener('keydown', event => {
     if (event.target.closest?.(ignored)) return;
@@ -870,11 +990,11 @@ function installControls() {
     }
   });
   addEventListener('keyup', event => { keyState[event.code] = false; });
-  addEventListener('blur', () => {
-    Object.keys(keyState).forEach(key => { keyState[key] = false; });
-    Object.keys(touchState).forEach(key => { touchState[key] = false; });
-    lookPointer = null;
+  addEventListener('blur', clearInputs);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInputs();
   });
+  document.addEventListener('fullscreenchange', clearInputs);
 
   document.querySelectorAll('[data-move]').forEach(button => {
     const direction = button.dataset.move;
