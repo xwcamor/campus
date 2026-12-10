@@ -765,9 +765,7 @@ function addCampusMainGate(){
 addCampusMainGate();
 renderInfrastructure(data.infrastructure||[]);
 
-// Tree clusters mark selected green areas without pretending to be surveyed tree locations.
-function addTree(x,y,size=1) { const p=world(x,y); const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*size,.18*size,1.25*size,7),new THREE.MeshStandardMaterial({color:0x76543a})); trunk.position.set(p.x,.62*size,p.z); const crown=new THREE.Mesh(new THREE.SphereGeometry(.85*size,9,7),new THREE.MeshStandardMaterial({color:0x47834b,roughness:1})); crown.position.set(p.x,1.65*size,p.z); crown.scale.y=.82; trunk.castShadow=crown.castShadow=true; layerGroups.details.add(trunk,crown); }
-[[155,194],[174,210],[235,292],[250,310],[185,385],[195,420],[580,318],[620,318],[680,318],[540,445],[700,450],[320,490],[360,490],[430,500],[600,500],[700,500]].forEach(([x,y],i)=>addTree(x,y,i%3===0?1.15:.85));
+// El arbolado vigente procede exclusivamente de las ocho agrupaciones del inventario y su render instanciado.
 
 const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
 renderer.domElement.addEventListener('click',e=>{
