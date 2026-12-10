@@ -685,8 +685,12 @@ function renderInfrastructure(items=[]){
     if(pts.length<2)continue;
     if(feature.type==='road')renderRoadFeature(feature);
     else if(feature.type==='sidewalk'){
-      if(feature.surfaceArea?.length>=3)addInfrastructureArea(feature.surfaceArea,matSidewalkExterior,.035,feature.name||feature.id,layerGroups.sidewalks);
-      else for(let i=0;i<pts.length-1;i++)addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
+      // La acera se representa como una franja de ancho real del modelo,
+      // centrada en la polilínea del croquis. No rellenar surfaceArea heredadas:
+      // aquellas cajas invadían la calzada y se montaban sobre el muro azul.
+      for(let i=0;i<pts.length-1;i++){
+        addSidewalk(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],Number(feature.width)||.58);
+      }
     }else if(feature.type==='wall'||feature.type==='fence'){
       const isWall=feature.type==='wall',color=feature.color||'#07539a';
       const wallMaterial=color==='#07539a'?matSenatiBlue:matConcrete;
