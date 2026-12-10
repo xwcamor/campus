@@ -210,3 +210,15 @@ body.walking #walk-help{max-width:min(900px,92vw);white-space:normal;text-align:
 #editor-import-file{display:none}
 .editor-toolbar-actions button{white-space:nowrap}
 @media(max-width:900px){.editor-toolbar-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Herramientas de edición: objetos direccionales y áreas. */
+.editor-object-car rect{fill:rgba(27,39,50,.28);stroke:#162b3c;stroke-width:2}
+.editor-object-access rect{fill:rgba(7,83,154,.24);stroke:#07539a;stroke-width:2}
+.editor-object-edi rect{fill:rgba(195,176,146,.28);stroke:#a58d6e;stroke-width:2}
+.editor-direction-marker{fill:#ffd343;stroke:#102a43;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.editor-object.selected .editor-direction-marker{fill:#fff1a8}
+.editor-drawing-area{fill:rgba(255,211,67,.18);stroke:#ffd343;stroke-width:2;stroke-dasharray:7 4;vector-effect:non-scaling-stroke}
+.editor-object-layer{pointer-events:auto}
+.editor-object-layer .editor-object,.editor-object-layer .editor-infrastructure{pointer-events:all}
+.editor-add-tools select{font-weight:700}
